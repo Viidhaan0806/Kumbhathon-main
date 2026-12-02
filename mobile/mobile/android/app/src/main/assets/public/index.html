@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kumbh Sahayak — Your Kumbh, Planned</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#171220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahayak">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --ink:#171220; --ink-soft:#241d30; --paper:#FBF6EC; --paper-dim:#f1ead8;
+  --marigold:#F4A300; --marigold-soft:#ffcf6b; --kumkum:#C1443A; --river:#1F6F78;
+  --brass:#C89B3C; --sage:#4C8C4A; --amber:#E2A33D;
+  --line:rgba(251,246,236,0.12); --shadow:0 20px 50px rgba(10,7,15,0.35);
+  --font-display:Georgia,'Iowan Old Style','Palatino Linotype','Noto Serif',serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial,sans-serif;
+  --font-mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Noto Sans Mono',monospace;
+  --fs-scale:1;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:var(--font-body);
+  background:radial-gradient(1200px 600px at 50% -10%, #2a2136 0%, var(--ink) 55%), var(--ink);
+  color:var(--paper); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:28px 12px;
+}
+@media(prefers-reduced-motion: reduce){ *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+body.a11y-large{ --fs-scale:1.22; }
+body.a11y-large .shell{ max-width:460px; }
+
+.shell{
+  width:100%; max-width:430px; background:linear-gradient(180deg, #1b1524, #14101c);
+  border-radius:34px; border:1px solid rgba(251,246,236,0.08);
+  box-shadow:var(--shadow), inset 0 0 0 6px rgba(0,0,0,0.25);
+  overflow:hidden; position:relative; min-height:880px; display:flex; flex-direction:column;
+}
+.shell::before{ content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:22px; background:#0d0912; border-radius:0 0 16px 16px; z-index:40; }
+
+.topbar{ padding:34px 18px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.brand{display:flex; align-items:center; gap:10px; min-width:0;}
+.brand-mark{ width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background:conic-gradient(from 210deg, var(--marigold), var(--kumkum), var(--river), var(--marigold));
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--ink);
+  box-shadow:0 0 0 3px rgba(244,163,0,0.12);
+}
+.brand-text{min-width:0;}
+.brand-text h1{font-family:var(--font-display); font-size:calc(18px*var(--fs-scale)); font-weight:600; letter-spacing:0.2px; white-space:nowrap;}
+.brand-text p{font-size:calc(10px*var(--fs-scale)); color:rgba(251,246,236,0.5); letter-spacing:0.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.top-actions{display:flex; align-items:center; gap:6px; flex-shrink:0;}
+.icon-btn{
+  width:30px; height:30px; border-radius:10px; border:1px solid var(--line); background:rgba(251,246,236,0.04);
+  color:var(--paper); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; font-weight:700;
+}
+.icon-btn.on{ background:rgba(244,163,0,0.2); border-color:var(--marigold); color:var(--marigold-soft); }
+.pill-btn{
+  border:1px solid var(--line); background:rgba(251,246,236,0.04); color:var(--paper);
+  border-radius:999px; padding:6px 9px; font-size:10px; font-family:var(--font-mono);
+  display:flex; align-items:center; gap:5px; cursor:pointer; flex-shrink:0;
+}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--sage); box-shadow:0 0 8px var(--sage);}
+
+.screens{flex:1; overflow-y:auto; padding-bottom:96px; scrollbar-width:none;}
+.screens::-webkit-scrollbar{display:none;}
+.screen{display:none; padding:6px 20px 10px; animation:fadeUp 0.35s ease;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+.alert-banner{ background:linear-gradient(90deg, rgba(193,68,58,0.22), rgba(193,68,58,0.06)); border:1px solid rgba(193,68,58,0.4);
+  border-radius:16px; padding:12px 14px; margin-bottom:16px; display:flex; gap:10px; align-items:flex-start; }
+.alert-banner .x{margin-left:auto; cursor:pointer; opacity:0.6; font-size:13px;}
+.alert-banner b{font-size:calc(12.5px*var(--fs-scale)); display:block; margin-bottom:2px;}
+.alert-banner span{font-size:calc(11.5px*var(--fs-scale)); color:rgba(251,246,236,0.65); line-height:1.4;}
+
+.pulse-card{ background:radial-gradient(120% 140% at 50% 0%, #221a30, #17111f); border:1px solid var(--line);
+  border-radius:22px; padding:22px 18px 18px; text-align:center; margin-bottom:16px; position:relative; overflow:hidden; }
+.pulse-eyebrow{font-size:calc(10.5px*var(--fs-scale)); letter-spacing:1.5px; text-transform:uppercase; color:rgba(251,246,236,0.45); font-family:var(--font-mono);}
+.pulse-wrap{width:200px; height:200px; margin:10px auto 4px; position:relative;}
+.pulse-wrap svg{width:100%; height:100%; transform:rotate(-90deg);}
+.pulse-ring-bg{fill:none; stroke:rgba(251,246,236,0.08); stroke-width:10;}
+.pulse-ring{fill:none; stroke:url(#pulseGrad); stroke-width:10; stroke-linecap:round; transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1), stroke .4s;}
+.pulse-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.pulse-center .num{font-family:var(--font-display); font-size:calc(40px*var(--fs-scale)); font-weight:600;}
+.pulse-center .lbl{font-size:calc(10.5px*var(--fs-scale)); color:rgba(251,246,236,0.55); letter-spacing:0.5px;}
+.pulse-foot{display:flex; justify-content:space-between; font-size:10.5px; color:rgba(251,246,236,0.45); padding:0 6px; margin-top:6px; font-family:var(--font-mono);}
+.pulse-status{ display:inline-block; margin-top:10px; padding:5px 12px; border-radius:999px; font-size:calc(11.5px*var(--fs-scale)); font-weight:600; font-family:var(--font-mono); transition:all .4s; }
+
+.section-head{display:flex; align-items:baseline; justify-content:space-between; margin:20px 0 10px;}
+.section-head h2{font-family:var(--font-display); font-size:calc(16px*var(--fs-scale)); font-weight:600;}
+.section-head a{font-size:calc(11px*var(--fs-scale)); color:var(--marigold-soft); cursor:pointer;}
+
+.plan-card{ background:linear-gradient(135deg, rgba(244,163,0,0.14), rgba(193,68,58,0.08)); border:1px solid rgba(244,163,0,0.3);
+  border-radius:18px; padding:16px; margin-bottom:14px; }
+.plan-card .row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed rgba(251,246,236,0.1);}
+.plan-card .row:last-child{border-bottom:none;}
+.plan-card .row .k{font-size:calc(11px*var(--fs-scale)); color:rgba(251,246,236,0.55);}
+.plan-card .row .v{font-size:calc(13px*var(--fs-scale)); font-weight:600; text-align:right;}
+.plan-tag{font-size:10px; font-family:var(--font-mono); background:rgba(244,163,0,0.18); color:var(--marigold-soft); padding:3px 8px; border-radius:999px; display:inline-block; margin-bottom:10px;}
+
+.quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:6px;}
+.quick-item{ background:rgba(251,246,236,0.045); border:1px solid var(--line); border-radius:16px; padding:12px 6px; text-align:center; cursor:pointer; transition:transform .15s; }
+.quick-item:active{transform:scale(0.94);}
+.quick-item .ic{font-size:20px; margin-bottom:6px;}
+.quick-item span{font-size:calc(9.5px*var(--fs-scale)); color:rgba(251,246,236,0.7); display:block; line-height:1.2;}
+
+.ghat-item{ display:flex; align-items:center; gap:12px; padding:12px; border-radius:16px;
+  background:rgba(251,246,236,0.04); border:1px solid var(--line); margin-bottom:8px; cursor:pointer; }
+.ghat-swatch{width:9px; height:38px; border-radius:6px; flex-shrink:0; transition:background .4s;}
+.ghat-info{flex:1; min-width:0;}
+.ghat-info .name{font-size:calc(13px*var(--fs-scale)); font-weight:600;}
+.ghat-info .meta{font-size:calc(10.5px*var(--fs-scale)); color:rgba(251,246,236,0.5); font-family:var(--font-mono);}
+.ghat-wait{text-align:right;}
+.ghat-wait .m{font-family:var(--font-mono); font-size:calc(15px*var(--fs-scale)); font-weight:600;}
+.ghat-wait .l{font-size:9px; color:rgba(251,246,236,0.45); text-transform:uppercase;}
+
+.card{background:rgba(251,246,236,0.04); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:12px;}
+.crow{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:calc(12.5px*var(--fs-scale));}
+.crow:last-child{border-bottom:none;}
+
+.overlay{ position:absolute; inset:0; z-index:50; background:linear-gradient(180deg, #1b1524, #100c17); display:flex; flex-direction:column; padding:40px 24px 24px; overflow-y:auto; }
+.overlay.hidden{display:none;}
+.ob-progress{display:flex; gap:6px; margin-bottom:26px;}
+.ob-progress i{flex:1; height:3px; border-radius:3px; background:rgba(251,246,236,0.12);}
+.ob-progress i.on{background:var(--marigold);}
+.ob-step{display:none;}
+.ob-step.active{display:block; animation:fadeUp 0.35s ease;}
+.ob-eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--marigold-soft);}
+.ob-title{font-family:var(--font-display); font-size:calc(26px*var(--fs-scale)); font-weight:600; margin:8px 0 6px; line-height:1.2;}
+.ob-sub{font-size:calc(13px*var(--fs-scale)); color:rgba(251,246,236,0.55); margin-bottom:22px; line-height:1.5;}
+.ob-options{display:flex; flex-direction:column; gap:10px;}
+.ob-opt{ border:1px solid var(--line); background:rgba(251,246,236,0.03); border-radius:14px; padding:14px 16px; cursor:pointer; display:flex; align-items:center; gap:12px; }
+.ob-opt.selected{border-color:var(--marigold); background:rgba(244,163,0,0.12);}
+.ob-opt .ic{font-size:20px;}
+.ob-opt .t{font-size:calc(13.5px*var(--fs-scale)); font-weight:600;}
+.ob-opt .d{font-size:calc(11px*var(--fs-scale)); color:rgba(251,246,236,0.5);}
+.ob-nav{margin-top:auto; padding-top:20px; display:flex; gap:10px;}
+.btn{ border:none; border-radius:14px; padding:14px; font-family:var(--font-body); font-weight:600; font-size:calc(14px*var(--fs-scale)); cursor:pointer; flex:1; text-align:center; }
+.btn-primary{background:linear-gradient(135deg, var(--marigold), #d98a1c); color:#20140a;}
+.btn-ghost{background:rgba(251,246,236,0.06); color:var(--paper); border:1px solid var(--line);}
+.btn-outline{background:transparent; color:var(--marigold-soft); border:1px solid rgba(244,163,0,0.4);}
+.btn:disabled{opacity:0.35; pointer-events:none;}
+
+.sos-wrap{text-align:center; padding:14px 0 6px;}
+.sos-btn{ width:150px; height:150px; border-radius:50%; margin:0 auto; position:relative;
+  background:radial-gradient(circle at 35% 30%, #e2574a, var(--kumkum));
+  display:flex; align-items:center; justify-content:center; cursor:pointer; animation:sosPulse 2.4s infinite; border:none; color:var(--paper); }
+.sos-btn .t{font-family:var(--font-display); font-size:19px; font-weight:700;}
+.sos-btn .s{font-size:9.5px; font-family:var(--font-mono); opacity:0.85; margin-top:2px;}
+@keyframes sosPulse{ 0%{box-shadow:0 0 0 0 rgba(193,68,58,0.45);} 70%{box-shadow:0 0 0 26px rgba(193,68,58,0);} 100%{box-shadow:0 0 0 0 rgba(193,68,58,0);} }
+.sos-hint{font-size:calc(11px*var(--fs-scale)); color:rgba(251,246,236,0.45); margin-top:14px;}
+.sos-confirmed{background:rgba(76,140,74,0.14); border:1px solid rgba(76,140,74,0.4); border-radius:16px; padding:14px; margin-top:16px; text-align:left; display:none;}
+.sos-confirmed.show{display:block;}
+.sos-confirmed b{font-size:calc(12.5px*var(--fs-scale)); color:var(--sage);}
+.sos-confirmed p{font-size:11px; color:rgba(251,246,236,0.6); margin-top:4px; font-family:var(--font-mono);}
+
+.fam-item{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);}
+.fam-item:last-child{border-bottom:none;}
+.fam-avatar{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:600; font-size:14px; flex-shrink:0;}
+.fam-info{flex:1;}
+.fam-info .n{font-size:calc(13px*var(--fs-scale)); font-weight:600;}
+.fam-info .d{font-size:calc(10.5px*var(--fs-scale)); color:rgba(251,246,236,0.5); font-family:var(--font-mono);}
+.fam-status{width:8px; height:8px; border-radius:50%;}
+
+.tl{position:relative; padding-left:22px;}
+.tl::before{content:""; position:absolute; left:5px; top:4px; bottom:4px; width:2px; background:rgba(251,246,236,0.12);}
+.tl-item{position:relative; margin-bottom:18px;}
+.tl-item::before{content:""; position:absolute; left:-22px; top:3px; width:11px; height:11px; border-radius:50%; background:var(--marigold); border:2px solid var(--ink);}
+.tl-item .time{font-family:var(--font-mono); font-size:10.5px; color:var(--marigold-soft);}
+.tl-item .t{font-size:calc(13.5px*var(--fs-scale)); font-weight:600; margin:2px 0;}
+.tl-item .d{font-size:calc(11.5px*var(--fs-scale)); color:rgba(251,246,236,0.55); line-height:1.4;}
+
+.chk{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:calc(12.5px*var(--fs-scale)); cursor:pointer;}
+.chk:last-child{border-bottom:none;}
+.chk .box{width:18px; height:18px; border-radius:6px; border:1.5px solid rgba(251,246,236,0.3); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px;}
+.chk.done .box{background:var(--sage); border-color:var(--sage);}
+.chk.done span{text-decoration:line-through; opacity:0.5;}
+
+.map-frame{background:linear-gradient(160deg, #17222a, #101a20); border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:14px;}
+.map-legend{display:flex; gap:14px; font-size:10px; color:rgba(251,246,236,0.55); margin-top:10px; flex-wrap:wrap;}
+.map-legend i{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:4px;}
+.map-note{font-size:9.5px; color:rgba(251,246,236,0.35); margin-top:8px; font-family:var(--font-mono); line-height:1.4;}
+
+.feed-item{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line);}
+.feed-item:last-child{border-bottom:none;}
+.feed-ic{width:34px; height:34px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px;}
+.feed-info .t{font-size:calc(12.5px*var(--fs-scale)); font-weight:600;}
+.feed-info .d{font-size:calc(11px*var(--fs-scale)); color:rgba(251,246,236,0.5); line-height:1.4; margin-top:2px;}
+.feed-info .time{font-size:9.5px; font-family:var(--font-mono); color:rgba(251,246,236,0.35); margin-top:4px;}
+
+.bottomnav{ position:absolute; bottom:0; left:0; right:0; z-index:30; background:rgba(20,15,28,0.85); backdrop-filter:blur(14px); border-top:1px solid var(--line); display:flex; padding:10px 8px 14px; }
+.nav-btn{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; border:none; background:none; color:rgba(251,246,236,0.4);}
+.nav-btn.active{color:var(--marigold-soft);}
+.nav-btn .ic{width:20px; height:20px;}
+.nav-btn span{font-size:calc(9.5px*var(--fs-scale)); font-weight:600; letter-spacing:0.2px;}
+
+.toast{ position:absolute; left:50%; bottom:100px; transform:translateX(-50%) translateY(20px); background:#0d0912; border:1px solid var(--line);
+  border-radius:12px; padding:10px 16px; font-size:12px; z-index:60; opacity:0; transition:all .3s; pointer-events:none; max-width:88%; text-align:center; }
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+footer.credit{text-align:center; font-size:9.5px; color:rgba(251,246,236,0.28); margin:18px 0 4px; font-family:var(--font-mono);}
+.backend-pill{font-size:8px; opacity:0.5;}
+
+/* Urdu: right-to-left text flow for reading content. Full UI mirroring
+   (nav order, icon sides) is out of scope for this pass — flagged in README. */
+body.lang-rtl .ob-title, body.lang-rtl .ob-sub, body.lang-rtl .ob-opt .t, body.lang-rtl .ob-opt .d,
+body.lang-rtl .section-head h2, body.lang-rtl .plan-card .k, body.lang-rtl .plan-card .v,
+body.lang-rtl .tl-item .t, body.lang-rtl .tl-item .d, body.lang-rtl .chk span,
+body.lang-rtl .feed-info .t, body.lang-rtl .feed-info .d, body.lang-rtl .alert-banner b, body.lang-rtl .alert-banner span,
+body.lang-rtl .sos-hint, body.lang-rtl .crow, body.lang-rtl .card, body.lang-rtl .cr-stat .l{
+  direction:rtl; text-align:right;
+}
+
+/* control room */
+.cr-badge{ background:rgba(31,111,120,0.25); border:1px solid rgba(31,111,120,0.5); color:#7fd6df; }
+.cr-stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;}
+.cr-stat{background:rgba(31,111,120,0.12); border:1px solid rgba(31,111,120,0.3); border-radius:16px; padding:14px;}
+.cr-stat .n{font-family:var(--font-display); font-size:24px; font-weight:600; color:#7fd6df;}
+.cr-stat .l{font-size:10px; color:rgba(251,246,236,0.5); margin-top:2px;}
+.cr-table-row{display:grid; grid-template-columns:1.6fr 0.7fr 0.9fr; gap:6px; padding:9px 0; border-bottom:1px solid var(--line); align-items:center; font-size:11.5px;}
+.cr-table-row.head{color:rgba(251,246,236,0.4); font-size:9.5px; text-transform:uppercase; letter-spacing:0.5px;}
+.cr-bar-bg{height:5px; border-radius:3px; background:rgba(251,246,236,0.08); overflow:hidden;}
+.cr-bar{height:100%; border-radius:3px;}
+textarea.cr-input{ width:100%; background:rgba(251,246,236,0.05); border:1px solid var(--line); border-radius:12px; color:var(--paper);
+  padding:10px; font-family:var(--font-body); font-size:12.5px; resize:none; min-height:64px; margin-bottom:8px; }
+select.cr-select{ width:100%; background:rgba(251,246,236,0.05); border:1px solid var(--line); border-radius:12px; color:var(--paper); padding:9px; font-size:12px; margin-bottom:8px; }
+.sosq-item{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+.sosq-item:last-child{border-bottom:none;}
+.sosq-dot{width:9px; height:9px; border-radius:50%; background:var(--kumkum); box-shadow:0 0 8px var(--kumkum); flex-shrink:0;}
+.sosq-info{flex:1;}
+.sosq-info .t{font-size:12px; font-weight:600;}
+.sosq-info .d{font-size:10px; font-family:var(--font-mono); color:rgba(251,246,236,0.5);}
+.ack-btn{ background:rgba(76,140,74,0.18); border:1px solid rgba(76,140,74,0.4); color:#9ed89c; border-radius:8px; padding:6px 10px; font-size:10.5px; cursor:pointer; }
+.cr-empty{ text-align:center; padding:20px 10px; color:rgba(251,246,236,0.4); font-size:12px; }
+
+/* group / shared list */
+.perm-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line);}
+.perm-row:last-of-type{border-bottom:none;}
+.perm-titles .t{font-size:calc(12.5px*var(--fs-scale)); font-weight:600;}
+.perm-titles .d{font-size:calc(10.5px*var(--fs-scale)); color:rgba(251,246,236,0.5); margin-top:2px; line-height:1.4; max-width:250px;}
+.switch{position:relative; display:inline-block; width:42px; height:24px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0; position:absolute;}
+.switch .slider{position:absolute; cursor:pointer; inset:0; background:rgba(251,246,236,0.15); border-radius:999px; transition:.25s;}
+.switch .slider::before{content:""; position:absolute; height:18px; width:18px; left:3px; top:3px; background:var(--paper); border-radius:50%; transition:.25s;}
+.switch input:checked + .slider{background:var(--marigold);}
+.switch input:checked + .slider::before{transform:translateX(18px);}
+.ob-name-input{ width:100%; background:rgba(251,246,236,0.05); border:1px solid var(--line); border-radius:12px; color:var(--paper);
+  padding:12px; font-family:var(--font-body); font-size:13px; }
+.ob-name-input::placeholder{color:rgba(251,246,236,0.3);}
+.link-box{display:flex; gap:8px; background:rgba(251,246,236,0.05); border:1px solid var(--line); border-radius:12px; padding:6px 6px 6px 12px; align-items:center;}
+.link-box input{flex:1; background:none; border:none; color:var(--paper); font-family:var(--font-mono); font-size:11px; outline:none; min-width:0;}
+.link-box button{background:var(--marigold); color:#20140a; border:none; border-radius:9px; padding:9px 12px; font-size:11.5px; font-weight:600; cursor:pointer; flex-shrink:0;}
+.badge-organizer{font-size:9px; font-family:var(--font-mono); background:rgba(244,163,0,0.18); color:var(--marigold-soft); padding:2px 6px; border-radius:999px; margin-left:6px; vertical-align:middle;}
+.storage-note{font-size:10px; color:rgba(251,246,236,0.4); line-height:1.5; font-family:var(--font-mono);}
+.perm-note{font-size:10px; color:var(--amber); margin-top:5px; line-height:1.4;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="overlay" id="overlay">
+    <div class="ob-progress"><i class="on" data-p="1"></i><i data-p="2"></i><i data-p="3"></i></div>
+
+    <div class="ob-step active" data-step="1">
+      <div class="ob-eyebrow" data-i18n="ob1_eyebrow"></div>
+      <div class="ob-title" data-i18n="ob3_title"></div>
+      <div class="ob-sub" data-i18n="ob3_sub"></div>
+      <div class="ob-options" id="langOptions"></div>
+    </div>
+
+    <div class="ob-step" data-step="2">
+      <div class="ob-eyebrow" data-i18n="ob2_eyebrow"></div>
+      <div class="ob-title" data-i18n="ob1_title"></div>
+      <div class="ob-sub" data-i18n="ob1_sub"></div>
+      <div class="ob-options" id="entryOptions">
+        <div class="ob-opt" data-v="nashik_road"><div class="ic">🚉</div><div><div class="t" data-i18n="entry_1_t"></div><div class="d" data-i18n="entry_1_d"></div></div></div>
+        <div class="ob-opt" data-v="cbs"><div class="ic">🚌</div><div><div class="t" data-i18n="entry_2_t"></div><div class="d" data-i18n="entry_2_d"></div></div></div>
+        <div class="ob-opt" data-v="panchavati"><div class="ic">🛕</div><div><div class="t" data-i18n="entry_3_t"></div><div class="d" data-i18n="entry_3_d"></div></div></div>
+        <div class="ob-opt" data-v="vehicle"><div class="ic">🚗</div><div><div class="t" data-i18n="entry_4_t"></div><div class="d" data-i18n="entry_4_d"></div></div></div>
+      </div>
+    </div>
+
+    <div class="ob-step" data-step="3">
+      <div class="ob-eyebrow" data-i18n="ob3_eyebrow"></div>
+      <div class="ob-title" data-i18n="ob2_title"></div>
+      <div class="ob-sub" data-i18n="ob2_sub"></div>
+      <div class="ob-options" id="groupOptions">
+        <div class="ob-opt" data-v="solo"><div class="ic">🧍</div><div><div class="t" data-i18n="grp_1_t"></div><div class="d" data-i18n="grp_1_d"></div></div></div>
+        <div class="ob-opt" data-v="kids"><div class="ic">👨‍👩‍👧</div><div><div class="t" data-i18n="grp_2_t"></div><div class="d" data-i18n="grp_2_d"></div></div></div>
+        <div class="ob-opt" data-v="elders"><div class="ic">🧓</div><div><div class="t" data-i18n="grp_3_t"></div><div class="d" data-i18n="grp_3_d"></div></div></div>
+        <div class="ob-opt" data-v="large"><div class="ic">👥</div><div><div class="t" data-i18n="grp_4_t"></div><div class="d" data-i18n="grp_4_d"></div></div></div>
+      </div>
+    </div>
+
+    <div class="ob-step" data-key="createlist">
+      <div class="ob-eyebrow" data-i18n="cl_eyebrow"></div>
+      <div class="ob-title" data-i18n="cl_title"></div>
+      <div class="ob-sub" data-i18n="cl_sub"></div>
+
+      <div style="margin:16px 0 6px;">
+        <input type="text" id="clNameInput" class="ob-name-input" data-i18n-ph="cl_name_ph">
+      </div>
+      <div class="perm-row">
+        <div class="perm-titles"><div class="t" data-i18n="perm_loc_title"></div><div class="d" data-i18n="perm_loc_desc"></div><div class="perm-note" id="permLocNote"></div></div>
+        <label class="switch"><input type="checkbox" id="permLocToggle"><span class="slider"></span></label>
+      </div>
+      <div class="perm-row">
+        <div class="perm-titles"><div class="t" data-i18n="perm_notif_title"></div><div class="d" data-i18n="perm_notif_desc"></div><div class="perm-note" id="permNotifNote"></div></div>
+        <label class="switch"><input type="checkbox" id="permNotifToggle"><span class="slider"></span></label>
+      </div>
+      <button class="btn btn-primary" id="clCreateBtn" style="width:100%; margin-top:16px;" data-i18n="cl_create_btn"></button>
+
+      <div id="clLinkSection" style="display:none; margin-top:18px;">
+        <div class="link-box">
+          <input type="text" id="clLinkInput" readonly>
+          <button id="clCopyBtn" data-i18n="cl_copy_btn"></button>
+        </div>
+        <div class="section-head" style="margin-top:18px;"><h2 data-i18n="cl_members_title"></h2></div>
+        <div id="clMembersList"></div>
+        <div class="storage-note" id="clStorageNote" style="margin-top:8px;"></div>
+        <button class="btn btn-primary" id="clContinueBtn" style="width:100%; margin-top:16px;" data-i18n="cl_continue_btn"></button>
+      </div>
+    </div>
+
+    <div class="ob-step" data-key="joinlist">
+      <div class="ob-eyebrow" data-i18n="jl_eyebrow"></div>
+      <div class="ob-title" data-i18n="jl_title"></div>
+      <div class="ob-sub" id="jlSub"></div>
+
+      <div id="jlForm">
+        <div style="margin:16px 0 6px;">
+          <input type="text" id="jlNameInput" class="ob-name-input" data-i18n-ph="cl_name_ph">
+        </div>
+        <div class="perm-row">
+          <div class="perm-titles"><div class="t" data-i18n="perm_loc_title"></div><div class="d" data-i18n="perm_loc_desc"></div><div class="perm-note" id="jlLocNote"></div></div>
+          <label class="switch"><input type="checkbox" id="jlLocToggle"><span class="slider"></span></label>
+        </div>
+        <div class="perm-row">
+          <div class="perm-titles"><div class="t" data-i18n="perm_notif_title"></div><div class="d" data-i18n="perm_notif_desc"></div><div class="perm-note" id="jlNotifNote"></div></div>
+          <label class="switch"><input type="checkbox" id="jlNotifToggle"><span class="slider"></span></label>
+        </div>
+        <button class="btn btn-primary" id="jlJoinBtn" style="width:100%; margin-top:16px;" data-i18n="jl_join_btn"></button>
+      </div>
+
+      <div id="jlNotFound" style="display:none;">
+        <p style="font-size:13px; color:rgba(251,246,236,0.6); margin-bottom:8px; line-height:1.5;" data-i18n="jl_notfound_desc"></p>
+        <p class="storage-note" id="jlNotFoundReason" style="margin-bottom:14px;"></p>
+        <button class="btn btn-primary" id="jlContinueSoloBtn" style="width:100%;" data-i18n="jl_notfound_cta"></button>
+      </div>
+    </div>
+
+    <div class="ob-nav" id="obNav">
+      <button class="btn btn-ghost" id="obBack" style="display:none;" data-i18n="btn_back"></button>
+      <button class="btn btn-primary" id="obNext" disabled data-i18n="btn_continue"></button>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">क</div>
+      <div class="brand-text"><h1>Kumbh Sahayak</h1><p id="userTag">…</p></div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="a11yBtn" title="Large text">Aa</div>
+      <div class="icon-btn" id="crToggleBtn" title="Control room view">📡</div>
+      <div class="pill-btn" id="offlineBadge"><span class="dot"></span><span id="connText">Live</span></div>
+    </div>
+  </div>
+
+  <div class="screens">
+
+    <!-- PILGRIM: HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="alert-banner" id="homeAlert">
+        <div style="font-size:16px;">⚠️</div>
+        <div><b data-i18n="home_alert_t"></b><span data-i18n="home_alert_d"></span></div>
+        <div class="x" onclick="dismissAlert()">✕</div>
+      </div>
+
+      <div class="pulse-card">
+        <div class="pulse-eyebrow" data-i18n="pulse_eyebrow"></div>
+        <div class="pulse-wrap">
+          <svg viewBox="0 0 200 200">
+            <defs><linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F4A300"/><stop offset="100%" stop-color="#C1443A"/></linearGradient></defs>
+            <circle class="pulse-ring-bg" cx="100" cy="100" r="86"/>
+            <circle class="pulse-ring" id="pulseRing" cx="100" cy="100" r="86" stroke-dasharray="540" stroke-dashoffset="540"/>
+          </svg>
+          <div class="pulse-center"><div class="num" id="pulseNum">--</div><div class="lbl" data-i18n="pulse_lbl"></div></div>
+        </div>
+        <span class="pulse-status" id="pulseStatus">…</span>
+        <div class="pulse-foot"><span id="pulseUpdated"></span><span id="pulseRefreshLbl"></span></div>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="plan_section_title"></h2><a onclick="goTo('plan')" data-i18n="plan_section_link"></a></div>
+      <div class="plan-card">
+        <div class="plan-tag" id="planTag">—</div>
+        <div class="row"><div class="k" data-i18n="plan_k_entry"></div><div class="v" id="planEntry">—</div></div>
+        <div class="row"><div class="k" data-i18n="plan_k_ghat"></div><div class="v" id="planGhat">—</div></div>
+        <div class="row"><div class="k" data-i18n="plan_k_window"></div><div class="v" id="planWindow">—</div></div>
+        <div class="row"><div class="k" data-i18n="plan_k_walk"></div><div class="v" id="planWalk">—</div></div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-item" onclick="goTo('safety')"><div class="ic">🆘</div><span data-i18n="quick_sos"></span></div>
+        <div class="quick-item" onclick="goTo('safety')"><div class="ic">👪</div><span data-i18n="quick_family"></span></div>
+        <div class="quick-item" onclick="goTo('map')"><div class="ic">🗺️</div><span data-i18n="quick_map"></span></div>
+        <div class="quick-item" id="waterQualityBtn"><div class="ic">💧</div><span data-i18n="quick_water"></span></div>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="ghat_section_title"></h2><a onclick="goTo('map')" data-i18n="ghat_section_link"></a></div>
+      <div id="ghatList"></div>
+
+      <footer class="credit" data-i18n="credit_home"></footer>
+    </div>
+
+    <!-- PILGRIM: MAP -->
+    <div class="screen" id="screen-map">
+      <div class="section-head" style="margin-top:14px;"><h2 data-i18n="map_section_title"></h2><a onclick="refreshGhats()" data-i18n="map_refresh"></a></div>
+      <div class="map-frame">
+        <svg viewBox="0 0 340 210" width="100%" style="display:block;">
+          <path d="M0,120 C60,90 100,150 170,120 C240,90 280,150 340,115 L340,210 L0,210 Z" fill="#1F6F78" opacity="0.35"/>
+          <path d="M0,140 C60,115 100,170 170,145 C240,115 280,170 340,140" stroke="#1F6F78" stroke-width="3" fill="none" opacity="0.6"/>
+          <g id="mapDots"></g>
+        </svg>
+        <div class="map-legend">
+          <div><i style="background:#4C8C4A;"></i><span data-i18n="lvl_low"></span></div>
+          <div><i style="background:#E2A33D;"></i><span data-i18n="lvl_mod"></span></div>
+          <div><i style="background:#e07a3f;"></i><span data-i18n="lvl_high"></span></div>
+          <div><i style="background:#C1443A;"></i><span data-i18n="lvl_vhigh"></span></div>
+        </div>
+        <div class="map-note" data-i18n="map_note"></div>
+      </div>
+      <div id="ghatListMap"></div>
+    </div>
+
+    <!-- PILGRIM: PLAN -->
+    <div class="screen" id="screen-plan">
+      <div class="section-head" style="margin-top:14px;"><h2 data-i18n="itinerary_title"></h2></div>
+      <div class="tl" id="planTimeline"></div>
+      <div class="section-head"><h2 data-i18n="checklist_title"></h2></div>
+      <div class="card" id="checklist"></div>
+    </div>
+
+    <!-- PILGRIM: SAFETY -->
+    <div class="screen" id="screen-safety">
+      <div class="section-head" style="margin-top:14px;"><h2 data-i18n="sos_title"></h2></div>
+      <div class="sos-wrap">
+        <button class="sos-btn" id="sosBtn"><div><div class="t">SOS</div><div class="s" data-i18n="sos_hold"></div></div></button>
+        <div class="sos-hint" data-i18n="sos_hint"></div>
+        <div class="sos-confirmed" id="sosConfirmed"><b data-i18n="sos_sent"></b><p id="sosCoords">…</p></div>
+      </div>
+      <div class="section-head"><h2 data-i18n="family_title"></h2></div>
+      <div class="card" id="familyList"></div>
+      <div class="section-head"><h2 data-i18n="contacts_title"></h2></div>
+      <div class="card">
+        <div class="crow"><span data-i18n="contact_control"></span><b style="font-family:var(--font-mono);">100</b></div>
+        <div class="crow"><span data-i18n="contact_medical"></span><b style="font-family:var(--font-mono);">108</b></div>
+        <div class="crow"><span data-i18n="contact_lost"></span><b style="font-family:var(--font-mono);">1800-XXX-XXXX</b></div>
+      </div>
+      <footer class="credit" data-i18n="credit_demo_numbers"></footer>
+    </div>
+
+    <!-- PILGRIM: ALERTS -->
+    <div class="screen" id="screen-alerts">
+      <div class="section-head" style="margin-top:14px;"><h2 data-i18n="alerts_title"></h2></div>
+      <div class="card" id="alertFeed"></div>
+    </div>
+
+    <!-- CONTROL ROOM -->
+    <div class="screen" id="screen-control">
+      <div class="section-head" style="margin-top:14px;"><h2 data-i18n="cr_title"></h2></div>
+      <div class="cr-stat-grid">
+        <div class="cr-stat"><div class="n" id="crTotal">--</div><div class="l" data-i18n="cr_stat_total"></div></div>
+        <div class="cr-stat"><div class="n" id="crSos">0</div><div class="l" data-i18n="cr_stat_sos"></div></div>
+        <div class="cr-stat"><div class="n" id="crOver">0</div><div class="l" data-i18n="cr_stat_over"></div></div>
+        <div class="cr-stat"><div class="n" id="crGhats">6</div><div class="l" data-i18n="cr_stat_ghats"></div></div>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="cr_ghats_title"></h2></div>
+      <div class="card">
+        <div class="cr-table-row head"><span data-i18n="cr_col_ghat"></span><span data-i18n="cr_col_load"></span><span data-i18n="cr_col_est"></span></div>
+        <div id="crTable"></div>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="cr_broadcast_title"></h2></div>
+      <div class="card">
+        <select class="cr-select" id="crSeverity">
+          <option value="info" data-i18n="cr_sev_info"></option>
+          <option value="warn" data-i18n="cr_sev_warn"></option>
+          <option value="crit" data-i18n="cr_sev_crit"></option>
+        </select>
+        <textarea class="cr-input" id="crMessage" data-i18n-ph="cr_broadcast_ph"></textarea>
+        <button class="btn btn-primary" id="crSendBtn" style="width:100%;" data-i18n="cr_send"></button>
+      </div>
+
+      <div class="section-head"><h2 data-i18n="cr_sos_queue_title"></h2></div>
+      <div class="card" id="crSosQueue"></div>
+      <button class="btn btn-outline" id="resetBtn" style="width:100%; margin-top:6px;">↺ Reset demo data</button>
+      <footer class="credit" data-i18n="credit_control"></footer>
+    </div>
+
+  </div>
+
+  <div class="bottomnav" id="bottomnav">
+    <button class="nav-btn active" data-tab="home" onclick="goTo('home')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span data-i18n="nav_home"></span>
+    </button>
+    <button class="nav-btn" data-tab="map" onclick="goTo('map')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/></svg>
+      <span data-i18n="nav_map"></span>
+    </button>
+    <button class="nav-btn" data-tab="plan" onclick="goTo('plan')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>
+      <span data-i18n="nav_plan"></span>
+    </button>
+    <button class="nav-btn" data-tab="safety" onclick="goTo('safety')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+      <span data-i18n="nav_safety"></span>
+    </button>
+    <button class="nav-btn" data-tab="alerts" onclick="goTo('alerts')">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      <span data-i18n="nav_alerts"></span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+/* ================= PWA: service worker registration ================= */
+/* Service workers only work over HTTPS (or localhost) — registering on
+   file:// or inside a sandboxed preview throws a console warning for no
+   benefit, so we only attempt it where it can actually succeed. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed', err));
+  });
+}
+
+/* ================= BACKEND CONFIG =================
+   Leave API_BASE_URL empty to run in fully offline demo mode (simulated data,
+   no server needed). Once you deploy the backend in /backend, set this to its
+   URL, e.g. "https://kumbh-sahayak-api.onrender.com" — the app will then use
+   live, server-authoritative data shared by every connected device, and will
+   automatically fall back to demo mode if the server is unreachable. */
+const API_BASE_URL = "";
+let socket = null;
+let backendConnected = false;
+
+function initBackend(){
+  if(!API_BASE_URL) return;
+  try{
+    socket = io(API_BASE_URL, { transports:['websocket','polling'], timeout:4000, reconnectionAttempts:5 });
+    socket.on('connect', ()=>{
+      backendConnected = true;
+      updateConnBadge(true);
+      fetch(API_BASE_URL+'/api/ghats').then(r=>r.json()).then(data=>{
+        data.forEach(found=>{ const g = GHATS.find(x=>x.id===found.id); if(g) g.level = found.level; });
+        renderGhats();
+      }).catch(()=>{});
+      fetch(API_BASE_URL+'/api/alerts').then(r=>r.json()).then(data=>{ broadcastFeed = data; renderAlertsFeed(); }).catch(()=>{});
+      fetch(API_BASE_URL+'/api/sos').then(r=>r.json()).then(data=>{ sosQueue = data; renderControlRoom(); }).catch(()=>{});
+    });
+    socket.on('disconnect', ()=>{ backendConnected = false; updateConnBadge(false); });
+    socket.on('connect_error', ()=>{ backendConnected = false; updateConnBadge(false); });
+    socket.on('ghats:update', (data)=>{
+      data.forEach(found=>{ const g = GHATS.find(x=>x.id===found.id); if(g) g.level = found.level; });
+      renderGhats();
+    });
+    socket.on('sos:new', (item)=>{ sosQueue.unshift(item); renderControlRoom(); });
+    socket.on('sos:ack', (id)=>{ sosQueue = sosQueue.filter(s=>s.id!==id); renderControlRoom(); });
+    socket.on('alert:new', (item)=>{ broadcastFeed.unshift(item); renderAlertsFeed(); });
+  }catch(e){ console.warn('backend connect failed', e); }
+}
+function updateConnBadge(live){
+  const dot = document.querySelector('#offlineBadge .dot');
+  document.getElementById('connText').textContent = live ? 'Live · server' : 'Offline mode';
+  dot.style.background = live ? '#4C8C4A' : '#E2A33D';
+  dot.style.boxShadow = live ? '0 0 8px #4C8C4A' : '0 0 8px #E2A33D';
+}
+
+/* ================= LANGUAGES ================= */
+const LANGS = [
+  {code:'en', native:'English',      english:'English',  icon:'🇬🇧'},
+  {code:'hi', native:'हिन्दी',        english:'Hindi',     icon:'🕉️'},
+  {code:'mr', native:'मराठी',         english:'Marathi',   icon:'🪔'},
+  {code:'gu', native:'ગુજરાતી',       english:'Gujarati',  icon:'🪷'},
+  {code:'bn', native:'বাংলা',         english:'Bengali',   icon:'🔔'},
+  {code:'pa', native:'ਪੰਜਾਬੀ',        english:'Punjabi',   icon:'📿'},
+  {code:'ta', native:'தமிழ்',         english:'Tamil',     icon:'🙏'},
+  {code:'te', native:'తెలుగు',        english:'Telugu',    icon:'🛕'},
+  {code:'kn', native:'ಕನ್ನಡ',         english:'Kannada',   icon:'🪈'},
+  {code:'ml', native:'മലയാളം',        english:'Malayalam', icon:'🌴'},
+  {code:'or', native:'ଓଡ଼ିଆ',         english:'Odia',      icon:'🐚'},
+  {code:'as', native:'অসমীয়া',       english:'Assamese',  icon:'🍃'},
+  {code:'ur', native:'اردو',          english:'Urdu',      icon:'🌙'},
+];
+function renderLangOptions(){
+  document.getElementById('langOptions').innerHTML = LANGS.map(l=>
+    `<div class="ob-opt" data-v="${l.code}"><div class="ic">${l.icon}</div><div><div class="t">${l.native}${l.code!=='en'?' ('+l.english+')':''}</div></div></div>`
+  ).join('');
+}
+renderLangOptions();
+
+/* ================= I18N ================= */
+const I18N = {
+en:{
+  ob1_eyebrow:"Step 1 of 3", ob1_title:"Namaste 🙏\nLet's plan your Kumbh.", ob1_sub:"Where will you enter from? We'll route you around the crowd, not through it.",
+  entry_1_t:"Nashik Road Station", entry_1_d:"Busiest entry — highest congestion",
+  entry_2_t:"Central Bus Stand (CBS)", entry_2_d:"State transport hub",
+  entry_3_t:"Panchavati", entry_3_d:"Closest to the main ghats",
+  entry_4_t:"Own vehicle", entry_4_d:"We'll suggest parking and the last-mile walk",
+  ob2_eyebrow:"Step 2 of 3", ob2_title:"Who's travelling\nwith you?", ob2_sub:"This changes the pace, the ghat we pick, and how cautious we are with warnings.",
+  grp_1_t:"Solo", grp_1_d:"Fastest routes, live alerts only",
+  grp_2_t:"Family with children", grp_2_d:"Quieter ghats, more buffer time",
+  grp_3_t:"Travelling with elders", grp_3_d:"Shortest walk, seated rest stops",
+  grp_4_t:"Large group (10+)", grp_4_d:"Group meeting-point tracking",
+  ob3_eyebrow:"Step 3 of 3", ob3_title:"Preferred\nlanguage.", ob3_sub:"Alerts and the SOS screen will use this language, even offline.",
+  btn_back:"Back", btn_continue:"Continue", btn_build:"Build my plan",
+  home_alert_t:"Ram Ghat approaching capacity", home_alert_d:"Density rising fast, 4 to 6 PM today. We've adjusted your plan below.",
+  pulse_eyebrow:"Overall crowd pulse · Godavari ghats", pulse_lbl:"of safe capacity", pulse_updated:"updated just now", pulse_refresh:"auto-refresh: 8s",
+  plan_section_title:"Your plan, today", plan_section_link:"Full itinerary →",
+  plan_k_entry:"Enter via", plan_k_ghat:"Recommended ghat", plan_k_window:"Best window", plan_k_walk:"Walk time",
+  quick_sos:"SOS", quick_family:"Find Group", quick_map:"Live Map", quick_water:"Water Quality",
+  ghat_section_title:"Nearby ghats right now", ghat_section_link:"See map →",
+  credit_home:"Kumbh Sahayak — demo prototype · crowd figures are simulated",
+  map_section_title:"Live ghat density", map_refresh:"Refresh",
+  lvl_low:"Low", lvl_mod:"Moderate", lvl_high:"High", lvl_vhigh:"Very high",
+  map_note:"Positions reflect approximate real coordinates along the Godavari. Density values are simulated for this demo.",
+  itinerary_title:"Today's itinerary", checklist_title:"Before you go",
+  sos_title:"Emergency SOS", sos_hold:"HOLD TO ALERT", sos_hint:"Sends your live location to your emergency contact and the nearest control room.",
+  sos_sent:"✓ Alert sent",
+  family_title:"Find my group", contacts_title:"Emergency contacts",
+  contact_control:"Kumbh Control Room", contact_medical:"Medical / Ambulance", contact_lost:"Lost & Found Desk",
+  credit_demo_numbers:"Demo numbers — replace with official helpline before real deployment",
+  alerts_title:"Alert feed",
+  nav_home:"Home", nav_map:"Map", nav_plan:"Plan", nav_safety:"Safety", nav_alerts:"Alerts",
+  cr_title:"Control Room", cr_stat_total:"Estimated footfall", cr_stat_sos:"Active SOS", cr_stat_over:"Ghats over 80%", cr_stat_ghats:"Ghats monitored",
+  cr_ghats_title:"Ghat-wise load", cr_col_ghat:"Ghat", cr_col_load:"Load", cr_col_est:"Est. count",
+  cr_broadcast_title:"Broadcast an alert", cr_sev_info:"Info", cr_sev_warn:"Warning", cr_sev_crit:"Critical",
+  cr_broadcast_ph:"Message to push to all pilgrims…", cr_send:"Send broadcast",
+  cr_sos_queue_title:"Incoming SOS queue", credit_control:"Demo control-room view — for a real deployment this would sit behind operator login.",
+  cr_empty:"No active SOS alerts.", cr_ack:"Acknowledge",
+  toast_reset:"Demo reset", toast_broadcast:"Broadcast sent to pilgrims nearby", toast_sos:"SOS sent to emergency contact and control room",
+  toast_water:"Godavari water quality: Moderate. Avoid immersing items downstream of Ram Ghat.", toast_refresh:"Live data refreshed",
+  toast_welcome:"Plan ready — welcome 🙏", toast_loc_denied:"Location permission denied — sent last known area (Ram Ghat vicinity).",
+  toast_ack:"SOS acknowledged", sos_locating:"Locating…", sos_sent_loc:"Location shared: ",
+  chk_1:"Change of dry clothes in a waterproof bag", chk_2:"ID proof and a printed emergency contact card",
+  chk_3:"Refillable water bottle", chk_4:"Footwear you can walk 5+ km in",
+  chk_5:"Power bank — network gets congested near ghats", chk_6_meds:"Any regular medication, clearly labelled", chk_6_sun:"Sunscreen and a cap",
+  tl_1_t:"Arrive via {entry}", tl_1_d:"Follow the marigold signage from the entry checkpoint. Avoid the CBS overbridge after 8 AM.",
+  tl_2_t:"Security and bag check", tl_2_d:"Keep IDs handy. Separate queues for families and elders are usually faster.",
+  tl_3_t:"Holy dip at {ghat}", tl_3_d:"Chosen for your group — lower density, shorter walk, more space at the waterside.",
+  tl_4_t:"Darshan at nearby temple", tl_4_d:"A short walk from {ghat}. Expect a 20 to 30 minute queue.",
+  tl_5_t:"Head back before peak heat", tl_5_d:"Crowd pulse typically crosses High by midday. We'll alert you before it does.",
+  fd_1_t:"Crowd surge risk — Ram Ghat", fd_1_d:"Density crossed 85% of safe capacity. Rerouting suggested for all groups.", fd_1_time:"2 min ago",
+  fd_2_t:"Water quality update", fd_2_d:"Moderate turbidity reported downstream of Ram Ghat after ritual hours.", fd_2_time:"40 min ago",
+  fd_3_t:"Weather", fd_3_d:"Light rain expected 5 to 7 PM. Paths near Tapovan may get slippery.", fd_3_time:"1 hr ago",
+  fd_4_t:"Bus route update", fd_4_d:"Extra shuttle added: Nashik Road to Panchavati, every 10 min till midnight.", fd_4_time:"2 hr ago",
+  fd_5_t:"Lost & Found", fd_5_d:"A child matching description \"yellow kurta, age about 6\" found near CBS help desk.", fd_5_time:"3 hr ago",
+  entry_names:{nashik_road:"Nashik Road", cbs:"CBS", panchavati:"Panchavati", vehicle:"Own vehicle"},
+  group_names:{solo:"Solo", kids:"Family with children", elders:"Travelling with elders", large:"Large group"},
+  ghat_pick:{elders:"Ahilya Ghat", kids:"Sundar Narayan", solo:"Naroshankar Ghat", large:"Naroshankar Ghat"},
+  window_pick:{elders:"6:00–8:00 AM (cool, quiet)", kids:"7:30–9:30 AM", solo:"5:30–7:00 AM (lowest density)", large:"5:30–7:00 AM (lowest density)"},
+  walk_vehicle:"18 min from parking", walk_panchavati:"6 min", walk_default:"22 min",
+  ghat_click:"density, about {wait} min to reach the waterside",
+  cl_eyebrow:"Create your safety list", cl_title:"Bring your group\ntogether.",
+  cl_sub:"Everyone who joins this link becomes part of your live safety list — visible to your group and to Control Room if there's ever an SOS.",
+  cl_name_label:"Your name", cl_name_ph:"e.g. Rohan",
+  perm_loc_title:"Share my live location", perm_loc_desc:"Lets your group and control room find you if you press SOS.",
+  perm_notif_title:"Safety alerts", perm_notif_desc:"Get notified instantly if someone in your group presses SOS.",
+  cl_create_btn:"Create list & get link", cl_copy_btn:"Copy",
+  cl_members_title:"Your list", cl_waiting_note:"Share the link — this list updates as people join.",
+  cl_continue_btn:"Continue to app",
+  jl_eyebrow:"Join the list", jl_title:"You've been\ninvited.",
+  jl_sub:"You're joining a Kumbh group heading to {entry} · {group}. Everyone on this list can see safety status and get instant SOS alerts.",
+  jl_join_btn:"Join list",
+  jl_notfound_desc:"This list link looks invalid or has expired.", jl_notfound_cta:"Continue on your own instead",
+  toast_link_copied:"Link copied", toast_group_created:"List created — share the link", toast_joined_group:"You've joined the list",
+  badge_organizer:"Organizer", loc_status_on:"Location shared", loc_status_off:"Location off",
+},
+hi:{
+  ob1_eyebrow:"चरण 1 / 3", ob1_title:"नमस्ते 🙏\nआइए आपकी कुंभ यात्रा तय करें।", ob1_sub:"आप कहाँ से प्रवेश करेंगे? हम आपको भीड़ के आसपास से रास्ता देंगे।",
+  entry_1_t:"नाशिक रोड स्टेशन", entry_1_d:"सबसे व्यस्त प्रवेश — सर्वाधिक भीड़",
+  entry_2_t:"सेंट्रल बस स्टैंड (CBS)", entry_2_d:"राज्य परिवहन केंद्र",
+  entry_3_t:"पंचवटी", entry_3_d:"मुख्य घाटों के सबसे नज़दीक",
+  entry_4_t:"निजी वाहन", entry_4_d:"हम पार्किंग और अंतिम पैदल दूरी सुझाएंगे",
+  ob2_eyebrow:"चरण 2 / 3", ob2_title:"आपके साथ\nकौन यात्रा कर रहा है?", ob2_sub:"इससे गति, चुना गया घाट और चेतावनियाँ तय होती हैं।",
+  grp_1_t:"अकेले", grp_1_d:"तेज़ रास्ते, केवल लाइव अलर्ट",
+  grp_2_t:"बच्चों के साथ परिवार", grp_2_d:"शांत घाट, अधिक समय",
+  grp_3_t:"बुज़ुर्गों के साथ", grp_3_d:"सबसे छोटा रास्ता, बैठने की जगह",
+  grp_4_t:"बड़ा समूह (10+)", grp_4_d:"समूह मिलन-स्थल ट्रैकिंग",
+  ob3_eyebrow:"चरण 3 / 3", ob3_title:"पसंदीदा\nभाषा।", ob3_sub:"अलर्ट और SOS स्क्रीन इसी भाषा में होंगे, ऑफ़लाइन भी।",
+  btn_back:"पीछे", btn_continue:"जारी रखें", btn_build:"मेरी योजना बनाएं",
+  home_alert_t:"राम घाट क्षमता के करीब", home_alert_d:"भीड़ तेज़ी से बढ़ रही है, आज शाम 4 से 6 बजे। आपकी योजना बदल दी गई है।",
+  pulse_eyebrow:"कुल भीड़ स्थिति · गोदावरी घाट", pulse_lbl:"सुरक्षित क्षमता का", pulse_updated:"अभी अपडेट हुआ", pulse_refresh:"ऑटो-रिफ्रेश: 8s",
+  plan_section_title:"आज की आपकी योजना", plan_section_link:"पूरी योजना देखें →",
+  plan_k_entry:"प्रवेश मार्ग", plan_k_ghat:"अनुशंसित घाट", plan_k_window:"सर्वोत्तम समय", plan_k_walk:"पैदल समय",
+  quick_sos:"SOS", quick_family:"समूह खोजें", quick_map:"लाइव मैप", quick_water:"जल गुणवत्ता",
+  ghat_section_title:"अभी आसपास के घाट", ghat_section_link:"मैप देखें →",
+  credit_home:"कुंभ सहायक — डेमो प्रोटोटाइप · भीड़ के आंकड़े अनुकरणित हैं",
+  map_section_title:"लाइव घाट घनत्व", map_refresh:"रिफ्रेश करें",
+  lvl_low:"कम", lvl_mod:"मध्यम", lvl_high:"अधिक", lvl_vhigh:"बहुत अधिक",
+  map_note:"स्थिति गोदावरी के किनारे अनुमानित वास्तविक निर्देशांकों पर आधारित है। घनत्व मान इस डेमो हेतु अनुकरणित हैं।",
+  itinerary_title:"आज की यात्रा-सूची", checklist_title:"जाने से पहले",
+  sos_title:"आपातकालीन SOS", sos_hold:"अलर्ट हेतु दबाए रखें", sos_hint:"आपकी लाइव लोकेशन आपके आपातकालीन संपर्क और निकटतम नियंत्रण कक्ष को भेजी जाएगी।",
+  sos_sent:"✓ अलर्ट भेजा गया",
+  family_title:"अपना समूह खोजें", contacts_title:"आपातकालीन संपर्क",
+  contact_control:"कुंभ नियंत्रण कक्ष", contact_medical:"चिकित्सा / एम्बुलेंस", contact_lost:"खोया-पाया डेस्क",
+  credit_demo_numbers:"डेमो नंबर — वास्तविक उपयोग से पहले आधिकारिक हेल्पलाइन से बदलें",
+  alerts_title:"अलर्ट फ़ीड",
+  nav_home:"होम", nav_map:"नक़्शा", nav_plan:"योजना", nav_safety:"सुरक्षा", nav_alerts:"अलर्ट",
+  cr_title:"नियंत्रण कक्ष", cr_stat_total:"अनुमानित भीड़", cr_stat_sos:"सक्रिय SOS", cr_stat_over:"80% से अधिक घाट", cr_stat_ghats:"निगरानी में घाट",
+  cr_ghats_title:"घाट-वार भार", cr_col_ghat:"घाट", cr_col_load:"भार", cr_col_est:"अनुमानित संख्या",
+  cr_broadcast_title:"अलर्ट प्रसारित करें", cr_sev_info:"सूचना", cr_sev_warn:"चेतावनी", cr_sev_crit:"गंभीर",
+  cr_broadcast_ph:"सभी तीर्थयात्रियों को भेजा जाने वाला संदेश…", cr_send:"प्रसारण भेजें",
+  cr_sos_queue_title:"आने वाले SOS", credit_control:"डेमो नियंत्रण-कक्ष दृश्य — वास्तविक तैनाती में यह ऑपरेटर लॉगिन के पीछे होगा।",
+  cr_empty:"कोई सक्रिय SOS अलर्ट नहीं है।", cr_ack:"स्वीकार करें",
+  toast_reset:"डेमो रीसेट हुआ", toast_broadcast:"प्रसारण आसपास के तीर्थयात्रियों को भेजा गया", toast_sos:"SOS आपातकालीन संपर्क और नियंत्रण कक्ष को भेजा गया",
+  toast_water:"गोदावरी जल गुणवत्ता: मध्यम। राम घाट के नीचे वस्तुएं विसर्जित न करें।", toast_refresh:"लाइव डेटा रिफ्रेश हुआ",
+  toast_welcome:"योजना तैयार है — स्वागत है 🙏", toast_loc_denied:"लोकेशन अनुमति नहीं मिली — अंतिम ज्ञात क्षेत्र (राम घाट के पास) भेजा गया।",
+  toast_ack:"SOS स्वीकार किया गया", sos_locating:"लोकेशन खोजी जा रही है…", sos_sent_loc:"लोकेशन साझा: ",
+  chk_1:"वाटरप्रूफ बैग में सूखे कपड़े", chk_2:"पहचान पत्र और आपातकालीन संपर्क कार्ड",
+  chk_3:"पुनः भरने योग्य पानी की बोतल", chk_4:"5+ किमी चलने योग्य जूते",
+  chk_5:"पावर बैंक — घाटों के पास नेटवर्क धीमा हो जाता है", chk_6_meds:"नियमित दवाइयाँ, स्पष्ट लेबल सहित", chk_6_sun:"सनस्क्रीन और टोपी",
+  tl_1_t:"{entry} से पहुंचें", tl_1_d:"प्रवेश द्वार से मैरीगोल्ड रंग के संकेतों का पालन करें। सुबह 8 बजे के बाद CBS ओवरब्रिज से बचें।",
+  tl_2_t:"सुरक्षा और बैग जाँच", tl_2_d:"पहचान पत्र तैयार रखें। परिवारों और बुज़ुर्गों के लिए अलग कतार अक्सर तेज़ होती है।",
+  tl_3_t:"{ghat} पर पवित्र स्नान", tl_3_d:"आपके समूह के लिए चुना गया — कम भीड़, छोटा रास्ता, जल के पास अधिक जगह।",
+  tl_4_t:"पास के मंदिर में दर्शन", tl_4_d:"{ghat} से थोड़ी दूर। 20 से 30 मिनट की कतार संभव है।",
+  tl_5_t:"अधिक गर्मी से पहले वापसी करें", tl_5_d:"दोपहर तक भीड़ आमतौर पर 'अधिक' स्तर पार कर जाती है। हम पहले ही सूचित करेंगे।",
+  fd_1_t:"भीड़ का खतरा — राम घाट", fd_1_d:"घनत्व सुरक्षित क्षमता के 85% से ऊपर गया। सभी समूहों के लिए मार्ग बदलने की सलाह।", fd_1_time:"2 मिनट पहले",
+  fd_2_t:"जल गुणवत्ता अपडेट", fd_2_d:"अनुष्ठान के बाद राम घाट के नीचे मध्यम गंदलापन दर्ज।", fd_2_time:"40 मिनट पहले",
+  fd_3_t:"मौसम", fd_3_d:"शाम 5 से 7 बजे हल्की बारिश संभव। तपोवन के पास रास्ते फिसलन भरे हो सकते हैं।", fd_3_time:"1 घंटा पहले",
+  fd_4_t:"बस मार्ग अपडेट", fd_4_d:"अतिरिक्त शटल जोड़ी गई: नाशिक रोड से पंचवटी, हर 10 मिनट में आधी रात तक।", fd_4_time:"2 घंटे पहले",
+  fd_5_t:"खोया-पाया", fd_5_d:"\"पीला कुर्ता, उम्र लगभग 6\" जैसा बच्चा CBS हेल्प डेस्क के पास मिला।", fd_5_time:"3 घंटे पहले",
+  entry_names:{nashik_road:"नाशिक रोड", cbs:"CBS", panchavati:"पंचवटी", vehicle:"निजी वाहन"},
+  group_names:{solo:"अकेले", kids:"बच्चों के साथ परिवार", elders:"बुज़ुर्गों के साथ", large:"बड़ा समूह"},
+  ghat_pick:{elders:"अहिल्या घाट", kids:"सुंदर नारायण", solo:"नरोशंकर घाट", large:"नरोशंकर घाट"},
+  window_pick:{elders:"सुबह 6:00–8:00 (शांत)", kids:"सुबह 7:30–9:30", solo:"सुबह 5:30–7:00 (सबसे कम भीड़)", large:"सुबह 5:30–7:00 (सबसे कम भीड़)"},
+  walk_vehicle:"पार्किंग से 18 मिनट", walk_panchavati:"6 मिनट", walk_default:"22 मिनट",
+  ghat_click:"घनत्व, जल तक पहुँचने में लगभग {wait} मिनट",
+  cl_eyebrow:"अपनी सुरक्षा सूची बनाएं", cl_title:"अपने समूह को\nएक साथ लाएं।",
+  cl_sub:"इस लिंक से जुड़ने वाला हर व्यक्ति आपकी लाइव सुरक्षा सूची का हिस्सा बन जाता है — जो आपके समूह और SOS होने पर नियंत्रण कक्ष को दिखाई देती है।",
+  cl_name_label:"आपका नाम", cl_name_ph:"जैसे रोहन",
+  perm_loc_title:"मेरी लाइव लोकेशन साझा करें", perm_loc_desc:"SOS दबाने पर आपका समूह और नियंत्रण कक्ष आपको ढूंढ सकेंगे।",
+  perm_notif_title:"सुरक्षा अलर्ट", perm_notif_desc:"समूह में कोई SOS दबाए तो तुरंत सूचना मिलेगी।",
+  cl_create_btn:"सूची बनाएं और लिंक पाएं", cl_copy_btn:"कॉपी करें",
+  cl_members_title:"आपकी सूची", cl_waiting_note:"लिंक साझा करें — लोगों के जुड़ने पर यह सूची अपडेट होगी।",
+  cl_continue_btn:"ऐप में जारी रखें",
+  jl_eyebrow:"सूची में शामिल हों", jl_title:"आपको\nआमंत्रित किया गया है।",
+  jl_sub:"आप {entry} · {group} जाने वाले कुंभ समूह में शामिल हो रहे हैं। इस सूची में सभी की सुरक्षा स्थिति दिखती है और तुरंत SOS अलर्ट मिलते हैं।",
+  jl_join_btn:"सूची में शामिल हों",
+  jl_notfound_desc:"यह सूची लिंक अमान्य लगता है या समाप्त हो गया है।", jl_notfound_cta:"अपने आप जारी रखें",
+  toast_link_copied:"लिंक कॉपी हुआ", toast_group_created:"सूची बनाई गई — लिंक साझा करें", toast_joined_group:"आप सूची में शामिल हो गए",
+  badge_organizer:"आयोजक", loc_status_on:"लोकेशन साझा", loc_status_off:"लोकेशन बंद",
+},
+mr:{
+  ob1_eyebrow:"पायरी 1 / 3", ob1_title:"नमस्कार 🙏\nतुमची कुंभयात्रा ठरवूया.", ob1_sub:"तुम्ही कुठून प्रवेश करणार आहात? आम्ही गर्दी टाळून मार्ग दाखवू.",
+  entry_1_t:"नाशिक रोड स्टेशन", entry_1_d:"सर्वाधिक वर्दळीचे प्रवेशद्वार",
+  entry_2_t:"सेंट्रल बस स्टँड (CBS)", entry_2_d:"राज्य परिवहन केंद्र",
+  entry_3_t:"पंचवटी", entry_3_d:"मुख्य घाटांच्या सर्वात जवळ",
+  entry_4_t:"स्वतःचे वाहन", entry_4_d:"आम्ही पार्किंग व शेवटच्या टप्प्याचा मार्ग सुचवू",
+  ob2_eyebrow:"पायरी 2 / 3", ob2_title:"तुमच्यासोबत\nकोण प्रवास करत आहे?", ob2_sub:"यावरून वेग, निवडलेला घाट आणि इशारे ठरतात.",
+  grp_1_t:"एकटे", grp_1_d:"जलद मार्ग, फक्त लाइव्ह अलर्ट",
+  grp_2_t:"लहान मुलांसह कुटुंब", grp_2_d:"शांत घाट, जास्त वेळ",
+  grp_3_t:"ज्येष्ठांसोबत", grp_3_d:"सर्वात कमी चालणे, बसण्याची सोय",
+  grp_4_t:"मोठा गट (10+)", grp_4_d:"गट भेट-ठिकाण ट्रॅकिंग",
+  ob3_eyebrow:"पायरी 3 / 3", ob3_title:"पसंतीची\nभाषा.", ob3_sub:"अलर्ट व SOS स्क्रीन याच भाषेत असतील, ऑफलाइनसुद्धा.",
+  btn_back:"मागे", btn_continue:"पुढे जा", btn_build:"माझी योजना तयार करा",
+  home_alert_t:"राम घाट क्षमतेजवळ", home_alert_d:"गर्दी वेगाने वाढते आहे, आज संध्याकाळी 4 ते 6. तुमची योजना बदलली आहे.",
+  pulse_eyebrow:"एकूण गर्दी स्थिती · गोदावरी घाट", pulse_lbl:"सुरक्षित क्षमतेपैकी", pulse_updated:"आत्ताच अद्ययावत", pulse_refresh:"ऑटो-रिफ्रेश: 8s",
+  plan_section_title:"आजची तुमची योजना", plan_section_link:"संपूर्ण वेळापत्रक →",
+  plan_k_entry:"प्रवेश मार्ग", plan_k_ghat:"शिफारस केलेला घाट", plan_k_window:"सर्वोत्तम वेळ", plan_k_walk:"चालण्याचा वेळ",
+  quick_sos:"SOS", quick_family:"गट शोधा", quick_map:"लाइव्ह नकाशा", quick_water:"पाणी गुणवत्ता",
+  ghat_section_title:"जवळपासचे घाट (आत्ताची स्थिती)", ghat_section_link:"नकाशा पाहा →",
+  credit_home:"कुंभ सहायक — डेमो प्रोटोटाइप · गर्दीचे आकडे काल्पनिक आहेत",
+  map_section_title:"लाइव्ह घाट घनता", map_refresh:"रिफ्रेश करा",
+  lvl_low:"कमी", lvl_mod:"मध्यम", lvl_high:"जास्त", lvl_vhigh:"खूप जास्त",
+  map_note:"स्थाने गोदावरीकाठच्या अंदाजे खऱ्या निर्देशांकांवर आधारित आहेत. घनतेचे आकडे या डेमोसाठी काल्पनिक आहेत.",
+  itinerary_title:"आजचे वेळापत्रक", checklist_title:"निघण्यापूर्वी",
+  sos_title:"आणीबाणी SOS", sos_hold:"अलर्टसाठी दाबून ठेवा", sos_hint:"तुमचे लाइव्ह लोकेशन तुमच्या आणीबाणी संपर्काला आणि जवळच्या नियंत्रण कक्षाला पाठवले जाईल.",
+  sos_sent:"✓ अलर्ट पाठवला",
+  family_title:"माझा गट शोधा", contacts_title:"आणीबाणी संपर्क",
+  contact_control:"कुंभ नियंत्रण कक्ष", contact_medical:"वैद्यकीय / रुग्णवाहिका", contact_lost:"हरवले-सापडले कक्ष",
+  credit_demo_numbers:"डेमो क्रमांक — प्रत्यक्ष वापरापूर्वी अधिकृत हेल्पलाइनने बदला",
+  alerts_title:"अलर्ट यादी",
+  nav_home:"मुख्यपान", nav_map:"नकाशा", nav_plan:"योजना", nav_safety:"सुरक्षा", nav_alerts:"सूचना",
+  cr_title:"नियंत्रण कक्ष", cr_stat_total:"अंदाजे गर्दी", cr_stat_sos:"सक्रिय SOS", cr_stat_over:"80% पेक्षा जास्त घाट", cr_stat_ghats:"निरीक्षणाधीन घाट",
+  cr_ghats_title:"घाटनिहाय भार", cr_col_ghat:"घाट", cr_col_load:"भार", cr_col_est:"अंदाजे संख्या",
+  cr_broadcast_title:"इशारा प्रसारित करा", cr_sev_info:"माहिती", cr_sev_warn:"इशारा", cr_sev_crit:"गंभीर",
+  cr_broadcast_ph:"सर्व यात्रेकरूंना पाठवायचा संदेश…", cr_send:"प्रसारण पाठवा",
+  cr_sos_queue_title:"येणारे SOS", credit_control:"डेमो नियंत्रण-कक्ष दृश्य — प्रत्यक्षात हे ऑपरेटर लॉगिनमागे असेल.",
+  cr_empty:"सध्या कोणतेही सक्रिय SOS नाही.", cr_ack:"मान्य करा",
+  toast_reset:"डेमो रीसेट झाला", toast_broadcast:"प्रसारण जवळपासच्या यात्रेकरूंना पाठवले", toast_sos:"SOS आणीबाणी संपर्क आणि नियंत्रण कक्षाला पाठवला",
+  toast_water:"गोदावरी पाणी गुणवत्ता: मध्यम. राम घाटाच्या खालच्या बाजूला वस्तू विसर्जित करू नका.", toast_refresh:"लाइव्ह डेटा रिफ्रेश झाला",
+  toast_welcome:"योजना तयार आहे — स्वागत आहे 🙏", toast_loc_denied:"लोकेशन परवानगी नाकारली — शेवटचे ज्ञात ठिकाण (राम घाट परिसर) पाठवले.",
+  toast_ack:"SOS मान्य केला", sos_locating:"लोकेशन शोधत आहे…", sos_sent_loc:"लोकेशन शेअर केले: ",
+  chk_1:"वॉटरप्रूफ बॅगेत कोरडे कपडे", chk_2:"ओळखपत्र आणि आणीबाणी संपर्क कार्ड",
+  chk_3:"पुन्हा भरता येणारी पाण्याची बाटली", chk_4:"5+ किमी चालण्यायोग्य पादत्राणे",
+  chk_5:"पॉवर बँक — घाटांजवळ नेटवर्क मंदावते", chk_6_meds:"नियमित औषधे, स्पष्ट लेबलसह", chk_6_sun:"सनस्क्रीन आणि टोपी",
+  tl_1_t:"{entry} मार्गे पोहोचा", tl_1_d:"प्रवेश तपासणी नाक्यापासून मॅरिगोल्ड रंगाच्या पाट्या फॉलो करा. सकाळी 8 नंतर CBS उड्डाणपूल टाळा.",
+  tl_2_t:"सुरक्षा व बॅग तपासणी", tl_2_d:"ओळखपत्र तयार ठेवा. कुटुंब व ज्येष्ठांसाठी वेगळी रांग सहसा जलद असते.",
+  tl_3_t:"{ghat} येथे पवित्र स्नान", tl_3_d:"तुमच्या गटासाठी निवडलेला — कमी गर्दी, कमी चालणे, पाण्याजवळ जास्त जागा.",
+  tl_4_t:"जवळच्या मंदिरात दर्शन", tl_4_d:"{ghat} पासून थोड्या अंतरावर. 20 ते 30 मिनिटांची रांग शक्य.",
+  tl_5_t:"जास्त उन्हाआधी परत निघा", tl_5_d:"दुपारपर्यंत गर्दी सहसा 'जास्त' पातळी ओलांडते. आम्ही आधीच सूचित करू.",
+  fd_1_t:"गर्दीचा धोका — राम घाट", fd_1_d:"घनता सुरक्षित क्षमतेच्या 85% पेक्षा जास्त झाली. सर्व गटांसाठी मार्ग बदलण्याची शिफारस.", fd_1_time:"2 मिनिटांपूर्वी",
+  fd_2_t:"पाणी गुणवत्ता अद्यतन", fd_2_d:"विधीनंतर राम घाटाच्या खालच्या बाजूला मध्यम गढूळपणा नोंदवला.", fd_2_time:"40 मिनिटांपूर्वी",
+  fd_3_t:"हवामान", fd_3_d:"संध्याकाळी 5 ते 7 हलका पाऊस शक्य. तपोवनजवळचे रस्ते निसरडे होऊ शकतात.", fd_3_time:"1 तासापूर्वी",
+  fd_4_t:"बस मार्ग अद्यतन", fd_4_d:"अतिरिक्त शटल जोडली: नाशिक रोड ते पंचवटी, दर 10 मिनिटांनी मध्यरात्रीपर्यंत.", fd_4_time:"2 तासांपूर्वी",
+  fd_5_t:"हरवले-सापडले", fd_5_d:"\"पिवळा कुर्ता, अंदाजे वय 6\" असे वर्णन जुळणारा मुलगा CBS मदत केंद्राजवळ सापडला.", fd_5_time:"3 तासांपूर्वी",
+  entry_names:{nashik_road:"नाशिक रोड", cbs:"CBS", panchavati:"पंचवटी", vehicle:"स्वतःचे वाहन"},
+  group_names:{solo:"एकटे", kids:"लहान मुलांसह कुटुंब", elders:"ज्येष्ठांसोबत", large:"मोठा गट"},
+  ghat_pick:{elders:"अहिल्या घाट", kids:"सुंदर नारायण", solo:"नरोशंकर घाट", large:"नरोशंकर घाट"},
+  window_pick:{elders:"सकाळी 6:00–8:00 (शांत)", kids:"सकाळी 7:30–9:30", solo:"सकाळी 5:30–7:00 (सर्वात कमी गर्दी)", large:"सकाळी 5:30–7:00 (सर्वात कमी गर्दी)"},
+  walk_vehicle:"पार्किंगपासून 18 मिनिटे", walk_panchavati:"6 मिनिटे", walk_default:"22 मिनिटे",
+  ghat_click:"घनता, पाण्यापर्यंत पोहोचण्यास अंदाजे {wait} मिनिटे",
+  cl_eyebrow:"तुमची सुरक्षा यादी तयार करा", cl_title:"तुमचा गट\nएकत्र आणा.",
+  cl_sub:"या लिंकवरून सामील होणारी प्रत्येक व्यक्ती तुमच्या लाइव्ह सुरक्षा यादीचा भाग बनते — जी तुमच्या गटाला आणि SOS झाल्यास नियंत्रण कक्षाला दिसते.",
+  cl_name_label:"तुमचे नाव", cl_name_ph:"उदा. रोहन",
+  perm_loc_title:"माझे लाइव्ह लोकेशन शेअर करा", perm_loc_desc:"SOS दाबल्यास तुमचा गट व नियंत्रण कक्ष तुम्हाला शोधू शकतील.",
+  perm_notif_title:"सुरक्षा सूचना", perm_notif_desc:"गटातील कोणी SOS दाबल्यास लगेच सूचना मिळेल.",
+  cl_create_btn:"यादी तयार करा आणि लिंक मिळवा", cl_copy_btn:"कॉपी करा",
+  cl_members_title:"तुमची यादी", cl_waiting_note:"लिंक शेअर करा — लोक सामील होताच ही यादी अद्ययावत होईल.",
+  cl_continue_btn:"अ‍ॅपमध्ये सुरू ठेवा",
+  jl_eyebrow:"यादीत सामील व्हा", jl_title:"तुम्हाला\nआमंत्रित केले आहे.",
+  jl_sub:"तुम्ही {entry} · {group} कडे जाणाऱ्या कुंभ गटात सामील होत आहात. या यादीत सर्वांची सुरक्षा स्थिती दिसते आणि लगेच SOS सूचना मिळतात.",
+  jl_join_btn:"यादीत सामील व्हा",
+  jl_notfound_desc:"ही यादी लिंक अवैध दिसते किंवा कालबाह्य झाली आहे.", jl_notfound_cta:"स्वतः पुढे सुरू ठेवा",
+  toast_link_copied:"लिंक कॉपी झाली", toast_group_created:"यादी तयार झाली — लिंक शेअर करा", toast_joined_group:"तुम्ही यादीत सामील झालात",
+  badge_organizer:"आयोजक", loc_status_on:"लोकेशन शेअर", loc_status_off:"लोकेशन बंद",
+},
+gu:{
+  ob1_eyebrow:"પગલું 1 / 3", ob1_title:"નમસ્તે 🙏\nચાલો તમારી કુંભયાત્રા ગોઠવીએ.", ob1_sub:"તમે ક્યાંથી પ્રવેશ કરશો? અમે ભીડની આસપાસથી માર્ગ બતાવીશું.",
+  entry_1_t:"નાસિક રોડ સ્ટેશન", entry_1_d:"સૌથી વ્યસ્ત પ્રવેશ — સૌથી વધુ ભીડ",
+  entry_2_t:"સેન્ટ્રલ બસ સ્ટેન્ડ (CBS)", entry_2_d:"રાજ્ય પરિવહન કેન્દ્ર",
+  entry_3_t:"પંચવટી", entry_3_d:"મુખ્ય ઘાટોની સૌથી નજીક",
+  entry_4_t:"પોતાનું વાહન", entry_4_d:"અમે પાર્કિંગ અને છેલ્લા તબક્કાનો રસ્તો સૂચવીશું",
+  ob2_eyebrow:"પગલું 2 / 3", ob2_title:"તમારી સાથે\nકોણ મુસાફરી કરે છે?", ob2_sub:"આનાથી ગતિ, પસંદ કરેલો ઘાટ અને ચેતવણીઓ નક્કી થાય છે.",
+  grp_1_t:"એકલા", grp_1_d:"ઝડપી માર્ગો, ફક્ત લાઇવ એલર્ટ",
+  grp_2_t:"બાળકો સાથે પરિવાર", grp_2_d:"શાંત ઘાટ, વધુ સમય",
+  grp_3_t:"વડીલો સાથે", grp_3_d:"સૌથી ટૂંકું ચાલવું, બેસવાની જગ્યા",
+  grp_4_t:"મોટું જૂથ (10+)", grp_4_d:"જૂથ મિલન-સ્થળ ટ્રેકિંગ",
+  ob3_eyebrow:"પગલું 3 / 3", ob3_title:"પસંદગીની\nભાષા.", ob3_sub:"એલર્ટ અને SOS સ્ક્રીન આ ભાષામાં હશે, ઓફલાઇન પણ.",
+  btn_back:"પાછળ", btn_continue:"આગળ વધો", btn_build:"મારી યોજના બનાવો",
+  home_alert_t:"રામ ઘાટ ક્ષમતાની નજીક", home_alert_d:"ભીડ ઝડપથી વધી રહી છે, આજે સાંજે 4 થી 6. તમારી યોજના બદલાઈ ગઈ છે.",
+  pulse_eyebrow:"કુલ ભીડની સ્થિતિ · ગોદાવરી ઘાટ", pulse_lbl:"સુરક્ષિત ક્ષમતાનું", pulse_updated:"હમણાં જ અપડેટ થયું", pulse_refresh:"ઓટો-રિફ્રેશ: 8s",
+  plan_section_title:"આજની તમારી યોજના", plan_section_link:"સંપૂર્ણ યોજના જુઓ →",
+  plan_k_entry:"પ્રવેશ માર્ગ", plan_k_ghat:"ભલામણ કરેલ ઘાટ", plan_k_window:"શ્રેષ્ઠ સમય", plan_k_walk:"ચાલવાનો સમય",
+  quick_sos:"SOS", quick_family:"જૂથ શોધો", quick_map:"લાઇવ મેપ", quick_water:"પાણીની ગુણવત્તા",
+  ghat_section_title:"નજીકના ઘાટ અત્યારે", ghat_section_link:"મેપ જુઓ →",
+  credit_home:"કુંભ સહાયક — ડેમો પ્રોટોટાઇપ · ભીડના આંકડા કાલ્પનિક છે",
+  map_section_title:"લાઇવ ઘાટ ઘનતા", map_refresh:"રિફ્રેશ કરો",
+  lvl_low:"ઓછું", lvl_mod:"મધ્યમ", lvl_high:"વધુ", lvl_vhigh:"ખૂબ વધુ",
+  map_note:"સ્થાનો ગોદાવરી કિનારે અંદાજિત વાસ્તવિક કોઓર્ડિનેટ્સ પર આધારિત છે. ઘનતાના આંકડા આ ડેમો માટે કાલ્પનિક છે.",
+  itinerary_title:"આજનું સમયપત્રક", checklist_title:"જતા પહેલા",
+  sos_title:"કટોકટી SOS", sos_hold:"એલર્ટ માટે દબાવી રાખો", sos_hint:"તમારું લાઇવ લોકેશન તમારા કટોકટી સંપર્ક અને નજીકના નિયંત્રણ કક્ષને મોકલવામાં આવશે.",
+  sos_sent:"✓ એલર્ટ મોકલાયું",
+  family_title:"મારું જૂથ શોધો", contacts_title:"કટોકટી સંપર્કો",
+  contact_control:"કુંભ નિયંત્રણ કક્ષ", contact_medical:"તબીબી / એમ્બ્યુલન્સ", contact_lost:"ખોવાયેલ-મળેલ ડેસ્ક",
+  credit_demo_numbers:"ડેમો નંબરો — વાસ્તવિક ઉપયોગ પહેલા સત્તાવાર હેલ્પલાઇનથી બદલો",
+  alerts_title:"એલર્ટ ફીડ",
+  nav_home:"હોમ", nav_map:"નકશો", nav_plan:"યોજના", nav_safety:"સુરક્ષા", nav_alerts:"એલર્ટ",
+  cr_title:"નિયંત્રણ કક્ષ", cr_stat_total:"અંદાજિત ભીડ", cr_stat_sos:"સક્રિય SOS", cr_stat_over:"80% થી વધુ ઘાટ", cr_stat_ghats:"નિરીક્ષણ હેઠળ ઘાટ",
+  cr_ghats_title:"ઘાટ-વાર ભાર", cr_col_ghat:"ઘાટ", cr_col_load:"ભાર", cr_col_est:"અંદાજિત સંખ્યા",
+  cr_broadcast_title:"એલર્ટ પ્રસારિત કરો", cr_sev_info:"માહિતી", cr_sev_warn:"ચેતવણી", cr_sev_crit:"ગંભીર",
+  cr_broadcast_ph:"તમામ યાત્રિકોને મોકલવાનો સંદેશ…", cr_send:"પ્રસારણ મોકલો",
+  cr_sos_queue_title:"આવતા SOS", credit_control:"ડેમો નિયંત્રણ-કક્ષ દૃશ્ય — વાસ્તવિક ઉપયોગમાં આ ઓપરેટર લોગિન પાછળ હશે.",
+  cr_empty:"કોઈ સક્રિય SOS એલર્ટ નથી.", cr_ack:"સ્વીકારો",
+  toast_reset:"ડેમો રીસેટ થયું", toast_broadcast:"પ્રસારણ નજીકના યાત્રિકોને મોકલાયું", toast_sos:"SOS કટોકટી સંપર્ક અને નિયંત્રણ કક્ષને મોકલાયું",
+  toast_water:"ગોદાવરી પાણીની ગુણવત્તા: મધ્યમ. રામ ઘાટની નીચે વસ્તુઓ પધરાવશો નહીં.", toast_refresh:"લાઇવ ડેટા રિફ્રેશ થયો",
+  toast_welcome:"યોજના તૈયાર છે — સ્વાગત છે 🙏", toast_loc_denied:"લોકેશન પરવાનગી નકારાઈ — છેલ્લો જાણીતો વિસ્તાર (રામ ઘાટ નજીક) મોકલાયો.",
+  toast_ack:"SOS સ્વીકારાયું", sos_locating:"લોકેશન શોધાઈ રહ્યું છે…", sos_sent_loc:"લોકેશન શેર થયું: ",
+  chk_1:"વોટરપ્રૂફ બેગમાં સૂકા કપડાં", chk_2:"ઓળખપત્ર અને કટોકટી સંપર્ક કાર્ડ",
+  chk_3:"ફરી ભરી શકાય તેવી પાણીની બોટલ", chk_4:"5+ કિમી ચાલી શકાય તેવા પગરખાં",
+  chk_5:"પાવર બેંક — ઘાટો નજીક નેટવર્ક ધીમું પડે છે", chk_6_meds:"નિયમિત દવાઓ, સ્પષ્ટ લેબલ સાથે", chk_6_sun:"સનસ્ક્રીન અને ટોપી",
+  tl_1_t:"{entry} મારફતે પહોંચો", tl_1_d:"પ્રવેશ ચેકપોસ્ટથી મેરીગોલ્ડ રંગના સંકેતોને અનુસરો. સવારે 8 પછી CBS ઓવરબ્રિજ ટાળો.",
+  tl_2_t:"સુરક્ષા અને બેગ તપાસ", tl_2_d:"ઓળખપત્ર તૈયાર રાખો. પરિવારો અને વડીલો માટે અલગ કતાર સામાન્ય રીતે ઝડપી હોય છે.",
+  tl_3_t:"{ghat} પર પવિત્ર સ્નાન", tl_3_d:"તમારા જૂથ માટે પસંદ કરેલ — ઓછી ભીડ, ટૂંકું ચાલવું, પાણી પાસે વધુ જગ્યા.",
+  tl_4_t:"નજીકના મંદિરમાં દર્શન", tl_4_d:"{ghat} થી થોડે દૂર. 20 થી 30 મિનિટની કતાર શક્ય છે.",
+  tl_5_t:"વધુ ગરમી પહેલા પાછા ફરો", tl_5_d:"બપોર સુધીમાં ભીડ સામાન્ય રીતે 'વધુ' સ્તર વટાવે છે. અમે અગાઉથી જણાવીશું.",
+  fd_1_t:"ભીડનું જોખમ — રામ ઘાટ", fd_1_d:"ઘનતા સુરક્ષિત ક્ષમતાના 85% થી વધુ થઈ. બધા જૂથો માટે માર્ગ બદલવાની ભલામણ.", fd_1_time:"2 મિનિટ પહેલા",
+  fd_2_t:"પાણીની ગુણવત્તા અપડેટ", fd_2_d:"વિધિ પછી રામ ઘાટની નીચે મધ્યમ ડહોળાપણું નોંધાયું.", fd_2_time:"40 મિનિટ પહેલા",
+  fd_3_t:"હવામાન", fd_3_d:"સાંજે 5 થી 7 હળવો વરસાદ શક્ય. તપોવન નજીકના રસ્તા લપસણા થઈ શકે છે.", fd_3_time:"1 કલાક પહેલા",
+  fd_4_t:"બસ માર્ગ અપડેટ", fd_4_d:"વધારાની શટલ ઉમેરાઈ: નાસિક રોડથી પંચવટી, દર 10 મિનિટે મધ્યરાત્રિ સુધી.", fd_4_time:"2 કલાક પહેલા",
+  fd_5_t:"ખોવાયેલ-મળેલ", fd_5_d:"\"પીળો કુર્તો, અંદાજિત ઉંમર 6\" જેવું વર્ણન ધરાવતું બાળક CBS મદદ ડેસ્ક નજીક મળ્યું.", fd_5_time:"3 કલાક પહેલા",
+  entry_names:{nashik_road:"નાસિક રોડ", cbs:"CBS", panchavati:"પંચવટી", vehicle:"પોતાનું વાહન"},
+  group_names:{solo:"એકલા", kids:"બાળકો સાથે પરિવાર", elders:"વડીલો સાથે", large:"મોટું જૂથ"},
+  ghat_pick:{elders:"અહલ્યા ઘાટ", kids:"સુંદર નારાયણ", solo:"નરોશંકર ઘાટ", large:"નરોશંકર ઘાટ"},
+  window_pick:{elders:"સવારે 6:00–8:00 (શાંત)", kids:"સવારે 7:30–9:30", solo:"સવારે 5:30–7:00 (સૌથી ઓછી ભીડ)", large:"સવારે 5:30–7:00 (સૌથી ઓછી ભીડ)"},
+  walk_vehicle:"પાર્કિંગથી 18 મિનિટ", walk_panchavati:"6 મિનિટ", walk_default:"22 મિનિટ",
+  ghat_click:"ઘનતા, પાણી સુધી પહોંચવામાં લગભગ {wait} મિનિટ",
+},
+bn:{
+  ob1_eyebrow:"ধাপ ১ / ৩", ob1_title:"নমস্কার 🙏\nআপনার কুম্ভযাত্রা পরিকল্পনা করি।", ob1_sub:"আপনি কোথা থেকে প্রবেশ করবেন? আমরা ভিড় এড়িয়ে পথ দেখাব।",
+  entry_1_t:"নাসিক রোড স্টেশন", entry_1_d:"সবচেয়ে ব্যস্ত প্রবেশপথ — সর্বাধিক ভিড়",
+  entry_2_t:"সেন্ট্রাল বাস স্ট্যান্ড (CBS)", entry_2_d:"রাজ্য পরিবহন কেন্দ্র",
+  entry_3_t:"পঞ্চবটী", entry_3_d:"মূল ঘাটগুলির সবচেয়ে কাছে",
+  entry_4_t:"নিজস্ব গাড়ি", entry_4_d:"আমরা পার্কিং ও শেষ ধাপের হাঁটার পথ সুপারিশ করব",
+  ob2_eyebrow:"ধাপ ২ / ৩", ob2_title:"আপনার সাথে\nকে ভ্রমণ করছেন?", ob2_sub:"এতে গতি, বেছে নেওয়া ঘাট এবং সতর্কতা নির্ধারিত হয়।",
+  grp_1_t:"একা", grp_1_d:"দ্রুততম পথ, শুধু লাইভ অ্যালার্ট",
+  grp_2_t:"শিশুসহ পরিবার", grp_2_d:"শান্ত ঘাট, বেশি সময়",
+  grp_3_t:"বয়স্কদের সাথে", grp_3_d:"সবচেয়ে ছোট হাঁটাপথ, বসার জায়গা",
+  grp_4_t:"বড় দল (১০+)", grp_4_d:"দলের মিলনস্থল ট্র্যাকিং",
+  ob3_eyebrow:"ধাপ ৩ / ৩", ob3_title:"পছন্দের\nভাষা।", ob3_sub:"অ্যালার্ট এবং SOS স্ক্রিন এই ভাষায় থাকবে, অফলাইনেও।",
+  btn_back:"পিছনে", btn_continue:"চালিয়ে যান", btn_build:"আমার পরিকল্পনা তৈরি করুন",
+  home_alert_t:"রাম ঘাট ক্ষমতার কাছাকাছি", home_alert_d:"ভিড় দ্রুত বাড়ছে, আজ বিকেল ৪ থেকে ৬টা। আপনার পরিকল্পনা পরিবর্তন করা হয়েছে।",
+  pulse_eyebrow:"সামগ্রিক ভিড় অবস্থা · গোদাবরী ঘাট", pulse_lbl:"নিরাপদ ক্ষমতার", pulse_updated:"এইমাত্র আপডেট হয়েছে", pulse_refresh:"স্বয়ংক্রিয়-রিফ্রেশ: ৮সে",
+  plan_section_title:"আজকের আপনার পরিকল্পনা", plan_section_link:"সম্পূর্ণ পরিকল্পনা →",
+  plan_k_entry:"প্রবেশ পথ", plan_k_ghat:"প্রস্তাবিত ঘাট", plan_k_window:"সেরা সময়", plan_k_walk:"হাঁটার সময়",
+  quick_sos:"SOS", quick_family:"দল খুঁজুন", quick_map:"লাইভ মানচিত্র", quick_water:"জলের গুণমান",
+  ghat_section_title:"কাছের ঘাটগুলি এখন", ghat_section_link:"মানচিত্র দেখুন →",
+  credit_home:"কুম্ভ সহায়ক — ডেমো প্রোটোটাইপ · ভিড়ের সংখ্যা কাল্পনিক",
+  map_section_title:"লাইভ ঘাট ঘনত্ব", map_refresh:"রিফ্রেশ করুন",
+  lvl_low:"কম", lvl_mod:"মাঝারি", lvl_high:"বেশি", lvl_vhigh:"অত্যধিক",
+  map_note:"অবস্থানগুলি গোদাবরী তীরের আনুমানিক প্রকৃত স্থানাঙ্কের ভিত্তিতে। ঘনত্বের সংখ্যা এই ডেমোর জন্য কাল্পনিক।",
+  itinerary_title:"আজকের সময়সূচী", checklist_title:"যাওয়ার আগে",
+  sos_title:"জরুরি SOS", sos_hold:"অ্যালার্টের জন্য চেপে ধরুন", sos_hint:"আপনার লাইভ অবস্থান আপনার জরুরি যোগাযোগ ও নিকটতম নিয়ন্ত্রণ কক্ষে পাঠানো হবে।",
+  sos_sent:"✓ অ্যালার্ট পাঠানো হয়েছে",
+  family_title:"আমার দল খুঁজুন", contacts_title:"জরুরি যোগাযোগ",
+  contact_control:"কুম্ভ নিয়ন্ত্রণ কক্ষ", contact_medical:"চিকিৎসা / অ্যাম্বুলেন্স", contact_lost:"হারানো-প্রাপ্তি ডেস্ক",
+  credit_demo_numbers:"ডেমো নম্বর — প্রকৃত ব্যবহারের আগে সরকারি হেল্পলাইন দিয়ে পরিবর্তন করুন",
+  alerts_title:"অ্যালার্ট ফিড",
+  nav_home:"হোম", nav_map:"মানচিত্র", nav_plan:"পরিকল্পনা", nav_safety:"সুরক্ষা", nav_alerts:"অ্যালার্ট",
+  cr_title:"নিয়ন্ত্রণ কক্ষ", cr_stat_total:"আনুমানিক ভিড়", cr_stat_sos:"সক্রিয় SOS", cr_stat_over:"৮০% এর বেশি ঘাট", cr_stat_ghats:"পর্যবেক্ষণাধীন ঘাট",
+  cr_ghats_title:"ঘাট-ভিত্তিক ভার", cr_col_ghat:"ঘাট", cr_col_load:"ভার", cr_col_est:"আনুমানিক সংখ্যা",
+  cr_broadcast_title:"অ্যালার্ট সম্প্রচার করুন", cr_sev_info:"তথ্য", cr_sev_warn:"সতর্কতা", cr_sev_crit:"গুরুতর",
+  cr_broadcast_ph:"সব তীর্থযাত্রীদের কাছে পাঠানোর বার্তা…", cr_send:"সম্প্রচার পাঠান",
+  cr_sos_queue_title:"আগত SOS", credit_control:"ডেমো নিয়ন্ত্রণ-কক্ষ দৃশ্য — প্রকৃত ব্যবহারে এটি অপারেটর লগইনের পিছনে থাকবে।",
+  cr_empty:"কোনো সক্রিয় SOS অ্যালার্ট নেই।", cr_ack:"স্বীকার করুন",
+  toast_reset:"ডেমো রিসেট হয়েছে", toast_broadcast:"সম্প্রচার কাছাকাছি তীর্থযাত্রীদের পাঠানো হয়েছে", toast_sos:"SOS জরুরি যোগাযোগ ও নিয়ন্ত্রণ কক্ষে পাঠানো হয়েছে",
+  toast_water:"গোদাবরী জলের গুণমান: মাঝারি। রাম ঘাটের নিচে জিনিস বিসর্জন করবেন না।", toast_refresh:"লাইভ ডেটা রিফ্রেশ হয়েছে",
+  toast_welcome:"পরিকল্পনা প্রস্তুত — স্বাগতম 🙏", toast_loc_denied:"অবস্থান অনুমতি প্রত্যাখ্যাত — শেষ জানা এলাকা (রাম ঘাট এর কাছাকাছি) পাঠানো হয়েছে।",
+  toast_ack:"SOS স্বীকৃত হয়েছে", sos_locating:"অবস্থান খোঁজা হচ্ছে…", sos_sent_loc:"অবস্থান শেয়ার করা হয়েছে: ",
+  chk_1:"ওয়াটারপ্রুফ ব্যাগে শুকনো কাপড়", chk_2:"পরিচয়পত্র ও জরুরি যোগাযোগ কার্ড",
+  chk_3:"পুনরায় ভরা যায় এমন জলের বোতল", chk_4:"৫+ কিমি হাঁটার উপযোগী জুতো",
+  chk_5:"পাওয়ার ব্যাংক — ঘাটের কাছে নেটওয়ার্ক ধীর হয়ে যায়", chk_6_meds:"নিয়মিত ওষুধ, স্পষ্ট লেবেলসহ", chk_6_sun:"সানস্ক্রিন ও টুপি",
+  tl_1_t:"{entry} দিয়ে পৌঁছান", tl_1_d:"প্রবেশ চেকপোস্ট থেকে গাঁদা রঙের সাইনেজ অনুসরণ করুন। সকাল ৮টার পরে CBS ওভারব্রিজ এড়িয়ে চলুন।",
+  tl_2_t:"নিরাপত্তা ও ব্যাগ পরীক্ষা", tl_2_d:"পরিচয়পত্র প্রস্তুত রাখুন। পরিবার ও বয়স্কদের জন্য আলাদা লাইন সাধারণত দ্রুত হয়।",
+  tl_3_t:"{ghat} এ পবিত্র স্নান", tl_3_d:"আপনার দলের জন্য বেছে নেওয়া — কম ভিড়, ছোট হাঁটাপথ, জলের ধারে বেশি জায়গা।",
+  tl_4_t:"কাছের মন্দিরে দর্শন", tl_4_d:"{ghat} থেকে অল্প দূরে। ২০ থেকে ৩০ মিনিটের লাইন হতে পারে।",
+  tl_5_t:"অতিরিক্ত গরমের আগে ফিরে আসুন", tl_5_d:"দুপুরের মধ্যে ভিড় সাধারণত 'বেশি' স্তর অতিক্রম করে। আমরা আগে থেকেই জানাব।",
+  fd_1_t:"ভিড়ের ঝুঁকি — রাম ঘাট", fd_1_d:"ঘনত্ব নিরাপদ ক্ষমতার ৮৫% অতিক্রম করেছে। সব দলের জন্য পথ পরিবর্তনের সুপারিশ।", fd_1_time:"২ মিনিট আগে",
+  fd_2_t:"জলের গুণমান আপডেট", fd_2_d:"অনুষ্ঠানের পরে রাম ঘাটের নিচে মাঝারি ঘোলাত্ব রিপোর্ট করা হয়েছে।", fd_2_time:"৪০ মিনিট আগে",
+  fd_3_t:"আবহাওয়া", fd_3_d:"বিকেল ৫ থেকে ৭টা হালকা বৃষ্টি সম্ভব। তপোবনের কাছের পথ পিচ্ছিল হতে পারে।", fd_3_time:"১ ঘণ্টা আগে",
+  fd_4_t:"বাস রুট আপডেট", fd_4_d:"অতিরিক্ত শাটল যোগ করা হয়েছে: নাসিক রোড থেকে পঞ্চবটী, প্রতি ১০ মিনিটে মধ্যরাত পর্যন্ত।", fd_4_time:"২ ঘণ্টা আগে",
+  fd_5_t:"হারানো-প্রাপ্তি", fd_5_d:"\"হলুদ কুর্তা, বয়স আনুমানিক ৬\" বর্ণনার সাথে মিলে যাওয়া একটি শিশু CBS হেল্প ডেস্কের কাছে পাওয়া গেছে।", fd_5_time:"৩ ঘণ্টা আগে",
+  entry_names:{nashik_road:"নাসিক রোড", cbs:"CBS", panchavati:"পঞ্চবটী", vehicle:"নিজস্ব গাড়ি"},
+  group_names:{solo:"একা", kids:"শিশুসহ পরিবার", elders:"বয়স্কদের সাথে", large:"বড় দল"},
+  ghat_pick:{elders:"অহল্যা ঘাট", kids:"সুন্দর নারায়ণ", solo:"নরোশঙ্কর ঘাট", large:"নরোশঙ্কর ঘাট"},
+  window_pick:{elders:"সকাল ৬:০০–৮:০০ (শান্ত)", kids:"সকাল ৭:৩০–৯:৩০", solo:"সকাল ৫:৩০–৭:০০ (সর্বনিম্ন ভিড়)", large:"সকাল ৫:৩০–৭:০০ (সর্বনিম্ন ভিড়)"},
+  walk_vehicle:"পার্কিং থেকে ১৮ মিনিট", walk_panchavati:"৬ মিনিট", walk_default:"২২ মিনিট",
+  ghat_click:"ঘনত্ব, জলের ধারে পৌঁছাতে আনুমানিক {wait} মিনিট",
+},
+pa:{
+  ob1_eyebrow:"ਪੜਾਅ 1 / 3", ob1_title:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ 🙏\nਆਓ ਤੁਹਾਡੀ ਕੁੰਭ ਯਾਤਰਾ ਦੀ ਯੋਜਨਾ ਬਣਾਈਏ।", ob1_sub:"ਤੁਸੀਂ ਕਿੱਥੋਂ ਦਾਖਲ ਹੋਵੋਗੇ? ਅਸੀਂ ਭੀੜ ਤੋਂ ਬਚ ਕੇ ਰਸਤਾ ਦਿਖਾਵਾਂਗੇ।",
+  entry_1_t:"ਨਾਸਿਕ ਰੋਡ ਸਟੇਸ਼ਨ", entry_1_d:"ਸਭ ਤੋਂ ਵਿਅਸਤ ਪ੍ਰਵੇਸ਼ — ਸਭ ਤੋਂ ਵੱਧ ਭੀੜ",
+  entry_2_t:"ਸੈਂਟਰਲ ਬੱਸ ਸਟੈਂਡ (CBS)", entry_2_d:"ਰਾਜ ਟਰਾਂਸਪੋਰਟ ਕੇਂਦਰ",
+  entry_3_t:"ਪੰਚਵਟੀ", entry_3_d:"ਮੁੱਖ ਘਾਟਾਂ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ",
+  entry_4_t:"ਆਪਣਾ ਵਾਹਨ", entry_4_d:"ਅਸੀਂ ਪਾਰਕਿੰਗ ਅਤੇ ਆਖਰੀ ਪੈਦਲ ਰਸਤਾ ਸੁਝਾਵਾਂਗੇ",
+  ob2_eyebrow:"ਪੜਾਅ 2 / 3", ob2_title:"ਤੁਹਾਡੇ ਨਾਲ\nਕੌਣ ਯਾਤਰਾ ਕਰ ਰਿਹਾ ਹੈ?", ob2_sub:"ਇਸ ਨਾਲ ਰਫ਼ਤਾਰ, ਚੁਣਿਆ ਘਾਟ ਅਤੇ ਚੇਤਾਵਨੀਆਂ ਤੈਅ ਹੁੰਦੀਆਂ ਹਨ।",
+  grp_1_t:"ਇਕੱਲੇ", grp_1_d:"ਤੇਜ਼ ਰਸਤੇ, ਸਿਰਫ਼ ਲਾਈਵ ਅਲਰਟ",
+  grp_2_t:"ਬੱਚਿਆਂ ਨਾਲ ਪਰਿਵਾਰ", grp_2_d:"ਸ਼ਾਂਤ ਘਾਟ, ਵੱਧ ਸਮਾਂ",
+  grp_3_t:"ਬਜ਼ੁਰਗਾਂ ਨਾਲ", grp_3_d:"ਸਭ ਤੋਂ ਛੋਟਾ ਪੈਦਲ ਰਸਤਾ, ਬੈਠਣ ਦੀ ਥਾਂ",
+  grp_4_t:"ਵੱਡਾ ਸਮੂਹ (10+)", grp_4_d:"ਸਮੂਹ ਮਿਲਣ-ਸਥਾਨ ਟਰੈਕਿੰਗ",
+  ob3_eyebrow:"ਪੜਾਅ 3 / 3", ob3_title:"ਪਸੰਦੀਦਾ\nਭਾਸ਼ਾ।", ob3_sub:"ਅਲਰਟ ਅਤੇ SOS ਸਕ੍ਰੀਨ ਇਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਹੋਣਗੇ, ਆਫਲਾਈਨ ਵੀ।",
+  btn_back:"ਪਿੱਛੇ", btn_continue:"ਜਾਰੀ ਰੱਖੋ", btn_build:"ਮੇਰੀ ਯੋਜਨਾ ਬਣਾਓ",
+  home_alert_t:"ਰਾਮ ਘਾਟ ਸਮਰੱਥਾ ਦੇ ਨੇੜੇ", home_alert_d:"ਭੀੜ ਤੇਜ਼ੀ ਨਾਲ ਵੱਧ ਰਹੀ ਹੈ, ਅੱਜ ਸ਼ਾਮ 4 ਤੋਂ 6 ਵਜੇ। ਤੁਹਾਡੀ ਯੋਜਨਾ ਬਦਲ ਦਿੱਤੀ ਗਈ ਹੈ।",
+  pulse_eyebrow:"ਕੁੱਲ ਭੀੜ ਸਥਿਤੀ · ਗੋਦਾਵਰੀ ਘਾਟ", pulse_lbl:"ਸੁਰੱਖਿਅਤ ਸਮਰੱਥਾ ਦਾ", pulse_updated:"ਹੁਣੇ ਅੱਪਡੇਟ ਹੋਇਆ", pulse_refresh:"ਆਟੋ-ਰਿਫ੍ਰੈਸ਼: 8s",
+  plan_section_title:"ਅੱਜ ਦੀ ਤੁਹਾਡੀ ਯੋਜਨਾ", plan_section_link:"ਪੂਰੀ ਯੋਜਨਾ →",
+  plan_k_entry:"ਪ੍ਰਵੇਸ਼ ਰਸਤਾ", plan_k_ghat:"ਸਿਫਾਰਸ਼ੀ ਘਾਟ", plan_k_window:"ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾਂ", plan_k_walk:"ਪੈਦਲ ਸਮਾਂ",
+  quick_sos:"SOS", quick_family:"ਸਮੂਹ ਲੱਭੋ", quick_map:"ਲਾਈਵ ਨਕਸ਼ਾ", quick_water:"ਪਾਣੀ ਦੀ ਗੁਣਵੱਤਾ",
+  ghat_section_title:"ਹੁਣ ਨੇੜਲੇ ਘਾਟ", ghat_section_link:"ਨਕਸ਼ਾ ਵੇਖੋ →",
+  credit_home:"ਕੁੰਭ ਸਹਾਇਕ — ਡੈਮੋ ਪ੍ਰੋਟੋਟਾਈਪ · ਭੀੜ ਦੇ ਅੰਕੜੇ ਕਾਲਪਨਿਕ ਹਨ",
+  map_section_title:"ਲਾਈਵ ਘਾਟ ਘਣਤਾ", map_refresh:"ਰਿਫ੍ਰੈਸ਼ ਕਰੋ",
+  lvl_low:"ਘੱਟ", lvl_mod:"ਦਰਮਿਆਨਾ", lvl_high:"ਵੱਧ", lvl_vhigh:"ਬਹੁਤ ਵੱਧ",
+  map_note:"ਸਥਾਨ ਗੋਦਾਵਰੀ ਕਿਨਾਰੇ ਦੇ ਅਨੁਮਾਨਿਤ ਅਸਲ ਕੋਆਰਡੀਨੇਟਾਂ 'ਤੇ ਆਧਾਰਿਤ ਹਨ। ਘਣਤਾ ਦੇ ਅੰਕੜੇ ਇਸ ਡੈਮੋ ਲਈ ਕਾਲਪਨਿਕ ਹਨ।",
+  itinerary_title:"ਅੱਜ ਦਾ ਸਮਾਂ-ਸਾਰਣੀ", checklist_title:"ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ",
+  sos_title:"ਐਮਰਜੈਂਸੀ SOS", sos_hold:"ਅਲਰਟ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ", sos_hint:"ਤੁਹਾਡੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਤੁਹਾਡੇ ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ ਅਤੇ ਨੇੜਲੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਭੇਜੀ ਜਾਵੇਗੀ।",
+  sos_sent:"✓ ਅਲਰਟ ਭੇਜਿਆ ਗਿਆ",
+  family_title:"ਮੇਰਾ ਸਮੂਹ ਲੱਭੋ", contacts_title:"ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ",
+  contact_control:"ਕੁੰਭ ਕੰਟਰੋਲ ਰੂਮ", contact_medical:"ਮੈਡੀਕਲ / ਐਂਬੂਲੈਂਸ", contact_lost:"ਗੁੰਮ-ਮਿਲੇ ਡੈਸਕ",
+  credit_demo_numbers:"ਡੈਮੋ ਨੰਬਰ — ਅਸਲ ਵਰਤੋਂ ਤੋਂ ਪਹਿਲਾਂ ਸਰਕਾਰੀ ਹੈਲਪਲਾਈਨ ਨਾਲ ਬਦਲੋ",
+  alerts_title:"ਅਲਰਟ ਫੀਡ",
+  nav_home:"ਹੋਮ", nav_map:"ਨਕਸ਼ਾ", nav_plan:"ਯੋਜਨਾ", nav_safety:"ਸੁਰੱਖਿਆ", nav_alerts:"ਅਲਰਟ",
+  cr_title:"ਕੰਟਰੋਲ ਰੂਮ", cr_stat_total:"ਅਨੁਮਾਨਿਤ ਭੀੜ", cr_stat_sos:"ਸਰਗਰਮ SOS", cr_stat_over:"80% ਤੋਂ ਵੱਧ ਘਾਟ", cr_stat_ghats:"ਨਿਗਰਾਨੀ ਅਧੀਨ ਘਾਟ",
+  cr_ghats_title:"ਘਾਟ-ਵਾਰ ਭਾਰ", cr_col_ghat:"ਘਾਟ", cr_col_load:"ਭਾਰ", cr_col_est:"ਅਨੁਮਾਨਿਤ ਗਿਣਤੀ",
+  cr_broadcast_title:"ਅਲਰਟ ਪ੍ਰਸਾਰਿਤ ਕਰੋ", cr_sev_info:"ਜਾਣਕਾਰੀ", cr_sev_warn:"ਚੇਤਾਵਨੀ", cr_sev_crit:"ਗੰਭੀਰ",
+  cr_broadcast_ph:"ਸਾਰੇ ਯਾਤਰੀਆਂ ਨੂੰ ਭੇਜਣ ਵਾਲਾ ਸੁਨੇਹਾ…", cr_send:"ਪ੍ਰਸਾਰਣ ਭੇਜੋ",
+  cr_sos_queue_title:"ਆ ਰਹੇ SOS", credit_control:"ਡੈਮੋ ਕੰਟਰੋਲ-ਰੂਮ ਦ੍ਰਿਸ਼ — ਅਸਲ ਵਰਤੋਂ ਵਿੱਚ ਇਹ ਓਪਰੇਟਰ ਲੌਗਇਨ ਪਿੱਛੇ ਹੋਵੇਗਾ।",
+  cr_empty:"ਕੋਈ ਸਰਗਰਮ SOS ਅਲਰਟ ਨਹੀਂ।", cr_ack:"ਸਵੀਕਾਰ ਕਰੋ",
+  toast_reset:"ਡੈਮੋ ਰੀਸੈਟ ਹੋਇਆ", toast_broadcast:"ਪ੍ਰਸਾਰਣ ਨੇੜਲੇ ਯਾਤਰੀਆਂ ਨੂੰ ਭੇਜਿਆ ਗਿਆ", toast_sos:"SOS ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ ਅਤੇ ਕੰਟਰੋਲ ਰੂਮ ਨੂੰ ਭੇਜਿਆ ਗਿਆ",
+  toast_water:"ਗੋਦਾਵਰੀ ਪਾਣੀ ਦੀ ਗੁਣਵੱਤਾ: ਦਰਮਿਆਨੀ। ਰਾਮ ਘਾਟ ਦੇ ਹੇਠਾਂ ਚੀਜ਼ਾਂ ਨਾ ਵਹਾਓ।", toast_refresh:"ਲਾਈਵ ਡਾਟਾ ਰਿਫ੍ਰੈਸ਼ ਹੋਇਆ",
+  toast_welcome:"ਯੋਜਨਾ ਤਿਆਰ ਹੈ — ਜੀ ਆਇਆਂ ਨੂੰ 🙏", toast_loc_denied:"ਲੋਕੇਸ਼ਨ ਇਜਾਜ਼ਤ ਇਨਕਾਰ — ਆਖਰੀ ਜਾਣਿਆ ਖੇਤਰ (ਰਾਮ ਘਾਟ ਨੇੜੇ) ਭੇਜਿਆ ਗਿਆ।",
+  toast_ack:"SOS ਸਵੀਕਾਰ ਕੀਤਾ ਗਿਆ", sos_locating:"ਲੋਕੇਸ਼ਨ ਲੱਭੀ ਜਾ ਰਹੀ ਹੈ…", sos_sent_loc:"ਲੋਕੇਸ਼ਨ ਸਾਂਝੀ ਕੀਤੀ: ",
+  chk_1:"ਵਾਟਰਪਰੂਫ ਬੈਗ ਵਿੱਚ ਸੁੱਕੇ ਕੱਪੜੇ", chk_2:"ਪਛਾਣ ਪੱਤਰ ਅਤੇ ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ ਕਾਰਡ",
+  chk_3:"ਦੁਬਾਰਾ ਭਰਨਯੋਗ ਪਾਣੀ ਦੀ ਬੋਤਲ", chk_4:"5+ ਕਿਲੋਮੀਟਰ ਤੁਰਨ ਯੋਗ ਜੁੱਤੇ",
+  chk_5:"ਪਾਵਰ ਬੈਂਕ — ਘਾਟਾਂ ਨੇੜੇ ਨੈੱਟਵਰਕ ਹੌਲੀ ਹੋ ਜਾਂਦਾ ਹੈ", chk_6_meds:"ਨਿਯਮਤ ਦਵਾਈਆਂ, ਸਪਸ਼ਟ ਲੇਬਲ ਨਾਲ", chk_6_sun:"ਸਨਸਕਰੀਨ ਅਤੇ ਟੋਪੀ",
+  tl_1_t:"{entry} ਰਾਹੀਂ ਪਹੁੰਚੋ", tl_1_d:"ਪ੍ਰਵੇਸ਼ ਚੈੱਕਪੋਸਟ ਤੋਂ ਮੈਰੀਗੋਲਡ ਰੰਗ ਦੇ ਸੰਕੇਤਾਂ ਦਾ ਪਾਲਣ ਕਰੋ। ਸਵੇਰੇ 8 ਵਜੇ ਬਾਅਦ CBS ਓਵਰਬ੍ਰਿਜ ਤੋਂ ਬਚੋ।",
+  tl_2_t:"ਸੁਰੱਖਿਆ ਅਤੇ ਬੈਗ ਜਾਂਚ", tl_2_d:"ਪਛਾਣ ਪੱਤਰ ਤਿਆਰ ਰੱਖੋ। ਪਰਿਵਾਰਾਂ ਅਤੇ ਬਜ਼ੁਰਗਾਂ ਲਈ ਵੱਖਰੀ ਲਾਈਨ ਆਮ ਤੌਰ 'ਤੇ ਤੇਜ਼ ਹੁੰਦੀ ਹੈ।",
+  tl_3_t:"{ghat} 'ਤੇ ਪਵਿੱਤਰ ਇਸ਼ਨਾਨ", tl_3_d:"ਤੁਹਾਡੇ ਸਮੂਹ ਲਈ ਚੁਣਿਆ ਗਿਆ — ਘੱਟ ਭੀੜ, ਛੋਟਾ ਪੈਦਲ ਰਸਤਾ, ਪਾਣੀ ਕੋਲ ਵੱਧ ਥਾਂ।",
+  tl_4_t:"ਨੇੜਲੇ ਮੰਦਰ ਵਿੱਚ ਦਰਸ਼ਨ", tl_4_d:"{ghat} ਤੋਂ ਥੋੜ੍ਹੀ ਦੂਰ। 20 ਤੋਂ 30 ਮਿੰਟ ਦੀ ਲਾਈਨ ਸੰਭਵ।",
+  tl_5_t:"ਵੱਧ ਗਰਮੀ ਤੋਂ ਪਹਿਲਾਂ ਵਾਪਸ ਜਾਓ", tl_5_d:"ਦੁਪਹਿਰ ਤੱਕ ਭੀੜ ਆਮ ਤੌਰ 'ਤੇ 'ਵੱਧ' ਪੱਧਰ ਪਾਰ ਕਰ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦੱਸਾਂਗੇ।",
+  fd_1_t:"ਭੀੜ ਦਾ ਖਤਰਾ — ਰਾਮ ਘਾਟ", fd_1_d:"ਘਣਤਾ ਸੁਰੱਖਿਅਤ ਸਮਰੱਥਾ ਦੇ 85% ਤੋਂ ਵੱਧ ਗਈ। ਸਾਰੇ ਸਮੂਹਾਂ ਲਈ ਰਸਤਾ ਬਦਲਣ ਦੀ ਸਿਫਾਰਸ਼।", fd_1_time:"2 ਮਿੰਟ ਪਹਿਲਾਂ",
+  fd_2_t:"ਪਾਣੀ ਦੀ ਗੁਣਵੱਤਾ ਅੱਪਡੇਟ", fd_2_d:"ਰਸਮ ਤੋਂ ਬਾਅਦ ਰਾਮ ਘਾਟ ਦੇ ਹੇਠਾਂ ਦਰਮਿਆਨੀ ਗੰਦਲਾਪਣ ਦਰਜ ਕੀਤਾ ਗਿਆ।", fd_2_time:"40 ਮਿੰਟ ਪਹਿਲਾਂ",
+  fd_3_t:"ਮੌਸਮ", fd_3_d:"ਸ਼ਾਮ 5 ਤੋਂ 7 ਵਜੇ ਹਲਕੀ ਬਾਰਿਸ਼ ਸੰਭਵ। ਤਪੋਵਨ ਨੇੜੇ ਰਸਤੇ ਤਿਲਕਣੇ ਹੋ ਸਕਦੇ ਹਨ।", fd_3_time:"1 ਘੰਟਾ ਪਹਿਲਾਂ",
+  fd_4_t:"ਬੱਸ ਰੂਟ ਅੱਪਡੇਟ", fd_4_d:"ਵਾਧੂ ਸ਼ਟਲ ਜੋੜੀ ਗਈ: ਨਾਸਿਕ ਰੋਡ ਤੋਂ ਪੰਚਵਟੀ, ਹਰ 10 ਮਿੰਟ ਅੱਧੀ ਰਾਤ ਤੱਕ।", fd_4_time:"2 ਘੰਟੇ ਪਹਿਲਾਂ",
+  fd_5_t:"ਗੁੰਮ-ਮਿਲੇ", fd_5_d:"\"ਪੀਲਾ ਕੁੜਤਾ, ਅੰਦਾਜ਼ਨ ਉਮਰ 6\" ਵਰਗਾ ਵਰਣਨ ਰੱਖਣ ਵਾਲਾ ਬੱਚਾ CBS ਮਦਦ ਡੈਸਕ ਨੇੜੇ ਮਿਲਿਆ।", fd_5_time:"3 ਘੰਟੇ ਪਹਿਲਾਂ",
+  entry_names:{nashik_road:"ਨਾਸਿਕ ਰੋਡ", cbs:"CBS", panchavati:"ਪੰਚਵਟੀ", vehicle:"ਆਪਣਾ ਵਾਹਨ"},
+  group_names:{solo:"ਇਕੱਲੇ", kids:"ਬੱਚਿਆਂ ਨਾਲ ਪਰਿਵਾਰ", elders:"ਬਜ਼ੁਰਗਾਂ ਨਾਲ", large:"ਵੱਡਾ ਸਮੂਹ"},
+  ghat_pick:{elders:"ਅਹਿਲਿਆ ਘਾਟ", kids:"ਸੁੰਦਰ ਨਰਾਇਣ", solo:"ਨਰੋਸ਼ੰਕਰ ਘਾਟ", large:"ਨਰੋਸ਼ੰਕਰ ਘਾਟ"},
+  window_pick:{elders:"ਸਵੇਰੇ 6:00–8:00 (ਸ਼ਾਂਤ)", kids:"ਸਵੇਰੇ 7:30–9:30", solo:"ਸਵੇਰੇ 5:30–7:00 (ਸਭ ਤੋਂ ਘੱਟ ਭੀੜ)", large:"ਸਵੇਰੇ 5:30–7:00 (ਸਭ ਤੋਂ ਘੱਟ ਭੀੜ)"},
+  walk_vehicle:"ਪਾਰਕਿੰਗ ਤੋਂ 18 ਮਿੰਟ", walk_panchavati:"6 ਮਿੰਟ", walk_default:"22 ਮਿੰਟ",
+  ghat_click:"ਘਣਤਾ, ਪਾਣੀ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਲਗਭਗ {wait} ਮਿੰਟ",
+},
+ta:{
+  ob1_eyebrow:"படி 1 / 3", ob1_title:"வணக்கம் 🙏\nஉங்கள் கும்ப யாத்திரையை திட்டமிடுவோம்.", ob1_sub:"நீங்கள் எங்கிருந்து நுழைவீர்கள்? கூட்டத்தைத் தவிர்த்து வழி காட்டுவோம்.",
+  entry_1_t:"நாசிக் ரோடு நிலையம்", entry_1_d:"மிகவும் பரபரப்பான நுழைவு — அதிக கூட்டம்",
+  entry_2_t:"மத்திய பேருந்து நிலையம் (CBS)", entry_2_d:"மாநில போக்குவரத்து மையம்",
+  entry_3_t:"பஞ்சவடி", entry_3_d:"முக்கிய படித்துறைகளுக்கு மிக அருகில்",
+  entry_4_t:"சொந்த வாகனம்", entry_4_d:"வாகன நிறுத்தம் மற்றும் கடைசி நடைப்பயணத்தை பரிந்துரைப்போம்",
+  ob2_eyebrow:"படி 2 / 3", ob2_title:"உங்களுடன்\nயார் பயணிக்கிறார்கள்?", ob2_sub:"இது வேகம், தேர்ந்தெடுக்கப்பட்ட படித்துறை மற்றும் எச்சரிக்கைகளை தீர்மானிக்கிறது.",
+  grp_1_t:"தனியாக", grp_1_d:"விரைவான வழிகள், நேரடி எச்சரிக்கைகள் மட்டும்",
+  grp_2_t:"குழந்தைகளுடன் குடும்பம்", grp_2_d:"அமைதியான படித்துறைகள், அதிக நேரம்",
+  grp_3_t:"முதியோருடன்", grp_3_d:"குறுகிய நடைபயணம், அமர இடம்",
+  grp_4_t:"பெரிய குழு (10+)", grp_4_d:"குழு சந்திப்பு இட கண்காணிப்பு",
+  ob3_eyebrow:"படி 3 / 3", ob3_title:"விருப்பமான\nமொழி.", ob3_sub:"எச்சரிக்கைகள் மற்றும் SOS திரை இந்த மொழியில் இருக்கும், ஆஃப்லைனிலும்.",
+  btn_back:"பின்", btn_continue:"தொடரவும்", btn_build:"எனது திட்டத்தை உருவாக்கு",
+  home_alert_t:"ராம் காட் திறனை நெருங்குகிறது", home_alert_d:"கூட்டம் வேகமாக அதிகரிக்கிறது, இன்று மாலை 4 முதல் 6 வரை. உங்கள் திட்டம் மாற்றப்பட்டுள்ளது.",
+  pulse_eyebrow:"மொத்த கூட்ட நிலை · கோதாவரி படித்துறைகள்", pulse_lbl:"பாதுகாப்பான திறனில்", pulse_updated:"இப்போதுதான் புதுப்பிக்கப்பட்டது", pulse_refresh:"தானியங்கி-புதுப்பிப்பு: 8வி",
+  plan_section_title:"இன்றைய உங்கள் திட்டம்", plan_section_link:"முழு பயணத் திட்டம் →",
+  plan_k_entry:"நுழைவு வழி", plan_k_ghat:"பரிந்துரைக்கப்பட்ட படித்துறை", plan_k_window:"சிறந்த நேரம்", plan_k_walk:"நடை நேரம்",
+  quick_sos:"SOS", quick_family:"குழுவைக் கண்டறி", quick_map:"நேரடி வரைபடம்", quick_water:"நீர் தரம்",
+  ghat_section_title:"அருகிலுள்ள படித்துறைகள் இப்போது", ghat_section_link:"வரைபடம் காண →",
+  credit_home:"கும்ப் சஹாயக் — டெமோ முன்மாதிரி · கூட்ட எண்கள் கற்பனையானவை",
+  map_section_title:"நேரடி படித்துறை அடர்த்தி", map_refresh:"புதுப்பிக்கவும்",
+  lvl_low:"குறைவு", lvl_mod:"மிதமான", lvl_high:"அதிகம்", lvl_vhigh:"மிக அதிகம்",
+  map_note:"இடங்கள் கோதாவரி கரையோரத்தின் தோராயமான உண்மையான ஆயங்களை அடிப்படையாகக் கொண்டவை. அடர்த்தி மதிப்புகள் இந்த டெமோவிற்கு கற்பனையானவை.",
+  itinerary_title:"இன்றைய பயணத் திட்டம்", checklist_title:"கிளம்பும் முன்",
+  sos_title:"அவசர SOS", sos_hold:"எச்சரிக்கைக்கு அழுத்திப் பிடிக்கவும்", sos_hint:"உங்கள் நேரடி இருப்பிடம் உங்கள் அவசர தொடர்பு மற்றும் அருகிலுள்ள கட்டுப்பாட்டு அறைக்கு அனுப்பப்படும்.",
+  sos_sent:"✓ எச்சரிக்கை அனுப்பப்பட்டது",
+  family_title:"எனது குழுவைக் கண்டறி", contacts_title:"அவசர தொடர்புகள்",
+  contact_control:"கும்ப் கட்டுப்பாட்டு அறை", contact_medical:"மருத்துவம் / ஆம்புலன்ஸ்", contact_lost:"தொலைந்த-கிடைத்த மேசை",
+  credit_demo_numbers:"டெமோ எண்கள் — உண்மையான பயன்பாட்டிற்கு முன் அதிகாரப்பூர்வ ஹெல்ப்லைனுடன் மாற்றவும்",
+  alerts_title:"எச்சரிக்கை ஊட்டம்",
+  nav_home:"முகப்பு", nav_map:"வரைபடம்", nav_plan:"திட்டம்", nav_safety:"பாதுகாப்பு", nav_alerts:"எச்சரிக்கைகள்",
+  cr_title:"கட்டுப்பாட்டு அறை", cr_stat_total:"மதிப்பிடப்பட்ட கூட்டம்", cr_stat_sos:"செயலில் உள்ள SOS", cr_stat_over:"80%க்கு மேல் படித்துறைகள்", cr_stat_ghats:"கண்காணிக்கப்படும் படித்துறைகள்",
+  cr_ghats_title:"படித்துறை வாரியான சுமை", cr_col_ghat:"படித்துறை", cr_col_load:"சுமை", cr_col_est:"மதிப்பிடப்பட்ட எண்ணிக்கை",
+  cr_broadcast_title:"எச்சரிக்கையை ஒளிபரப்பு செய்யவும்", cr_sev_info:"தகவல்", cr_sev_warn:"எச்சரிக்கை", cr_sev_crit:"கடுமையான",
+  cr_broadcast_ph:"அனைத்து யாத்ரீகர்களுக்கும் அனுப்ப வேண்டிய செய்தி…", cr_send:"ஒளிபரப்பு அனுப்பு",
+  cr_sos_queue_title:"வரும் SOS", credit_control:"டெமோ கட்டுப்பாட்டு-அறை காட்சி — உண்மையான பயன்பாட்டில் இது இயக்குனர் உள்நுழைவுக்குப் பின்னால் இருக்கும்.",
+  cr_empty:"செயலில் உள்ள SOS எச்சரிக்கைகள் இல்லை.", cr_ack:"ஏற்றுக்கொள்ளவும்",
+  toast_reset:"டெமோ மீட்டமைக்கப்பட்டது", toast_broadcast:"ஒளிபரப்பு அருகிலுள்ள யாத்ரீகர்களுக்கு அனுப்பப்பட்டது", toast_sos:"SOS அவசர தொடர்பு மற்றும் கட்டுப்பாட்டு அறைக்கு அனுப்பப்பட்டது",
+  toast_water:"கோதாவரி நீர் தரம்: மிதமானது. ராம் காட்டுக்கு கீழே பொருட்களை நிமிர்த்த வேண்டாம்.", toast_refresh:"நேரடி தரவு புதுப்பிக்கப்பட்டது",
+  toast_welcome:"திட்டம் தயார் — வரவேற்கிறோம் 🙏", toast_loc_denied:"இருப்பிட அனுமதி மறுக்கப்பட்டது — கடைசியாக அறியப்பட்ட பகுதி (ராம் காட் அருகில்) அனுப்பப்பட்டது.",
+  toast_ack:"SOS ஏற்கப்பட்டது", sos_locating:"இருப்பிடம் கண்டறியப்படுகிறது…", sos_sent_loc:"இருப்பிடம் பகிரப்பட்டது: ",
+  chk_1:"நீர்ப்புகா பையில் உலர்ந்த ஆடைகள்", chk_2:"அடையாள அட்டை மற்றும் அவசர தொடர்பு அட்டை",
+  chk_3:"மீண்டும் நிரப்பக்கூடிய நீர் பாட்டில்", chk_4:"5+ கிமீ நடக்கக்கூடிய காலணிகள்",
+  chk_5:"பவர் பேங்க் — படித்துறைகளுக்கு அருகில் நெட்வொர்க் மெதுவாகிறது", chk_6_meds:"வழக்கமான மருந்துகள், தெளிவான லேபிளுடன்", chk_6_sun:"சன்ஸ்கிரீன் மற்றும் தொப்பி",
+  tl_1_t:"{entry} வழியாக வாருங்கள்", tl_1_d:"நுழைவு சோதனைச் சாவடியிலிருந்து மேரிகோல்ட் நிற அடையாளங்களைப் பின்பற்றவும். காலை 8 மணிக்குப் பிறகு CBS மேம்பாலத்தைத் தவிர்க்கவும்.",
+  tl_2_t:"பாதுகாப்பு மற்றும் பை சோதனை", tl_2_d:"அடையாள அட்டைகளை தயாராக வைத்திருங்கள். குடும்பங்கள் மற்றும் முதியோருக்கான தனி வரிசை பொதுவாக வேகமானது.",
+  tl_3_t:"{ghat} இல் புனித நீராடல்", tl_3_d:"உங்கள் குழுவிற்காக தேர்ந்தெடுக்கப்பட்டது — குறைந்த கூட்டம், குறுகிய நடைபயணம், நீரோரத்தில் அதிக இடம்.",
+  tl_4_t:"அருகிலுள்ள கோவிலில் தரிசனம்", tl_4_d:"{ghat} இலிருந்து சிறிது தூரம். 20 முதல் 30 நிமிட வரிசை இருக்கலாம்.",
+  tl_5_t:"அதிக வெப்பத்திற்கு முன் திரும்புங்கள்", tl_5_d:"மதியத்திற்குள் கூட்டம் பொதுவாக 'அதிகம்' நிலையைக் கடக்கும். நாங்கள் முன்கூட்டியே தெரிவிப்போம்.",
+  fd_1_t:"கூட்ட ஆபத்து — ராம் காட்", fd_1_d:"அடர்த்தி பாதுகாப்பான திறனில் 85%ஐ கடந்தது. அனைத்து குழுக்களுக்கும் வழி மாற்ற பரிந்துரை.", fd_1_time:"2 நிமிடங்களுக்கு முன்",
+  fd_2_t:"நீர் தர புதுப்பிப்பு", fd_2_d:"சடங்குக்குப் பிறகு ராம் காட்டுக்கு கீழே மிதமான கலங்கல் தன்மை பதிவு செய்யப்பட்டது.", fd_2_time:"40 நிமிடங்களுக்கு முன்",
+  fd_3_t:"வானிலை", fd_3_d:"மாலை 5 முதல் 7 வரை லேசான மழை சாத்தியம். தபோவனுக்கு அருகிலுள்ள பாதைகள் வழுக்கலாக இருக்கலாம்.", fd_3_time:"1 மணி நேரத்திற்கு முன்",
+  fd_4_t:"பேருந்து பாதை புதுப்பிப்பு", fd_4_d:"கூடுதல் ஷட்டில் சேர்க்கப்பட்டது: நாசிக் ரோடு முதல் பஞ்சவடி வரை, ஒவ்வொரு 10 நிமிடத்திற்கும் நள்ளிரவு வரை.", fd_4_time:"2 மணி நேரத்திற்கு முன்",
+  fd_5_t:"தொலைந்த-கிடைத்த", fd_5_d:"\"மஞ்சள் குர்தா, தோராயமாக வயது 6\" போன்ற விவரணையுடன் பொருந்தும் ஒரு குழந்தை CBS உதவி மேசைக்கு அருகில் கண்டெடுக்கப்பட்டது.", fd_5_time:"3 மணி நேரத்திற்கு முன்",
+  entry_names:{nashik_road:"நாசிக் ரோடு", cbs:"CBS", panchavati:"பஞ்சவடி", vehicle:"சொந்த வாகனம்"},
+  group_names:{solo:"தனியாக", kids:"குழந்தைகளுடன் குடும்பம்", elders:"முதியோருடன்", large:"பெரிய குழு"},
+  ghat_pick:{elders:"அஹல்யா காட்", kids:"சுந்தர் நாராயண்", solo:"நரோஷங்கர் காட்", large:"நரோஷங்கர் காட்"},
+  window_pick:{elders:"காலை 6:00–8:00 (அமைதி)", kids:"காலை 7:30–9:30", solo:"காலை 5:30–7:00 (குறைந்த கூட்டம்)", large:"காலை 5:30–7:00 (குறைந்த கூட்டம்)"},
+  walk_vehicle:"வாகன நிறுத்தத்திலிருந்து 18 நிமிடம்", walk_panchavati:"6 நிமிடம்", walk_default:"22 நிமிடம்",
+  ghat_click:"அடர்த்தி, நீரை அடைய தோராயமாக {wait} நிமிடம்",
+},
+te:{
+  ob1_eyebrow:"దశ 1 / 3", ob1_title:"నమస్తే 🙏\nమీ కుంభ యాత్రను ప్రణాళిక చేద్దాం.", ob1_sub:"మీరు ఎక్కడ నుండి ప్రవేశిస్తారు? రద్దీని తప్పించి మార్గం చూపిస్తాము.",
+  entry_1_t:"నాసిక్ రోడ్ స్టేషన్", entry_1_d:"అత్యంత రద్దీగా ఉండే ప్రవేశం — అత్యధిక రద్దీ",
+  entry_2_t:"సెంట్రల్ బస్ స్టాండ్ (CBS)", entry_2_d:"రాష్ట్ర రవాణా కేంద్రం",
+  entry_3_t:"పంచవటి", entry_3_d:"ప్రధాన ఘాట్‌లకు అత్యంత సమీపం",
+  entry_4_t:"సొంత వాహనం", entry_4_d:"పార్కింగ్ మరియు చివరి నడక మార్గాన్ని సూచిస్తాము",
+  ob2_eyebrow:"దశ 2 / 3", ob2_title:"మీతో\nఎవరు ప్రయాణిస్తున్నారు?", ob2_sub:"దీని వలన వేగం, ఎంపిక చేసిన ఘాట్ మరియు హెచ్చరికలు నిర్ణయించబడతాయి.",
+  grp_1_t:"ఒంటరిగా", grp_1_d:"వేగవంతమైన మార్గాలు, లైవ్ అలర్ట్‌లు మాత్రమే",
+  grp_2_t:"పిల్లలతో కుటుంబం", grp_2_d:"ప్రశాంతమైన ఘాట్‌లు, ఎక్కువ సమయం",
+  grp_3_t:"పెద్దలతో", grp_3_d:"అతి తక్కువ నడక, కూర్చునే స్థలం",
+  grp_4_t:"పెద్ద బృందం (10+)", grp_4_d:"బృంద కలయిక స్థల ట్రాకింగ్",
+  ob3_eyebrow:"దశ 3 / 3", ob3_title:"ఇష్టమైన\nభాష.", ob3_sub:"అలర్ట్‌లు మరియు SOS స్క్రీన్ ఈ భాషలో ఉంటాయి, ఆఫ్‌లైన్‌లో కూడా.",
+  btn_back:"వెనుకకు", btn_continue:"కొనసాగించండి", btn_build:"నా ప్రణాళికను రూపొందించండి",
+  home_alert_t:"రామ్ ఘాట్ సామర్థ్యానికి దగ్గరగా ఉంది", home_alert_d:"రద్దీ వేగంగా పెరుగుతోంది, ఈరోజు సాయంత్రం 4 నుండి 6 వరకు. మీ ప్రణాళిక మార్చబడింది.",
+  pulse_eyebrow:"మొత్తం రద్దీ స్థితి · గోదావరి ఘాట్‌లు", pulse_lbl:"సురక్షిత సామర్థ్యంలో", pulse_updated:"ఇప్పుడే నవీకరించబడింది", pulse_refresh:"ఆటో-రిఫ్రెష్: 8సె",
+  plan_section_title:"ఈరోజు మీ ప్రణాళిక", plan_section_link:"పూర్తి ప్రణాళిక →",
+  plan_k_entry:"ప్రవేశ మార్గం", plan_k_ghat:"సిఫారసు చేయబడిన ఘాట్", plan_k_window:"ఉత్తమ సమయం", plan_k_walk:"నడక సమయం",
+  quick_sos:"SOS", quick_family:"బృందాన్ని కనుగొనండి", quick_map:"లైవ్ మ్యాప్", quick_water:"నీటి నాణ్యత",
+  ghat_section_title:"ఇప్పుడు సమీప ఘాట్‌లు", ghat_section_link:"మ్యాప్ చూడండి →",
+  credit_home:"కుంభ్ సహాయక్ — డెమో ప్రోటోటైప్ · రద్దీ గణాంకాలు కల్పితం",
+  map_section_title:"లైవ్ ఘాట్ సాంద్రత", map_refresh:"రిఫ్రెష్ చేయండి",
+  lvl_low:"తక్కువ", lvl_mod:"మధ్యస్థం", lvl_high:"ఎక్కువ", lvl_vhigh:"చాలా ఎక్కువ",
+  map_note:"స్థానాలు గోదావరి ఒడ్డున అంచనా వాస్తవ నిర్దేశాంకాల ఆధారంగా ఉన్నాయి. సాంద్రత విలువలు ఈ డెమో కోసం కల్పితం.",
+  itinerary_title:"ఈరోజు షెడ్యూల్", checklist_title:"వెళ్లే ముందు",
+  sos_title:"అత్యవసర SOS", sos_hold:"అలర్ట్ కోసం నొక్కి ఉంచండి", sos_hint:"మీ లైవ్ లొకేషన్ మీ అత్యవసర సంప్రదింపు మరియు సమీప నియంత్రణ గదికి పంపబడుతుంది.",
+  sos_sent:"✓ అలర్ట్ పంపబడింది",
+  family_title:"నా బృందాన్ని కనుగొనండి", contacts_title:"అత్యవసర సంప్రదింపులు",
+  contact_control:"కుంభ్ నియంత్రణ గది", contact_medical:"వైద్య / అంబులెన్స్", contact_lost:"పోయిన-దొరికిన డెస్క్",
+  credit_demo_numbers:"డెమో నంబర్లు — నిజమైన ఉపయోగానికి ముందు అధికారిక హెల్ప్‌లైన్‌తో మార్చండి",
+  alerts_title:"అలర్ట్ ఫీడ్",
+  nav_home:"హోమ్", nav_map:"మ్యాప్", nav_plan:"ప్రణాళిక", nav_safety:"భద్రత", nav_alerts:"అలర్ట్‌లు",
+  cr_title:"నియంత్రణ గది", cr_stat_total:"అంచనా రద్దీ", cr_stat_sos:"సక్రియ SOS", cr_stat_over:"80% కంటే ఎక్కువ ఘాట్‌లు", cr_stat_ghats:"పర్యవేక్షించబడుతున్న ఘాట్‌లు",
+  cr_ghats_title:"ఘాట్ వారీగా భారం", cr_col_ghat:"ఘాట్", cr_col_load:"భారం", cr_col_est:"అంచనా సంఖ్య",
+  cr_broadcast_title:"అలర్ట్‌ను ప్రసారం చేయండి", cr_sev_info:"సమాచారం", cr_sev_warn:"హెచ్చరిక", cr_sev_crit:"తీవ్రమైన",
+  cr_broadcast_ph:"అందరు యాత్రికులకు పంపవలసిన సందేశం…", cr_send:"ప్రసారం పంపండి",
+  cr_sos_queue_title:"వస్తున్న SOS", credit_control:"డెమో నియంత్రణ-గది వీక్షణ — నిజమైన వినియోగంలో ఇది ఆపరేటర్ లాగిన్ వెనుక ఉంటుంది.",
+  cr_empty:"సక్రియ SOS అలర్ట్‌లు లేవు.", cr_ack:"అంగీకరించండి",
+  toast_reset:"డెమో రీసెట్ చేయబడింది", toast_broadcast:"ప్రసారం సమీప యాత్రికులకు పంపబడింది", toast_sos:"SOS అత్యవసర సంప్రదింపు మరియు నియంత్రణ గదికి పంపబడింది",
+  toast_water:"గోదావరి నీటి నాణ్యత: మధ్యస్థం. రామ్ ఘాట్ దిగువన వస్తువులను నిమజ్జనం చేయవద్దు.", toast_refresh:"లైవ్ డేటా రిఫ్రెష్ చేయబడింది",
+  toast_welcome:"ప్రణాళిక సిద్ధంగా ఉంది — స్వాగతం 🙏", toast_loc_denied:"లొకేషన్ అనుమతి తిరస్కరించబడింది — చివరిగా తెలిసిన ప్రాంతం (రామ్ ఘాట్ సమీపంలో) పంపబడింది.",
+  toast_ack:"SOS అంగీకరించబడింది", sos_locating:"లొకేషన్ కనుగొనబడుతోంది…", sos_sent_loc:"లొకేషన్ షేర్ చేయబడింది: ",
+  chk_1:"వాటర్‌ప్రూఫ్ బ్యాగ్‌లో పొడి బట్టలు", chk_2:"గుర్తింపు కార్డు మరియు అత్యవసర సంప్రదింపు కార్డు",
+  chk_3:"మళ్లీ నింపదగిన నీటి బాటిల్", chk_4:"5+ కి.మీ నడవగలిగే పాదరక్షలు",
+  chk_5:"పవర్ బ్యాంక్ — ఘాట్‌ల దగ్గర నెట్‌వర్క్ నెమ్మదిస్తుంది", chk_6_meds:"క్రమమైన మందులు, స్పష్టమైన లేబుల్‌తో", chk_6_sun:"సన్‌స్క్రీన్ మరియు టోపీ",
+  tl_1_t:"{entry} ద్వారా చేరుకోండి", tl_1_d:"ప్రవేశ చెక్‌పోస్ట్ నుండి మేరిగోల్డ్ రంగు సూచికలను అనుసరించండి. ఉదయం 8 తర్వాత CBS ఓవర్‌బ్రిడ్జిని నివారించండి.",
+  tl_2_t:"భద్రత మరియు బ్యాగ్ తనిఖీ", tl_2_d:"గుర్తింపు కార్డులను సిద్ధంగా ఉంచండి. కుటుంబాలు మరియు పెద్దల కోసం ప్రత్యేక వరుస సాధారణంగా వేగంగా ఉంటుంది.",
+  tl_3_t:"{ghat} వద్ద పవిత్ర స్నానం", tl_3_d:"మీ బృందం కోసం ఎంపిక చేయబడింది — తక్కువ రద్దీ, తక్కువ నడక, నీటి వద్ద ఎక్కువ స్థలం.",
+  tl_4_t:"సమీప ఆలయంలో దర్శనం", tl_4_d:"{ghat} నుండి కొద్ది దూరం. 20 నుండి 30 నిమిషాల వరుస ఉండవచ్చు.",
+  tl_5_t:"అధిక వేడికి ముందు తిరిగి వెళ్లండి", tl_5_d:"మధ్యాహ్నానికల్లా రద్దీ సాధారణంగా 'ఎక్కువ' స్థాయిని దాటుతుంది. మేము ముందుగానే తెలియజేస్తాము.",
+  fd_1_t:"రద్దీ ప్రమాదం — రామ్ ఘాట్", fd_1_d:"సాంద్రత సురక్షిత సామర్థ్యంలో 85% దాటింది. అన్ని బృందాలకు మార్గం మార్చుకోవాలని సిఫారసు.", fd_1_time:"2 నిమిషాల క్రితం",
+  fd_2_t:"నీటి నాణ్యత నవీకరణ", fd_2_d:"ఆచారం తర్వాత రామ్ ఘాట్ దిగువన మధ్యస్థ మురికి నివేదించబడింది.", fd_2_time:"40 నిమిషాల క్రితం",
+  fd_3_t:"వాతావరణం", fd_3_d:"సాయంత్రం 5 నుండి 7 వరకు తేలికపాటి వర్షం అవకాశం. తపోవన్ సమీపంలోని మార్గాలు జారుడుగా ఉండవచ్చు.", fd_3_time:"1 గంట క్రితం",
+  fd_4_t:"బస్ మార్గం నవీకరణ", fd_4_d:"అదనపు షటిల్ జోడించబడింది: నాసిక్ రోడ్ నుండి పంచవటి, ప్రతి 10 నిమిషాలకు అర్ధరాత్రి వరకు.", fd_4_time:"2 గంటల క్రితం",
+  fd_5_t:"పోయిన-దొరికిన", fd_5_d:"\"పసుపు కుర్తా, సుమారు వయస్సు 6\" వివరణకు సరిపోలే పిల్లవాడు CBS సహాయ డెస్క్ దగ్గర దొరికాడు.", fd_5_time:"3 గంటల క్రితం",
+  entry_names:{nashik_road:"నాసిక్ రోడ్", cbs:"CBS", panchavati:"పంచవటి", vehicle:"సొంత వాహనం"},
+  group_names:{solo:"ఒంటరిగా", kids:"పిల్లలతో కుటుంబం", elders:"పెద్దలతో", large:"పెద్ద బృందం"},
+  ghat_pick:{elders:"అహల్యా ఘాట్", kids:"సుందర్ నారాయణ్", solo:"నరోశంకర్ ఘాట్", large:"నరోశంకర్ ఘాట్"},
+  window_pick:{elders:"ఉదయం 6:00–8:00 (ప్రశాంతం)", kids:"ఉదయం 7:30–9:30", solo:"ఉదయం 5:30–7:00 (అతి తక్కువ రద్దీ)", large:"ఉదయం 5:30–7:00 (అతి తక్కువ రద్దీ)"},
+  walk_vehicle:"పార్కింగ్ నుండి 18 నిమిషాలు", walk_panchavati:"6 నిమిషాలు", walk_default:"22 నిమిషాలు",
+  ghat_click:"సాంద్రత, నీటిని చేరుకోవడానికి సుమారు {wait} నిమిషాలు",
+},
+kn:{
+  ob1_eyebrow:"ಹಂತ 1 / 3", ob1_title:"ನಮಸ್ಕಾರ 🙏\nನಿಮ್ಮ ಕುಂಭ ಯಾತ್ರೆಯನ್ನು ಯೋಜಿಸೋಣ.", ob1_sub:"ನೀವು ಎಲ್ಲಿಂದ ಪ್ರವೇಶಿಸುತ್ತೀರಿ? ನಾವು ಜನಸಂದಣಿಯನ್ನು ತಪ್ಪಿಸಿ ಮಾರ್ಗ ತೋರಿಸುತ್ತೇವೆ.",
+  entry_1_t:"ನಾಸಿಕ್ ರೋಡ್ ನಿಲ್ದಾಣ", entry_1_d:"ಅತ್ಯಂತ ಜನನಿಬಿಡ ಪ್ರವೇಶ — ಅತಿ ಹೆಚ್ಚು ದಟ್ಟಣೆ",
+  entry_2_t:"ಸೆಂಟ್ರಲ್ ಬಸ್ ನಿಲ್ದಾಣ (CBS)", entry_2_d:"ರಾಜ್ಯ ಸಾರಿಗೆ ಕೇಂದ್ರ",
+  entry_3_t:"ಪಂಚವಟಿ", entry_3_d:"ಮುಖ್ಯ ಘಾಟ್‌ಗಳಿಗೆ ಅತ್ಯಂತ ಸಮೀಪ",
+  entry_4_t:"ಸ್ವಂತ ವಾಹನ", entry_4_d:"ನಿಲುಗಡೆ ಮತ್ತು ಕೊನೆಯ ನಡಿಗೆ ಮಾರ್ಗವನ್ನು ಸೂಚಿಸುತ್ತೇವೆ",
+  ob2_eyebrow:"ಹಂತ 2 / 3", ob2_title:"ನಿಮ್ಮೊಂದಿಗೆ\nಯಾರು ಪ್ರಯಾಣಿಸುತ್ತಿದ್ದಾರೆ?", ob2_sub:"ಇದು ವೇಗ, ಆಯ್ಕೆಮಾಡಿದ ಘಾಟ್ ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ.",
+  grp_1_t:"ಒಬ್ಬಂಟಿಯಾಗಿ", grp_1_d:"ವೇಗದ ಮಾರ್ಗಗಳು, ಲೈವ್ ಎಚ್ಚರಿಕೆಗಳು ಮಾತ್ರ",
+  grp_2_t:"ಮಕ್ಕಳೊಂದಿಗೆ ಕುಟುಂಬ", grp_2_d:"ಶಾಂತ ಘಾಟ್‌ಗಳು, ಹೆಚ್ಚು ಸಮಯ",
+  grp_3_t:"ಹಿರಿಯರೊಂದಿಗೆ", grp_3_d:"ಅತ್ಯಂತ ಕಡಿಮೆ ನಡಿಗೆ, ಕುಳಿತುಕೊಳ್ಳುವ ಸ್ಥಳ",
+  grp_4_t:"ದೊಡ್ಡ ಗುಂಪು (10+)", grp_4_d:"ಗುಂಪು ಭೇಟಿ ಸ್ಥಳ ಟ್ರ್ಯಾಕಿಂಗ್",
+  ob3_eyebrow:"ಹಂತ 3 / 3", ob3_title:"ಆದ್ಯತೆಯ\nಭಾಷೆ.", ob3_sub:"ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು SOS ಪರದೆ ಈ ಭಾಷೆಯಲ್ಲಿ ಇರುತ್ತವೆ, ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿಯೂ ಸಹ.",
+  btn_back:"ಹಿಂದೆ", btn_continue:"ಮುಂದುವರಿಸಿ", btn_build:"ನನ್ನ ಯೋಜನೆಯನ್ನು ರಚಿಸಿ",
+  home_alert_t:"ರಾಮ್ ಘಾಟ್ ಸಾಮರ್ಥ್ಯದ ಸಮೀಪದಲ್ಲಿದೆ", home_alert_d:"ಜನಸಂದಣಿ ವೇಗವಾಗಿ ಹೆಚ್ಚುತ್ತಿದೆ, ಇಂದು ಸಂಜೆ 4 ರಿಂದ 6 ರವರೆಗೆ. ನಿಮ್ಮ ಯೋಜನೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ.",
+  pulse_eyebrow:"ಒಟ್ಟು ಜನಸಂದಣಿ ಸ್ಥಿತಿ · ಗೋದಾವರಿ ಘಾಟ್‌ಗಳು", pulse_lbl:"ಸುರಕ್ಷಿತ ಸಾಮರ್ಥ್ಯದಲ್ಲಿ", pulse_updated:"ಈಗಷ್ಟೇ ನವೀಕರಿಸಲಾಗಿದೆ", pulse_refresh:"ಸ್ವಯಂ-ರಿಫ್ರೆಶ್: 8ಸೆ",
+  plan_section_title:"ಇಂದಿನ ನಿಮ್ಮ ಯೋಜನೆ", plan_section_link:"ಪೂರ್ಣ ಪ್ರಯಾಣ ಯೋಜನೆ →",
+  plan_k_entry:"ಪ್ರವೇಶ ಮಾರ್ಗ", plan_k_ghat:"ಶಿಫಾರಸು ಮಾಡಿದ ಘಾಟ್", plan_k_window:"ಉತ್ತಮ ಸಮಯ", plan_k_walk:"ನಡಿಗೆ ಸಮಯ",
+  quick_sos:"SOS", quick_family:"ಗುಂಪನ್ನು ಹುಡುಕಿ", quick_map:"ಲೈವ್ ನಕ್ಷೆ", quick_water:"ನೀರಿನ ಗುಣಮಟ್ಟ",
+  ghat_section_title:"ಈಗ ಹತ್ತಿರದ ಘಾಟ್‌ಗಳು", ghat_section_link:"ನಕ್ಷೆ ನೋಡಿ →",
+  credit_home:"ಕುಂಭ್ ಸಹಾಯಕ್ — ಡೆಮೊ ಮೂಲಮಾದರಿ · ಜನಸಂದಣಿ ಅಂಕಿಅಂಶಗಳು ಕಾಲ್ಪನಿಕ",
+  map_section_title:"ಲೈವ್ ಘಾಟ್ ಸಾಂದ್ರತೆ", map_refresh:"ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+  lvl_low:"ಕಡಿಮೆ", lvl_mod:"ಮಧ್ಯಮ", lvl_high:"ಹೆಚ್ಚು", lvl_vhigh:"ಅತಿ ಹೆಚ್ಚು",
+  map_note:"ಸ್ಥಳಗಳು ಗೋದಾವರಿ ದಡದ ಅಂದಾಜು ನಿಜವಾದ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಆಧರಿಸಿವೆ. ಸಾಂದ್ರತೆ ಮೌಲ್ಯಗಳು ಈ ಡೆಮೊಗಾಗಿ ಕಾಲ್ಪನಿಕ.",
+  itinerary_title:"ಇಂದಿನ ವೇಳಾಪಟ್ಟಿ", checklist_title:"ಹೊರಡುವ ಮೊದಲು",
+  sos_title:"ತುರ್ತು SOS", sos_hold:"ಎಚ್ಚರಿಕೆಗಾಗಿ ಒತ್ತಿ ಹಿಡಿಯಿರಿ", sos_hint:"ನಿಮ್ಮ ಲೈವ್ ಸ್ಥಳವನ್ನು ನಿಮ್ಮ ತುರ್ತು ಸಂಪರ್ಕ ಮತ್ತು ಹತ್ತಿರದ ನಿಯಂತ್ರಣ ಕೊಠಡಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+  sos_sent:"✓ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+  family_title:"ನನ್ನ ಗುಂಪನ್ನು ಹುಡುಕಿ", contacts_title:"ತುರ್ತು ಸಂಪರ್ಕಗಳು",
+  contact_control:"ಕುಂಭ್ ನಿಯಂತ್ರಣ ಕೊಠಡಿ", contact_medical:"ವೈದ್ಯಕೀಯ / ಆಂಬ್ಯುಲೆನ್ಸ್", contact_lost:"ಕಳೆದುಹೋದ-ಸಿಕ್ಕ ಡೆಸ್ಕ್",
+  credit_demo_numbers:"ಡೆಮೊ ಸಂಖ್ಯೆಗಳು — ನಿಜವಾದ ಬಳಕೆಗೆ ಮೊದಲು ಅಧಿಕೃತ ಹೆಲ್ಪ್‌ಲೈನ್‌ನೊಂದಿಗೆ ಬದಲಾಯಿಸಿ",
+  alerts_title:"ಎಚ್ಚರಿಕೆ ಫೀಡ್",
+  nav_home:"ಮುಖಪುಟ", nav_map:"ನಕ್ಷೆ", nav_plan:"ಯೋಜನೆ", nav_safety:"ಸುರಕ್ಷತೆ", nav_alerts:"ಎಚ್ಚರಿಕೆಗಳು",
+  cr_title:"ನಿಯಂತ್ರಣ ಕೊಠಡಿ", cr_stat_total:"ಅಂದಾಜು ಜನಸಂದಣಿ", cr_stat_sos:"ಸಕ್ರಿಯ SOS", cr_stat_over:"80% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಘಾಟ್‌ಗಳು", cr_stat_ghats:"ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿರುವ ಘಾಟ್‌ಗಳು",
+  cr_ghats_title:"ಘಾಟ್-ವಾರು ಹೊರೆ", cr_col_ghat:"ಘಾಟ್", cr_col_load:"ಹೊರೆ", cr_col_est:"ಅಂದಾಜು ಸಂಖ್ಯೆ",
+  cr_broadcast_title:"ಎಚ್ಚರಿಕೆಯನ್ನು ಪ್ರಸಾರ ಮಾಡಿ", cr_sev_info:"ಮಾಹಿತಿ", cr_sev_warn:"ಎಚ್ಚರಿಕೆ", cr_sev_crit:"ಗಂಭೀರ",
+  cr_broadcast_ph:"ಎಲ್ಲಾ ಯಾತ್ರಿಕರಿಗೆ ಕಳುಹಿಸಬೇಕಾದ ಸಂದೇಶ…", cr_send:"ಪ್ರಸಾರ ಕಳುಹಿಸಿ",
+  cr_sos_queue_title:"ಬರುತ್ತಿರುವ SOS", credit_control:"ಡೆಮೊ ನಿಯಂತ್ರಣ-ಕೊಠಡಿ ವೀಕ್ಷಣೆ — ನಿಜವಾದ ಬಳಕೆಯಲ್ಲಿ ಇದು ಆಪರೇಟರ್ ಲಾಗಿನ್ ಹಿಂದೆ ಇರುತ್ತದೆ.",
+  cr_empty:"ಸಕ್ರಿಯ SOS ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ.", cr_ack:"ಒಪ್ಪಿಕೊಳ್ಳಿ",
+  toast_reset:"ಡೆಮೊ ಮರುಹೊಂದಿಸಲಾಗಿದೆ", toast_broadcast:"ಪ್ರಸಾರವನ್ನು ಹತ್ತಿರದ ಯಾತ್ರಿಕರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ", toast_sos:"SOS ತುರ್ತು ಸಂಪರ್ಕ ಮತ್ತು ನಿಯಂತ್ರಣ ಕೊಠಡಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+  toast_water:"ಗೋದಾವರಿ ನೀರಿನ ಗುಣಮಟ್ಟ: ಮಧ್ಯಮ. ರಾಮ್ ಘಾಟ್‌ನ ಕೆಳಗೆ ವಸ್ತುಗಳನ್ನು ಮುಳುಗಿಸಬೇಡಿ.", toast_refresh:"ಲೈವ್ ಡೇಟಾ ರಿಫ್ರೆಶ್ ಆಗಿದೆ",
+  toast_welcome:"ಯೋಜನೆ ಸಿದ್ಧವಾಗಿದೆ — ಸ್ವಾಗತ 🙏", toast_loc_denied:"ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ — ಕೊನೆಯ ತಿಳಿದಿರುವ ಪ್ರದೇಶ (ರಾಮ್ ಘಾಟ್ ಸಮೀಪ) ಕಳುಹಿಸಲಾಗಿದೆ.",
+  toast_ack:"SOS ಅಂಗೀಕರಿಸಲಾಗಿದೆ", sos_locating:"ಸ್ಥಳ ಪತ್ತೆಹಚ್ಚಲಾಗುತ್ತಿದೆ…", sos_sent_loc:"ಸ್ಥಳ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ: ",
+  chk_1:"ವಾಟರ್‌ಪ್ರೂಫ್ ಬ್ಯಾಗ್‌ನಲ್ಲಿ ಒಣ ಬಟ್ಟೆಗಳು", chk_2:"ಗುರುತಿನ ಚೀಟಿ ಮತ್ತು ತುರ್ತು ಸಂಪರ್ಕ ಕಾರ್ಡ್",
+  chk_3:"ಮರುಪೂರಣ ಮಾಡಬಹುದಾದ ನೀರಿನ ಬಾಟಲ್", chk_4:"5+ ಕಿ.ಮೀ ನಡೆಯಬಹುದಾದ ಪಾದರಕ್ಷೆಗಳು",
+  chk_5:"ಪವರ್ ಬ್ಯಾಂಕ್ — ಘಾಟ್‌ಗಳ ಬಳಿ ನೆಟ್‌ವರ್ಕ್ ನಿಧಾನವಾಗುತ್ತದೆ", chk_6_meds:"ನಿಯಮಿತ ಔಷಧಿಗಳು, ಸ್ಪಷ್ಟ ಲೇಬಲ್‌ನೊಂದಿಗೆ", chk_6_sun:"ಸನ್‌ಸ್ಕ್ರೀನ್ ಮತ್ತು ಟೋಪಿ",
+  tl_1_t:"{entry} ಮೂಲಕ ತಲುಪಿ", tl_1_d:"ಪ್ರವೇಶ ಚೆಕ್‌ಪೋಸ್ಟ್‌ನಿಂದ ಮ್ಯಾರಿಗೋಲ್ಡ್ ಬಣ್ಣದ ಸೂಚನಾ ಫಲಕಗಳನ್ನು ಅನುಸರಿಸಿ. ಬೆಳಿಗ್ಗೆ 8 ರ ನಂತರ CBS ಮೇಲ್ಸೇತುವೆಯನ್ನು ತಪ್ಪಿಸಿ.",
+  tl_2_t:"ಭದ್ರತೆ ಮತ್ತು ಬ್ಯಾಗ್ ತಪಾಸಣೆ", tl_2_d:"ಗುರುತಿನ ಚೀಟಿಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ. ಕುಟುಂಬಗಳು ಮತ್ತು ಹಿರಿಯರಿಗೆ ಪ್ರತ್ಯೇಕ ಸಾಲು ಸಾಮಾನ್ಯವಾಗಿ ವೇಗವಾಗಿರುತ್ತದೆ.",
+  tl_3_t:"{ghat} ನಲ್ಲಿ ಪವಿತ್ರ ಸ್ನಾನ", tl_3_d:"ನಿಮ್ಮ ಗುಂಪಿಗಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ — ಕಡಿಮೆ ದಟ್ಟಣೆ, ಕಡಿಮೆ ನಡಿಗೆ, ನೀರಿನ ಬಳಿ ಹೆಚ್ಚು ಸ್ಥಳ.",
+  tl_4_t:"ಹತ್ತಿರದ ದೇವಾಲಯದಲ್ಲಿ ದರ್ಶನ", tl_4_d:"{ghat} ಇಂದ ಸ್ವಲ್ಪ ದೂರ. 20 ರಿಂದ 30 ನಿಮಿಷಗಳ ಸಾಲು ಇರಬಹುದು.",
+  tl_5_t:"ಹೆಚ್ಚಿನ ಶಾಖಕ್ಕೆ ಮೊದಲು ಹಿಂತಿರುಗಿ", tl_5_d:"ಮಧ್ಯಾಹ್ನದ ವೇಳೆಗೆ ಜನಸಂದಣಿ ಸಾಮಾನ್ಯವಾಗಿ 'ಹೆಚ್ಚು' ಮಟ್ಟವನ್ನು ದಾಟುತ್ತದೆ. ನಾವು ಮುಂಚಿತವಾಗಿ ತಿಳಿಸುತ್ತೇವೆ.",
+  fd_1_t:"ಜನಸಂದಣಿ ಅಪಾಯ — ರಾಮ್ ಘಾಟ್", fd_1_d:"ಸಾಂದ್ರತೆ ಸುರಕ್ಷಿತ ಸಾಮರ್ಥ್ಯದ 85% ದಾಟಿದೆ. ಎಲ್ಲಾ ಗುಂಪುಗಳಿಗೆ ಮಾರ್ಗ ಬದಲಾಯಿಸಲು ಶಿಫಾರಸು.", fd_1_time:"2 ನಿಮಿಷಗಳ ಹಿಂದೆ",
+  fd_2_t:"ನೀರಿನ ಗುಣಮಟ್ಟ ನವೀಕರಣ", fd_2_d:"ಆಚರಣೆಯ ನಂತರ ರಾಮ್ ಘಾಟ್‌ನ ಕೆಳಗೆ ಮಧ್ಯಮ ಕಲಬೆರಕೆ ವರದಿಯಾಗಿದೆ.", fd_2_time:"40 ನಿಮಿಷಗಳ ಹಿಂದೆ",
+  fd_3_t:"ಹವಾಮಾನ", fd_3_d:"ಸಂಜೆ 5 ರಿಂದ 7 ರವರೆಗೆ ಲಘು ಮಳೆ ಸಾಧ್ಯತೆ. ತಪೋವನ್ ಬಳಿಯ ಮಾರ್ಗಗಳು ಜಾರಬಹುದು.", fd_3_time:"1 ಗಂಟೆ ಹಿಂದೆ",
+  fd_4_t:"ಬಸ್ ಮಾರ್ಗ ನವೀಕರಣ", fd_4_d:"ಹೆಚ್ಚುವರಿ ಶಟಲ್ ಸೇರಿಸಲಾಗಿದೆ: ನಾಸಿಕ್ ರೋಡ್‌ನಿಂದ ಪಂಚವಟಿ, ಪ್ರತಿ 10 ನಿಮಿಷಕ್ಕೆ ಮಧ್ಯರಾತ್ರಿಯವರೆಗೆ.", fd_4_time:"2 ಗಂಟೆ ಹಿಂದೆ",
+  fd_5_t:"ಕಳೆದುಹೋದ-ಸಿಕ್ಕ", fd_5_d:"\"ಹಳದಿ ಕುರ್ತಾ, ಅಂದಾಜು ವಯಸ್ಸು 6\" ವಿವರಣೆಗೆ ಹೊಂದುವ ಮಗು CBS ಸಹಾಯ ಡೆಸ್ಕ್ ಬಳಿ ಸಿಕ್ಕಿದೆ.", fd_5_time:"3 ಗಂಟೆ ಹಿಂದೆ",
+  entry_names:{nashik_road:"ನಾಸಿಕ್ ರೋಡ್", cbs:"CBS", panchavati:"ಪಂಚವಟಿ", vehicle:"ಸ್ವಂತ ವಾಹನ"},
+  group_names:{solo:"ಒಬ್ಬಂಟಿಯಾಗಿ", kids:"ಮಕ್ಕಳೊಂದಿಗೆ ಕುಟುಂಬ", elders:"ಹಿರಿಯರೊಂದಿಗೆ", large:"ದೊಡ್ಡ ಗುಂಪು"},
+  ghat_pick:{elders:"ಅಹಲ್ಯಾ ಘಾಟ್", kids:"ಸುಂದರ್ ನಾರಾಯಣ್", solo:"ನರೋಶಂಕರ್ ಘಾಟ್", large:"ನರೋಶಂಕರ್ ಘಾಟ್"},
+  window_pick:{elders:"ಬೆಳಿಗ್ಗೆ 6:00–8:00 (ಶಾಂತ)", kids:"ಬೆಳಿಗ್ಗೆ 7:30–9:30", solo:"ಬೆಳಿಗ್ಗೆ 5:30–7:00 (ಕಡಿಮೆ ದಟ್ಟಣೆ)", large:"ಬೆಳಿಗ್ಗೆ 5:30–7:00 (ಕಡಿಮೆ ದಟ್ಟಣೆ)"},
+  walk_vehicle:"ನಿಲುಗಡೆಯಿಂದ 18 ನಿಮಿಷ", walk_panchavati:"6 ನಿಮಿಷ", walk_default:"22 ನಿಮಿಷ",
+  ghat_click:"ಸಾಂದ್ರತೆ, ನೀರನ್ನು ತಲುಪಲು ಸುಮಾರು {wait} ನಿಮಿಷ",
+},
+ml:{
+  ob1_eyebrow:"ഘട്ടം 1 / 3", ob1_title:"നമസ്തേ 🙏\nനിങ്ങളുടെ കുംഭയാത്ര ആസൂത്രണം ചെയ്യാം.", ob1_sub:"നിങ്ങൾ എവിടെ നിന്ന് പ്രവേശിക്കും? ഞങ്ങൾ തിരക്ക് ഒഴിവാക്കി വഴി കാണിക്കും.",
+  entry_1_t:"നാസിക് റോഡ് സ്റ്റേഷൻ", entry_1_d:"ഏറ്റവും തിരക്കേറിയ പ്രവേശനം — ഏറ്റവും കൂടിയ തിരക്ക്",
+  entry_2_t:"സെൻട്രൽ ബസ് സ്റ്റാൻഡ് (CBS)", entry_2_d:"സംസ്ഥാന ഗതാഗത കേന്ദ്രം",
+  entry_3_t:"പഞ്ചവടി", entry_3_d:"പ്രധാന ഘാട്ടുകളോട് ഏറ്റവും അടുത്ത്",
+  entry_4_t:"സ്വന്തം വാഹനം", entry_4_d:"പാർക്കിംഗും അവസാന നടത്തവഴിയും ഞങ്ങൾ നിർദ്ദേശിക്കും",
+  ob2_eyebrow:"ഘട്ടം 2 / 3", ob2_title:"നിങ്ങളോടൊപ്പം\nആരാണ് യാത്ര ചെയ്യുന്നത്?", ob2_sub:"ഇത് വേഗത, തിരഞ്ഞെടുത്ത ഘാട്ട്, മുന്നറിയിപ്പുകൾ എന്നിവ നിർണ്ണയിക്കുന്നു.",
+  grp_1_t:"തനിച്ച്", grp_1_d:"വേഗതയേറിയ വഴികൾ, തത്സമയ അലേർട്ടുകൾ മാത്രം",
+  grp_2_t:"കുട്ടികളുള്ള കുടുംബം", grp_2_d:"ശാന്തമായ ഘാട്ടുകൾ, കൂടുതൽ സമയം",
+  grp_3_t:"മുതിർന്നവരോടൊപ്പം", grp_3_d:"ഏറ്റവും കുറഞ്ഞ നടത്തം, ഇരിക്കാനുള്ള സ്ഥലം",
+  grp_4_t:"വലിയ ഗ്രൂപ്പ് (10+)", grp_4_d:"ഗ്രൂപ്പ് കൂടിച്ചേരൽ സ്ഥല ട്രാക്കിംഗ്",
+  ob3_eyebrow:"ഘട്ടം 3 / 3", ob3_title:"ഇഷ്ടപ്പെട്ട\nഭാഷ.", ob3_sub:"അലേർട്ടുകളും SOS സ്ക്രീനും ഈ ഭാഷയിലായിരിക്കും, ഓഫ്‌ലൈനിലും.",
+  btn_back:"തിരികെ", btn_continue:"തുടരുക", btn_build:"എന്റെ പദ്ധതി തയ്യാറാക്കുക",
+  home_alert_t:"രാം ഘാട്ട് ശേഷിയോട് അടുക്കുന്നു", home_alert_d:"തിരക്ക് അതിവേഗം വർദ്ധിക്കുന്നു, ഇന്ന് വൈകുന്നേരം 4 മുതൽ 6 വരെ. നിങ്ങളുടെ പദ്ധതി മാറ്റിയിട്ടുണ്ട്.",
+  pulse_eyebrow:"മൊത്തം തിരക്ക് നില · ഗോദാവരി ഘാട്ടുകൾ", pulse_lbl:"സുരക്ഷിത ശേഷിയിൽ", pulse_updated:"ഇപ്പോൾ അപ്‌ഡേറ്റ് ചെയ്തു", pulse_refresh:"ഓട്ടോ-റിഫ്രഷ്: 8സെ",
+  plan_section_title:"ഇന്നത്തെ നിങ്ങളുടെ പദ്ധതി", plan_section_link:"പൂർണ്ണ യാത്രാ പദ്ധതി →",
+  plan_k_entry:"പ്രവേശന വഴി", plan_k_ghat:"ശുപാർശ ചെയ്ത ഘാട്ട്", plan_k_window:"മികച്ച സമയം", plan_k_walk:"നടത്ത സമയം",
+  quick_sos:"SOS", quick_family:"ഗ്രൂപ്പിനെ കണ്ടെത്തുക", quick_map:"തത്സമയ മാപ്പ്", quick_water:"ജല ഗുണനിലവാരം",
+  ghat_section_title:"ഇപ്പോൾ അടുത്തുള്ള ഘാട്ടുകൾ", ghat_section_link:"മാപ്പ് കാണുക →",
+  credit_home:"കുംഭ് സഹായക് — ഡെമോ പ്രോട്ടോടൈപ്പ് · തിരക്ക് കണക്കുകൾ സാങ്കൽപ്പികമാണ്",
+  map_section_title:"തത്സമയ ഘാട്ട് സാന്ദ്രത", map_refresh:"റിഫ്രഷ് ചെയ്യുക",
+  lvl_low:"കുറവ്", lvl_mod:"ഇടത്തരം", lvl_high:"കൂടുതൽ", lvl_vhigh:"വളരെ കൂടുതൽ",
+  map_note:"സ്ഥാനങ്ങൾ ഗോദാവരി തീരത്തെ ഏകദേശ യഥാർത്ഥ കോർഡിനേറ്റുകളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്. സാന്ദ്രത മൂല്യങ്ങൾ ഈ ഡെമോയ്ക്ക് സാങ്കൽപ്പികമാണ്.",
+  itinerary_title:"ഇന്നത്തെ യാത്രാക്രമം", checklist_title:"പോകുന്നതിന് മുമ്പ്",
+  sos_title:"അടിയന്തിര SOS", sos_hold:"അലേർട്ടിനായി അമർത്തിപ്പിടിക്കുക", sos_hint:"നിങ്ങളുടെ തത്സമയ ലൊക്കേഷൻ നിങ്ങളുടെ അടിയന്തിര ബന്ധത്തിനും അടുത്തുള്ള നിയന്ത്രണ മുറിക്കും അയയ്ക്കും.",
+  sos_sent:"✓ അലേർട്ട് അയച്ചു",
+  family_title:"എന്റെ ഗ്രൂപ്പിനെ കണ്ടെത്തുക", contacts_title:"അടിയന്തിര ബന്ധങ്ങൾ",
+  contact_control:"കുംഭ് നിയന്ത്രണ മുറി", contact_medical:"മെഡിക്കൽ / ആംബുലൻസ്", contact_lost:"നഷ്ടപ്പെട്ട-കണ്ടെത്തിയ ഡെസ്ക്",
+  credit_demo_numbers:"ഡെമോ നമ്പറുകൾ — യഥാർത്ഥ ഉപയോഗത്തിന് മുമ്പ് ഔദ്യോഗിക ഹെൽപ്പ്‌ലൈൻ ഉപയോഗിച്ച് മാറ്റുക",
+  alerts_title:"അലേർട്ട് ഫീഡ്",
+  nav_home:"ഹോം", nav_map:"മാപ്പ്", nav_plan:"പദ്ധതി", nav_safety:"സുരക്ഷ", nav_alerts:"അലേർട്ടുകൾ",
+  cr_title:"നിയന്ത്രണ മുറി", cr_stat_total:"കണക്കാക്കിയ തിരക്ക്", cr_stat_sos:"സജീവ SOS", cr_stat_over:"80% കൂടുതൽ ഘാട്ടുകൾ", cr_stat_ghats:"നിരീക്ഷിക്കുന്ന ഘാട്ടുകൾ",
+  cr_ghats_title:"ഘാട്ട് തിരിച്ചുള്ള ഭാരം", cr_col_ghat:"ഘാട്ട്", cr_col_load:"ഭാരം", cr_col_est:"കണക്കാക്കിയ എണ്ണം",
+  cr_broadcast_title:"അലേർട്ട് പ്രക്ഷേപണം ചെയ്യുക", cr_sev_info:"വിവരം", cr_sev_warn:"മുന്നറിയിപ്പ്", cr_sev_crit:"ഗുരുതരം",
+  cr_broadcast_ph:"എല്ലാ തീർത്ഥാടകർക്കും അയക്കേണ്ട സന്ദേശം…", cr_send:"പ്രക്ഷേപണം അയയ്ക്കുക",
+  cr_sos_queue_title:"വരുന്ന SOS", credit_control:"ഡെമോ നിയന്ത്രണ-മുറി കാഴ്ച — യഥാർത്ഥ ഉപയോഗത്തിൽ ഇത് ഓപ്പറേറ്റർ ലോഗിനു പിന്നിലായിരിക്കും.",
+  cr_empty:"സജീവ SOS അലേർട്ടുകൾ ഇല്ല.", cr_ack:"അംഗീകരിക്കുക",
+  toast_reset:"ഡെമോ പുനഃസജ്ജമാക്കി", toast_broadcast:"പ്രക്ഷേപണം അടുത്തുള്ള തീർത്ഥാടകർക്ക് അയച്ചു", toast_sos:"SOS അടിയന്തിര ബന്ധത്തിനും നിയന്ത്രണ മുറിക്കും അയച്ചു",
+  toast_water:"ഗോദാവരി ജല ഗുണനിലവാരം: ഇടത്തരം. രാം ഘാട്ടിന് താഴെ വസ്തുക്കൾ നിമജ്ജനം ചെയ്യരുത്.", toast_refresh:"തത്സമയ ഡാറ്റ റിഫ്രഷ് ചെയ്തു",
+  toast_welcome:"പദ്ധതി തയ്യാറാണ് — സ്വാഗതം 🙏", toast_loc_denied:"ലൊക്കേഷൻ അനുമതി നിരസിച്ചു — അവസാനം അറിയപ്പെട്ട പ്രദേശം (രാം ഘാട്ടിനടുത്ത്) അയച്ചു.",
+  toast_ack:"SOS അംഗീകരിച്ചു", sos_locating:"ലൊക്കേഷൻ കണ്ടെത്തുന്നു…", sos_sent_loc:"ലൊക്കേഷൻ പങ്കിട്ടു: ",
+  chk_1:"വാട്ടർപ്രൂഫ് ബാഗിൽ ഉണങ്ങിയ വസ്ത്രങ്ങൾ", chk_2:"തിരിച്ചറിയൽ കാർഡും അടിയന്തിര ബന്ധ കാർഡും",
+  chk_3:"വീണ്ടും നിറയ്ക്കാവുന്ന വെള്ളക്കുപ്പി", chk_4:"5+ കി.മീ നടക്കാവുന്ന പാദരക്ഷകൾ",
+  chk_5:"പവർ ബാങ്ക് — ഘാട്ടുകൾക്ക് സമീപം നെറ്റ്‌വർക്ക് മന്ദഗതിയിലാകും", chk_6_meds:"സ്ഥിരമായ മരുന്നുകൾ, വ്യക്തമായ ലേബലോടെ", chk_6_sun:"സൺസ്ക്രീനും തൊപ്പിയും",
+  tl_1_t:"{entry} വഴി എത്തുക", tl_1_d:"പ്രവേശന ചെക്ക്‌പോസ്റ്റിൽ നിന്ന് മാരിഗോൾഡ് നിറത്തിലുള്ള അടയാളങ്ങൾ പിന്തുടരുക. രാവിലെ 8 മണിക്ക് ശേഷം CBS മേൽപ്പാലം ഒഴിവാക്കുക.",
+  tl_2_t:"സുരക്ഷയും ബാഗ് പരിശോധനയും", tl_2_d:"തിരിച്ചറിയൽ കാർഡുകൾ തയ്യാറാക്കി വയ്ക്കുക. കുടുംബങ്ങൾക്കും മുതിർന്നവർക്കും പ്രത്യേക ക്യൂ സാധാരണയായി വേഗതയേറിയതാണ്.",
+  tl_3_t:"{ghat} ൽ പുണ്യസ്നാനം", tl_3_d:"നിങ്ങളുടെ ഗ്രൂപ്പിനായി തിരഞ്ഞെടുത്തത് — കുറഞ്ഞ തിരക്ക്, ചെറിയ നടത്തം, വെള്ളത്തിനരികിൽ കൂടുതൽ ഇടം.",
+  tl_4_t:"അടുത്തുള്ള ക്ഷേത്രത്തിൽ ദർശനം", tl_4_d:"{ghat} ൽ നിന്ന് അൽപ്പം അകലെ. 20 മുതൽ 30 മിനിറ്റ് വരെ ക്യൂ പ്രതീക്ഷിക്കാം.",
+  tl_5_t:"കടുത്ത ചൂടിന് മുമ്പ് തിരിച്ചുപോകുക", tl_5_d:"ഉച്ചയോടെ തിരക്ക് സാധാരണയായി 'കൂടുതൽ' നിലവാരം കടക്കും. ഞങ്ങൾ മുൻകൂട്ടി അറിയിക്കും.",
+  fd_1_t:"തിരക്ക് അപകടസാധ്യത — രാം ഘാട്ട്", fd_1_d:"സാന്ദ്രത സുരക്ഷിത ശേഷിയുടെ 85% കടന്നു. എല്ലാ ഗ്രൂപ്പുകൾക്കും വഴി മാറ്റാൻ ശുപാർശ ചെയ്യുന്നു.", fd_1_time:"2 മിനിറ്റ് മുമ്പ്",
+  fd_2_t:"ജല ഗുണനിലവാര അപ്‌ഡേറ്റ്", fd_2_d:"ചടങ്ങിന് ശേഷം രാം ഘാട്ടിന് താഴെ ഇടത്തരം കലക്കം റിപ്പോർട്ട് ചെയ്തു.", fd_2_time:"40 മിനിറ്റ് മുമ്പ്",
+  fd_3_t:"കാലാവസ്ഥ", fd_3_d:"വൈകുന്നേരം 5 മുതൽ 7 വരെ നേരിയ മഴ സാധ്യത. തപോവനടുത്തുള്ള വഴികൾ വഴുക്കലുള്ളതാകാം.", fd_3_time:"1 മണിക്കൂർ മുമ്പ്",
+  fd_4_t:"ബസ് റൂട്ട് അപ്‌ഡേറ്റ്", fd_4_d:"അധിക ഷട്ടിൽ ചേർത്തു: നാസിക് റോഡ് മുതൽ പഞ്ചവടി വരെ, ഓരോ 10 മിനിറ്റിലും അർദ്ധരാത്രി വരെ.", fd_4_time:"2 മണിക്കൂർ മുമ്പ്",
+  fd_5_t:"നഷ്ടപ്പെട്ട-കണ്ടെത്തിയ", fd_5_d:"\"മഞ്ഞ കുർത്ത, ഏകദേശം 6 വയസ്സ്\" എന്ന വിവരണത്തിന് യോജിക്കുന്ന ഒരു കുട്ടിയെ CBS ഹെൽപ്പ് ഡെസ്കിനടുത്ത് കണ്ടെത്തി.", fd_5_time:"3 മണിക്കൂർ മുമ്പ്",
+  entry_names:{nashik_road:"നാസിക് റോഡ്", cbs:"CBS", panchavati:"പഞ്ചവടി", vehicle:"സ്വന്തം വാഹനം"},
+  group_names:{solo:"തനിച്ച്", kids:"കുട്ടികളുള്ള കുടുംബം", elders:"മുതിർന്നവരോടൊപ്പം", large:"വലിയ ഗ്രൂപ്പ്"},
+  ghat_pick:{elders:"അഹല്യാ ഘാട്ട്", kids:"സുന്ദർ നാരായൺ", solo:"നരോശങ്കർ ഘാട്ട്", large:"നരോശങ്കർ ഘാട്ട്"},
+  window_pick:{elders:"രാവിലെ 6:00–8:00 (ശാന്തം)", kids:"രാവിലെ 7:30–9:30", solo:"രാവിലെ 5:30–7:00 (ഏറ്റവും കുറഞ്ഞ തിരക്ക്)", large:"രാവിലെ 5:30–7:00 (ഏറ്റവും കുറഞ്ഞ തിരക്ക്)"},
+  walk_vehicle:"പാർക്കിംഗിൽ നിന്ന് 18 മിനിറ്റ്", walk_panchavati:"6 മിനിറ്റ്", walk_default:"22 മിനിറ്റ്",
+  ghat_click:"സാന്ദ്രത, വെള്ളത്തിലെത്താൻ ഏകദേശം {wait} മിനിറ്റ്",
+},
+or:{
+  ob1_eyebrow:"ପାଦ 1 / 3", ob1_title:"ନମସ୍କାର 🙏\nଆସନ୍ତୁ ଆପଣଙ୍କ କୁମ୍ଭଯାତ୍ରା ଯୋଜନା କରିବା।", ob1_sub:"ଆପଣ କେଉଁଠାରୁ ପ୍ରବେଶ କରିବେ? ଆମେ ଭିଡ଼ ଏଡ଼ାଇ ପଥ ଦେଖାଇବୁ।",
+  entry_1_t:"ନାସିକ ରୋଡ ଷ୍ଟେସନ", entry_1_d:"ସର୍ବାଧିକ ବ୍ୟସ୍ତ ପ୍ରବେଶ — ସର୍ବାଧିକ ଭିଡ଼",
+  entry_2_t:"କେନ୍ଦ୍ରୀୟ ବସ ଷ୍ଟାଣ୍ଡ (CBS)", entry_2_d:"ରାଜ୍ୟ ପରିବହନ କେନ୍ଦ୍ର",
+  entry_3_t:"ପଞ୍ଚବଟୀ", entry_3_d:"ମୁଖ୍ୟ ଘାଟଗୁଡ଼ିକର ନିକଟତମ",
+  entry_4_t:"ନିଜସ୍ୱ ଯାନ", entry_4_d:"ଆମେ ପାର୍କିଂ ଏବଂ ଶେଷ ପାଦଚାଲି ପଥ ପରାମର୍ଶ ଦେବୁ",
+  ob2_eyebrow:"ପାଦ 2 / 3", ob2_title:"ଆପଣଙ୍କ ସହିତ\nକିଏ ଯାତ୍ରା କରୁଛନ୍ତି?", ob2_sub:"ଏଥିରେ ଗତି, ମନୋନୀତ ଘାଟ ଏବଂ ଚେତାବନୀ ନିର୍ଣ୍ଣୟ ହୁଏ।",
+  grp_1_t:"ଏକୁଟିଆ", grp_1_d:"ଦ୍ରୁତ ପଥ, କେବଳ ଲାଇଭ ଆଲର୍ଟ",
+  grp_2_t:"ପିଲାମାନଙ୍କ ସହିତ ପରିବାର", grp_2_d:"ଶାନ୍ତ ଘାଟ, ଅଧିକ ସମୟ",
+  grp_3_t:"ବୟସ୍କଙ୍କ ସହିତ", grp_3_d:"ସର୍ବନିମ୍ନ ପାଦଚାଲି, ବସିବା ପାଇଁ ସ୍ଥାନ",
+  grp_4_t:"ବଡ଼ ଦଳ (10+)", grp_4_d:"ଦଳ ମିଳନ-ସ୍ଥାନ ଟ୍ରାକିଂ",
+  ob3_eyebrow:"ପାଦ 3 / 3", ob3_title:"ପସନ୍ଦିତ\nଭାଷା।", ob3_sub:"ଆଲର୍ଟ ଏବଂ SOS ସ୍କ୍ରିନ ଏହି ଭାଷାରେ ରହିବ, ଅଫଲାଇନରେ ମଧ୍ୟ।",
+  btn_back:"ପଛକୁ", btn_continue:"ଆଗକୁ ବଢ଼ନ୍ତୁ", btn_build:"ମୋର ଯୋଜନା ତିଆରି କରନ୍ତୁ",
+  home_alert_t:"ରାମ ଘାଟ କ୍ଷମତା ନିକଟରେ", home_alert_d:"ଭିଡ଼ ଦ୍ରୁତ ଗତିରେ ବଢୁଛି, ଆଜି ସନ୍ଧ୍ୟା 4 ରୁ 6 ଯାଏଁ। ଆପଣଙ୍କ ଯୋଜନା ପରିବର୍ତ୍ତନ ହୋଇଛି।",
+  pulse_eyebrow:"ସାମଗ୍ରିକ ଭିଡ଼ ସ୍ଥିତି · ଗୋଦାବରୀ ଘାଟ", pulse_lbl:"ସୁରକ୍ଷିତ କ୍ଷମତାର", pulse_updated:"ବର୍ତ୍ତମାନ ହିଁ ଅପଡେଟ ହେଲା", pulse_refresh:"ସ୍ୱୟଂ-ରିଫ୍ରେସ: 8ସେ",
+  plan_section_title:"ଆଜିର ଆପଣଙ୍କ ଯୋଜନା", plan_section_link:"ପୂର୍ଣ୍ଣ ଯାତ୍ରା ଯୋଜନା →",
+  plan_k_entry:"ପ୍ରବେଶ ପଥ", plan_k_ghat:"ପରାମର୍ଶିତ ଘାଟ", plan_k_window:"ସର୍ବୋତ୍ତମ ସମୟ", plan_k_walk:"ପାଦଚାଲି ସମୟ",
+  quick_sos:"SOS", quick_family:"ଦଳ ଖୋଜନ୍ତୁ", quick_map:"ଲାଇଭ ମାନଚିତ୍ର", quick_water:"ପାଣି ଗୁଣବତ୍ତା",
+  ghat_section_title:"ବର୍ତ୍ତମାନ ନିକଟସ୍ଥ ଘାଟ", ghat_section_link:"ମାନଚିତ୍ର ଦେଖନ୍ତୁ →",
+  credit_home:"କୁମ୍ଭ ସହାୟକ — ଡେମୋ ପ୍ରୋଟୋଟାଇପ · ଭିଡ଼ ସଂଖ୍ୟା କାଳ୍ପନିକ",
+  map_section_title:"ଲାଇଭ ଘାଟ ଘନତା", map_refresh:"ରିଫ୍ରେସ କରନ୍ତୁ",
+  lvl_low:"କମ", lvl_mod:"ମଧ୍ୟମ", lvl_high:"ଅଧିକ", lvl_vhigh:"ବହୁତ ଅଧିକ",
+  map_note:"ସ୍ଥାନଗୁଡ଼ିକ ଗୋଦାବରୀ କୂଳର ପ୍ରାୟ ପ୍ରକୃତ ସ୍ଥାନାଙ୍କ ଉପରେ ଆଧାରିତ। ଘନତା ମୂଲ୍ୟଗୁଡ଼ିକ ଏହି ଡେମୋ ପାଇଁ କାଳ୍ପନିକ।",
+  itinerary_title:"ଆଜିର ସମୟସୂଚୀ", checklist_title:"ଯିବା ପୂର୍ବରୁ",
+  sos_title:"ଜରୁରୀକାଳୀନ SOS", sos_hold:"ଆଲର୍ଟ ପାଇଁ ଚାପି ରଖନ୍ତୁ", sos_hint:"ଆପଣଙ୍କ ଲାଇଭ ଅବସ୍ଥିତି ଆପଣଙ୍କ ଜରୁରୀକାଳୀନ ସମ୍ପର୍କ ଏବଂ ନିକଟସ୍ଥ ନିୟନ୍ତ୍ରଣ କକ୍ଷକୁ ପଠାଯିବ।",
+  sos_sent:"✓ ଆଲର୍ଟ ପଠାଗଲା",
+  family_title:"ମୋର ଦଳ ଖୋଜନ୍ତୁ", contacts_title:"ଜରୁରୀକାଳୀନ ସମ୍ପର୍କ",
+  contact_control:"କୁମ୍ଭ ନିୟନ୍ତ୍ରଣ କକ୍ଷ", contact_medical:"ଚିକିତ୍ସା / ଆମ୍ବୁଲାନ୍ସ", contact_lost:"ହଜିଲା-ମିଳିଲା ଡେସ୍କ",
+  credit_demo_numbers:"ଡେମୋ ନମ୍ବର — ପ୍ରକୃତ ବ୍ୟବହାର ପୂର୍ବରୁ ସରକାରୀ ହେଲ୍ପଲାଇନ ସହିତ ବଦଳାନ୍ତୁ",
+  alerts_title:"ଆଲର୍ଟ ଫିଡ",
+  nav_home:"ହୋମ", nav_map:"ମାନଚିତ୍ର", nav_plan:"ଯୋଜନା", nav_safety:"ସୁରକ୍ଷା", nav_alerts:"ଆଲର୍ଟ",
+  cr_title:"ନିୟନ୍ତ୍ରଣ କକ୍ଷ", cr_stat_total:"ଆକଳିତ ଭିଡ଼", cr_stat_sos:"ସକ୍ରିୟ SOS", cr_stat_over:"80% ରୁ ଅଧିକ ଘାଟ", cr_stat_ghats:"ନିରୀକ୍ଷଣାଧୀନ ଘାଟ",
+  cr_ghats_title:"ଘାଟ-ଅନୁଯାୟୀ ଭାର", cr_col_ghat:"ଘାଟ", cr_col_load:"ଭାର", cr_col_est:"ଆକଳିତ ସଂଖ୍ୟା",
+  cr_broadcast_title:"ଆଲର୍ଟ ପ୍ରସାରଣ କରନ୍ତୁ", cr_sev_info:"ସୂଚନା", cr_sev_warn:"ଚେତାବନୀ", cr_sev_crit:"ଗୁରୁତର",
+  cr_broadcast_ph:"ସମସ୍ତ ତୀର୍ଥଯାତ୍ରୀଙ୍କୁ ପଠାଇବାକୁ ଥିବା ସନ୍ଦେଶ…", cr_send:"ପ୍ରସାରଣ ପଠାନ୍ତୁ",
+  cr_sos_queue_title:"ଆସୁଥିବା SOS", credit_control:"ଡେମୋ ନିୟନ୍ତ୍ରଣ-କକ୍ଷ ଦୃଶ୍ୟ — ପ୍ରକୃତ ବ୍ୟବହାରରେ ଏହା ଅପରେଟର ଲଗଇନ ପଛରେ ରହିବ।",
+  cr_empty:"କୌଣସି ସକ୍ରିୟ SOS ଆଲର୍ଟ ନାହିଁ।", cr_ack:"ସ୍ୱୀକାର କରନ୍ତୁ",
+  toast_reset:"ଡେମୋ ରିସେଟ ହେଲା", toast_broadcast:"ପ୍ରସାରଣ ନିକଟସ୍ଥ ତୀର୍ଥଯାତ୍ରୀଙ୍କୁ ପଠାଗଲା", toast_sos:"SOS ଜରୁରୀକାଳୀନ ସମ୍ପର୍କ ଏବଂ ନିୟନ୍ତ୍ରଣ କକ୍ଷକୁ ପଠାଗଲା",
+  toast_water:"ଗୋଦାବରୀ ପାଣି ଗୁଣବତ୍ତା: ମଧ୍ୟମ। ରାମ ଘାଟ ତଳେ ଜିନିଷ ବୁଡ଼ାଇ ନ ଦିଅନ୍ତୁ।", toast_refresh:"ଲାଇଭ ତଥ୍ୟ ରିଫ୍ରେସ ହେଲା",
+  toast_welcome:"ଯୋଜନା ପ୍ରସ୍ତୁତ — ସ୍ୱାଗତ 🙏", toast_loc_denied:"ଅବସ୍ଥିତି ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ ହେଲା — ଶେଷ ଜଣା ଅଞ୍ଚଳ (ରାମ ଘାଟ ନିକଟରେ) ପଠାଗଲା।",
+  toast_ack:"SOS ସ୍ୱୀକୃତ ହେଲା", sos_locating:"ଅବସ୍ଥିତି ଖୋଜାଯାଉଛି…", sos_sent_loc:"ଅବସ୍ଥିତି ସେୟାର କରାଗଲା: ",
+  chk_1:"ୱାଟରପ୍ରୁଫ ବ୍ୟାଗରେ ଶୁଖିଲା ପୋଷାକ", chk_2:"ପରିଚୟପତ୍ର ଏବଂ ଜରୁରୀକାଳୀନ ସମ୍ପର୍କ କାର୍ଡ",
+  chk_3:"ପୁନଃ ପୂରଣ କରାଯାଇ ପାରୁଥିବା ପାଣି ବୋତଲ", chk_4:"5+ କିମି ଚାଲି ପାରୁଥିବା ପାଦୁକା",
+  chk_5:"ପାୱାର ବ୍ୟାଙ୍କ — ଘାଟ ନିକଟରେ ନେଟୱାର୍କ ମନ୍ଥର ହୋଇଯାଏ", chk_6_meds:"ନିୟମିତ ଔଷଧ, ସ୍ପଷ୍ଟ ଲେବଲ ସହିତ", chk_6_sun:"ସନସ୍କ୍ରିନ ଏବଂ ଟୋପି",
+  tl_1_t:"{entry} ମାଧ୍ୟମରେ ପହଞ୍ଚନ୍ତୁ", tl_1_d:"ପ୍ରବେଶ ଚେକପୋଷ୍ଟରୁ ମେରିଗୋଲ୍ଡ ରଙ୍ଗର ସାଇନେଜ ଅନୁସରଣ କରନ୍ତୁ। ସକାଳ 8 ପରେ CBS ଓଭରବ୍ରିଜ ଏଡ଼ାନ୍ତୁ।",
+  tl_2_t:"ସୁରକ୍ଷା ଏବଂ ବ୍ୟାଗ ଯାଞ୍ଚ", tl_2_d:"ପରିଚୟପତ୍ର ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ। ପରିବାର ଏବଂ ବୟସ୍କଙ୍କ ପାଇଁ ପୃଥକ ଧାଡ଼ି ସାଧାରଣତଃ ଦ୍ରୁତ ହୋଇଥାଏ।",
+  tl_3_t:"{ghat} ରେ ପବିତ୍ର ସ୍ନାନ", tl_3_d:"ଆପଣଙ୍କ ଦଳ ପାଇଁ ମନୋନୀତ — କମ ଭିଡ଼, ସାନ ପାଦଚାଲି, ପାଣି ପାଖରେ ଅଧିକ ସ୍ଥାନ।",
+  tl_4_t:"ନିକଟସ୍ଥ ମନ୍ଦିରରେ ଦର୍ଶନ", tl_4_d:"{ghat} ଠାରୁ ଅଳ୍ପ ଦୂର। 20 ରୁ 30 ମିନିଟ ଧାଡ଼ି ହୋଇପାରେ।",
+  tl_5_t:"ଅଧିକ ଗରମ ପୂର୍ବରୁ ଫେରନ୍ତୁ", tl_5_d:"ମଧ୍ୟାହ୍ନ ସୁଦ୍ଧା ଭିଡ଼ ସାଧାରଣତଃ 'ଅଧିକ' ସ୍ତର ପାର କରିଥାଏ। ଆମେ ପୂର୍ବରୁ ଜଣାଇବୁ।",
+  fd_1_t:"ଭିଡ଼ ବିପଦ — ରାମ ଘାଟ", fd_1_d:"ଘନତା ସୁରକ୍ଷିତ କ୍ଷମତାର 85% ପାର କରିଛି। ସମସ୍ତ ଦଳ ପାଇଁ ପଥ ପରିବର୍ତ୍ତନ ପରାମର୍ଶ।", fd_1_time:"2 ମିନିଟ ପୂର୍ବେ",
+  fd_2_t:"ପାଣି ଗୁଣବତ୍ତା ଅପଡେଟ", fd_2_d:"ଅନୁଷ୍ଠାନ ପରେ ରାମ ଘାଟ ତଳେ ମଧ୍ୟମ ଗାଦିଆ ଥିବା ରିପୋର୍ଟ ହୋଇଛି।", fd_2_time:"40 ମିନିଟ ପୂର୍ବେ",
+  fd_3_t:"ପାଣିପାଗ", fd_3_d:"ସନ୍ଧ୍ୟା 5 ରୁ 7 ହାଲୁକା ବର୍ଷା ସମ୍ଭାବନା। ତପୋବନ ନିକଟ ପଥ ଖସିଯିବା ଭଳି ହୋଇପାରେ।", fd_3_time:"1 ଘଣ୍ଟା ପୂର୍ବେ",
+  fd_4_t:"ବସ ମାର୍ଗ ଅପଡେଟ", fd_4_d:"ଅତିରିକ୍ତ ସଟଲ ଯୋଡ଼ାଗଲା: ନାସିକ ରୋଡରୁ ପଞ୍ଚବଟୀ, ପ୍ରତି 10 ମିନିଟରେ ମଧ୍ୟରାତ୍ରି ପର୍ଯ୍ୟନ୍ତ।", fd_4_time:"2 ଘଣ୍ଟା ପୂର୍ବେ",
+  fd_5_t:"ହଜିଲା-ମିଳିଲା", fd_5_d:"\"ହଳଦିଆ କୁର୍ତ୍ତା, ପ୍ରାୟ ବୟସ 6\" ବର୍ଣ୍ଣନା ସହିତ ମେଳ ଖାଉଥିବା ଏକ ଶିଶୁ CBS ସାହାଯ୍ୟ ଡେସ୍କ ନିକଟରେ ମିଳିଲା।", fd_5_time:"3 ଘଣ୍ଟା ପୂର୍ବେ",
+  entry_names:{nashik_road:"ନାସିକ ରୋଡ", cbs:"CBS", panchavati:"ପଞ୍ଚବଟୀ", vehicle:"ନିଜସ୍ୱ ଯାନ"},
+  group_names:{solo:"ଏକୁଟିଆ", kids:"ପିଲାମାନଙ୍କ ସହିତ ପରିବାର", elders:"ବୟସ୍କଙ୍କ ସହିତ", large:"ବଡ଼ ଦଳ"},
+  ghat_pick:{elders:"ଅହଲ୍ୟା ଘାଟ", kids:"ସୁନ୍ଦର ନାରାୟଣ", solo:"ନରୋଶଙ୍କର ଘାଟ", large:"ନରୋଶଙ୍କର ଘାଟ"},
+  window_pick:{elders:"ସକାଳ 6:00–8:00 (ଶାନ୍ତ)", kids:"ସକାଳ 7:30–9:30", solo:"ସକାଳ 5:30–7:00 (ସର୍ବନିମ୍ନ ଭିଡ଼)", large:"ସକାଳ 5:30–7:00 (ସର୍ବନିମ୍ନ ଭିଡ଼)"},
+  walk_vehicle:"ପାର୍କିଂରୁ 18 ମିନିଟ", walk_panchavati:"6 ମିନିଟ", walk_default:"22 ମିନିଟ",
+  ghat_click:"ଘନତା, ପାଣି ପାଖରେ ପହଞ୍ଚିବାକୁ ପାଖାପାଖି {wait} ମିନିଟ",
+},
+as:{
+  ob1_eyebrow:"পদক্ষেপ ১ / ৩", ob1_title:"নমস্কাৰ 🙏\nআহক আপোনাৰ কুম্ভযাত্ৰা পৰিকল্পনা কৰোঁ।", ob1_sub:"আপুনি ক\u2019ৰ পৰা প্ৰৱেশ কৰিব? আমি ভিৰৰ পৰা আঁতৰি পথ দেখুৱাম।",
+  entry_1_t:"নাছিক ৰোড ষ্টেচন", entry_1_d:"আটাইতকৈ ব্যস্ত প্ৰৱেশ — আটাইতকৈ বেছি ভিৰ",
+  entry_2_t:"চেণ্ট্ৰেল বাছ ষ্টেণ্ড (CBS)", entry_2_d:"ৰাজ্যিক পৰিবহন কেন্দ্ৰ",
+  entry_3_t:"পঞ্চবটী", entry_3_d:"মুখ্য ঘাটবোৰৰ আটাইতকৈ ওচৰত",
+  entry_4_t:"নিজৰ বাহন", entry_4_d:"আমি পাৰ্কিং আৰু শেষৰ খোজকঢ়া পথ পৰামৰ্শ দিম",
+  ob2_eyebrow:"পদক্ষেপ ২ / ৩", ob2_title:"আপোনাৰ সৈতে\nকোনে যাত্ৰা কৰিছে?", ob2_sub:"ইয়াৰে গতি, বাছনি কৰা ঘাট আৰু সতৰ্কবাণী নিৰ্ধাৰণ হয়।",
+  grp_1_t:"অকলে", grp_1_d:"দ্ৰুত পথ, কেৱল লাইভ সতৰ্কবাণী",
+  grp_2_t:"শিশুৰ সৈতে পৰিয়াল", grp_2_d:"শান্ত ঘাট, অধিক সময়",
+  grp_3_t:"বৃদ্ধৰ সৈতে", grp_3_d:"আটাইতকৈ কম খোজকঢ়া, বহাৰ ঠাই",
+  grp_4_t:"ডাঙৰ দল (১০+)", grp_4_d:"দল মিলন-স্থান ট্ৰেকিং",
+  ob3_eyebrow:"পদক্ষেপ ৩ / ৩", ob3_title:"পচন্দৰ\nভাষা।", ob3_sub:"সতৰ্কবাণী আৰু SOS স্ক্ৰীন এই ভাষাত থাকিব, অফলাইনতো।",
+  btn_back:"পিছলৈ", btn_continue:"আগবাঢ়ক", btn_build:"মোৰ পৰিকল্পনা বনাওক",
+  home_alert_t:"ৰাম ঘাট ক্ষমতাৰ ওচৰত", home_alert_d:"ভিৰ দ্ৰুতগতিত বাঢ়িছে, আজি সন্ধিয়া ৪ ৰ পৰা ৬ লৈ। আপোনাৰ পৰিকল্পনা সলনি কৰা হৈছে।",
+  pulse_eyebrow:"মুঠ ভিৰৰ অৱস্থা · গোদাৱৰী ঘাট", pulse_lbl:"সুৰক্ষিত ক্ষমতাৰ", pulse_updated:"এইমাত্ৰ আপডেট হ\u2019ল", pulse_refresh:"স্বয়ং-ৰিফ্ৰেছ: ৮সে",
+  plan_section_title:"আজিৰ আপোনাৰ পৰিকল্পনা", plan_section_link:"সম্পূৰ্ণ পৰিকল্পনা →",
+  plan_k_entry:"প্ৰৱেশ পথ", plan_k_ghat:"পৰামৰ্শিত ঘাট", plan_k_window:"সৰ্বোত্তম সময়", plan_k_walk:"খোজকঢ়া সময়",
+  quick_sos:"SOS", quick_family:"দল বিচাৰক", quick_map:"লাইভ মানচিত্ৰ", quick_water:"পানীৰ গুণগত মান",
+  ghat_section_title:"এতিয়া ওচৰৰ ঘাটবোৰ", ghat_section_link:"মানচিত্ৰ চাওক →",
+  credit_home:"কুম্ভ সহায়ক — ডেমো প্ৰ\u200cট\u200cটাইপ · ভিৰৰ সংখ্যা কাল্পনিক",
+  map_section_title:"লাইভ ঘাট ঘনত্ব", map_refresh:"ৰিফ্ৰেছ কৰক",
+  lvl_low:"কম", lvl_mod:"মধ্যম", lvl_high:"বেছি", lvl_vhigh:"অতি বেছি",
+  map_note:"স্থানবোৰ গোদাৱৰী পাৰৰ আনুমানিক প্ৰকৃত অৱস্থানৰ ওপৰত ভিত্তি কৰি। ঘনত্বৰ মান এই ডেমোৰ বাবে কাল্পনিক।",
+  itinerary_title:"আজিৰ সময়সূচী", checklist_title:"যোৱাৰ আগতে",
+  sos_title:"জৰুৰীকালীন SOS", sos_hold:"সতৰ্কবাণীৰ বাবে টিপি ধৰক", sos_hint:"আপোনাৰ লাইভ অৱস্থান আপোনাৰ জৰুৰীকালীন সম্পৰ্ক আৰু ওচৰৰ নিয়ন্ত্ৰণ কক্ষলৈ পঠোৱা হ\u2019ব।",
+  sos_sent:"✓ সতৰ্কবাণী পঠোৱা হ\u2019ল",
+  family_title:"মোৰ দল বিচাৰক", contacts_title:"জৰুৰীকালীন সম্পৰ্ক",
+  contact_control:"কুম্ভ নিয়ন্ত্ৰণ কক্ষ", contact_medical:"চিকিৎসা / এম্বুলেন্স", contact_lost:"হেৰোৱা-পোৱা ডেস্ক",
+  credit_demo_numbers:"ডেমো নম্বৰ — প্ৰকৃত ব্যৱহাৰৰ আগতে চৰকাৰী হেল্পলাইনৰে সলনি কৰক",
+  alerts_title:"সতৰ্কবাণী ফিড",
+  nav_home:"হ\u2019ম", nav_map:"মানচিত্ৰ", nav_plan:"পৰিকল্পনা", nav_safety:"সুৰক্ষা", nav_alerts:"সতৰ্কবাণী",
+  cr_title:"নিয়ন্ত্ৰণ কক্ষ", cr_stat_total:"আনুমানিক ভিৰ", cr_stat_sos:"সক্ৰিয় SOS", cr_stat_over:"৮০%তকৈ বেছি ঘাট", cr_stat_ghats:"নিৰীক্ষণাধীন ঘাট",
+  cr_ghats_title:"ঘাট-অনুসৰি ভাৰ", cr_col_ghat:"ঘাট", cr_col_load:"ভাৰ", cr_col_est:"আনুমানিক সংখ্যা",
+  cr_broadcast_title:"সতৰ্কবাণী সম্প্ৰচাৰ কৰক", cr_sev_info:"তথ্য", cr_sev_warn:"সতৰ্কবাণী", cr_sev_crit:"গুৰুতৰ",
+  cr_broadcast_ph:"সকলো তীৰ্থযাত্ৰীলৈ পঠিয়াব লগা বাৰ্তা…", cr_send:"সম্প্ৰচাৰ পঠিয়াওক",
+  cr_sos_queue_title:"অহা SOS", credit_control:"ডেমো নিয়ন্ত্ৰণ-কক্ষ দৃশ্য — প্ৰকৃত ব্যৱহাৰত ই অপাৰেটৰ লগইনৰ পিছত থাকিব।",
+  cr_empty:"কোনো সক্ৰিয় SOS সতৰ্কবাণী নাই।", cr_ack:"স্বীকাৰ কৰক",
+  toast_reset:"ডেমো ৰিছেট কৰা হ\u2019ল", toast_broadcast:"সম্প্ৰচাৰ ওচৰৰ তীৰ্থযাত্ৰীলৈ পঠোৱা হ\u2019ল", toast_sos:"SOS জৰুৰীকালীন সম্পৰ্ক আৰু নিয়ন্ত্ৰণ কক্ষলৈ পঠোৱা হ\u2019ল",
+  toast_water:"গোদাৱৰী পানীৰ গুণগত মান: মধ্যম। ৰাম ঘাটৰ তললৈ বস্তু নিমজ্জিত নকৰিব।", toast_refresh:"লাইভ তথ্য ৰিফ্ৰেছ হ\u2019ল",
+  toast_welcome:"পৰিকল্পনা সাজু — স্বাগতম 🙏", toast_loc_denied:"অৱস্থান অনুমতি অস্বীকাৰ কৰা হ\u2019ল — শেষ জ্ঞাত অঞ্চল (ৰাম ঘাটৰ ওচৰত) পঠোৱা হ\u2019ল।",
+  toast_ack:"SOS স্বীকৃত হ\u2019ল", sos_locating:"অৱস্থান বিচাৰি থকা হৈছে…", sos_sent_loc:"অৱস্থান শ্বেয়াৰ কৰা হ\u2019ল: ",
+  chk_1:"ৱাটাৰপ্ৰুফ বেগত শুকান কাপোৰ", chk_2:"পৰিচয়পত্ৰ আৰু জৰুৰীকালীন সম্পৰ্ক কাৰ্ড",
+  chk_3:"পুনৰ ভৰাব পৰা পানীৰ বটল", chk_4:"৫+ কিমি খোজকঢ়িব পৰা জোতা",
+  chk_5:"পাৱাৰ বেংক — ঘাটৰ ওচৰত নেটৱৰ্ক লেহেমীয়া হয়", chk_6_meds:"নিয়মীয়া ঔষধ, স্পষ্ট লেবেলসহ", chk_6_sun:"সানস্ক্ৰীন আৰু টুপী",
+  tl_1_t:"{entry} মাৰ্গেৰে উপনীত হওক", tl_1_d:"প্ৰৱেশ চেকপষ্টৰ পৰা মেৰীগ\u2019ল্ড ৰঙৰ চিনবোৰ অনুসৰণ কৰক। পুৱা ৮ বজাৰ পিছত CBS ওভাৰব্ৰিজ পৰিহাৰ কৰক।",
+  tl_2_t:"সুৰক্ষা আৰু বেগ পৰীক্ষা", tl_2_d:"পৰিচয়পত্ৰ সাজু ৰাখক। পৰিয়াল আৰু বৃদ্ধসকলৰ বাবে পৃথক শাৰী সাধাৰণতে দ্ৰুত।",
+  tl_3_t:"{ghat} ত পবিত্ৰ স্নান", tl_3_d:"আপোনাৰ দলৰ বাবে বাছনি কৰা — কম ভিৰ, চুটি খোজকঢ়া, পানীৰ কাষত অধিক ঠাই।",
+  tl_4_t:"ওচৰৰ মন্দিৰত দৰ্শন", tl_4_d:"{ghat} ৰ পৰা অলপ দূৰত। ২০ ৰ পৰা ৩০ মিনিটৰ শাৰী হ\u2019ব পাৰে।",
+  tl_5_t:"অধিক গৰমৰ আগতে ঘূৰি আহক", tl_5_d:"দুপৰীয়ালৈ ভিৰ সাধাৰণতে 'বেছি' স্তৰ পাৰ হয়। আমি আগতীয়াকৈ জনাম।",
+  fd_1_t:"ভিৰৰ বিপদ — ৰাম ঘাট", fd_1_d:"ঘনত্ব সুৰক্ষিত ক্ষমতাৰ ৮৫% পাৰ হৈছে। সকলো দলৰ বাবে পথ সলনি কৰাৰ পৰামৰ্শ।", fd_1_time:"২ মিনিট আগত",
+  fd_2_t:"পানীৰ গুণগত মান আপডেট", fd_2_d:"অনুষ্ঠানৰ পিছত ৰাম ঘাটৰ তললৈ মধ্যম টেঙাৰ প্ৰতিবেদন কৰা হৈছে।", fd_2_time:"৪০ মিনিট আগত",
+  fd_3_t:"বতৰ", fd_3_d:"সন্ধিয়া ৫ ৰ পৰা ৭ লৈ পাতল বৰষুণৰ সম্ভাৱনা। তপোৱনৰ ওচৰৰ পথ পিছল হ\u2019ব পাৰে।", fd_3_time:"১ ঘণ্টা আগত",
+  fd_4_t:"বাছ পথ আপডেট", fd_4_d:"অতিৰিক্ত শ্বাটল যোগ কৰা হৈছে: নাছিক ৰোডৰ পৰা পঞ্চবটী, প্ৰতি ১০ মিনিটত মাজনিশালৈ।", fd_4_time:"২ ঘণ্টা আগত",
+  fd_5_t:"হেৰোৱা-পোৱা", fd_5_d:"\"হালধীয়া কুৰ্তা, আনুমানিক বয়স ৬\" বিৱৰণৰ সৈতে মিল থকা এটি শিশু CBS সহায় ডেস্কৰ ওচৰত পোৱা গৈছে।", fd_5_time:"৩ ঘণ্টা আগত",
+  entry_names:{nashik_road:"নাছিক ৰোড", cbs:"CBS", panchavati:"পঞ্চবটী", vehicle:"নিজৰ বাহন"},
+  group_names:{solo:"অকলে", kids:"শিশুৰ সৈতে পৰিয়াল", elders:"বৃদ্ধৰ সৈতে", large:"ডাঙৰ দল"},
+  ghat_pick:{elders:"অহল্যা ঘাট", kids:"সুন্দৰ নাৰায়ণ", solo:"নৰোশংকৰ ঘাট", large:"নৰোশংকৰ ঘাট"},
+  window_pick:{elders:"পুৱা ৬:০০–৮:০০ (শান্ত)", kids:"পুৱা ৭:৩০–৯:৩০", solo:"পুৱা ৫:৩০–৭:০০ (আটাইতকৈ কম ভিৰ)", large:"পুৱা ৫:৩০–৭:০০ (আটাইতকৈ কম ভিৰ)"},
+  walk_vehicle:"পাৰ্কিংৰ পৰা ১৮ মিনিট", walk_panchavati:"৬ মিনিট", walk_default:"২২ মিনিট",
+  ghat_click:"ঘনত্ব, পানীলৈ যাবলৈ আনুমানিক {wait} মিনিট",
+},
+ur:{
+  ob1_eyebrow:"مرحلہ 1 / 3", ob1_title:"السلام علیکم 🙏\nآئیے آپ کی کمبھ یاترا کی منصوبہ بندی کریں۔", ob1_sub:"آپ کہاں سے داخل ہوں گے؟ ہم بھیڑ سے بچ کر راستہ دکھائیں گے۔",
+  entry_1_t:"ناسک روڈ اسٹیشن", entry_1_d:"سب سے مصروف داخلہ — سب سے زیادہ بھیڑ",
+  entry_2_t:"سینٹرل بس اسٹینڈ (CBS)", entry_2_d:"ریاستی ٹرانسپورٹ مرکز",
+  entry_3_t:"پنچوٹی", entry_3_d:"مرکزی گھاٹوں کے سب سے قریب",
+  entry_4_t:"ذاتی گاڑی", entry_4_d:"ہم پارکنگ اور آخری پیدل راستہ تجویز کریں گے",
+  ob2_eyebrow:"مرحلہ 2 / 3", ob2_title:"آپ کے ساتھ\nکون سفر کر رہا ہے؟", ob2_sub:"اس سے رفتار، منتخب گھاٹ اور انتباہات کا تعین ہوتا ہے۔",
+  grp_1_t:"اکیلے", grp_1_d:"تیز ترین راستے، صرف لائیو الرٹس",
+  grp_2_t:"بچوں کے ساتھ خاندان", grp_2_d:"پرسکون گھاٹ، زیادہ وقت",
+  grp_3_t:"بزرگوں کے ساتھ", grp_3_d:"مختصر ترین پیدل چلنا، بیٹھنے کی جگہ",
+  grp_4_t:"بڑا گروہ (10+)", grp_4_d:"گروہ ملاقات کی جگہ کی ٹریکنگ",
+  ob3_eyebrow:"مرحلہ 3 / 3", ob3_title:"پسندیدہ\nزبان۔", ob3_sub:"الرٹس اور SOS اسکرین اسی زبان میں ہوں گے، آف لائن بھی۔",
+  btn_back:"پیچھے", btn_continue:"جاری رکھیں", btn_build:"میری منصوبہ بندی بنائیں",
+  home_alert_t:"رام گھاٹ گنجائش کے قریب", home_alert_d:"بھیڑ تیزی سے بڑھ رہی ہے، آج شام 4 سے 6 بجے۔ آپ کی منصوبہ بندی تبدیل کر دی گئی ہے۔",
+  pulse_eyebrow:"مجموعی بھیڑ کی صورتحال · گوداوری گھاٹ", pulse_lbl:"محفوظ گنجائش کا", pulse_updated:"ابھی اپ ڈیٹ ہوا", pulse_refresh:"خودکار ریفریش: 8س",
+  plan_section_title:"آج کی آپ کی منصوبہ بندی", plan_section_link:"مکمل شیڈول ←",
+  plan_k_entry:"داخلی راستہ", plan_k_ghat:"تجویز کردہ گھاٹ", plan_k_window:"بہترین وقت", plan_k_walk:"پیدل وقت",
+  quick_sos:"SOS", quick_family:"گروہ تلاش کریں", quick_map:"لائیو نقشہ", quick_water:"پانی کا معیار",
+  ghat_section_title:"ابھی قریبی گھاٹ", ghat_section_link:"نقشہ دیکھیں ←",
+  credit_home:"کمبھ سہایک — ڈیمو پروٹو ٹائپ · بھیڑ کے اعداد و شمار فرضی ہیں",
+  map_section_title:"لائیو گھاٹ کثافت", map_refresh:"ریفریش کریں",
+  lvl_low:"کم", lvl_mod:"درمیانہ", lvl_high:"زیادہ", lvl_vhigh:"بہت زیادہ",
+  map_note:"مقامات گوداوری کنارے کے تخمینی حقیقی نقاط پر مبنی ہیں۔ کثافت کی قدریں اس ڈیمو کے لیے فرضی ہیں۔",
+  itinerary_title:"آج کا شیڈول", checklist_title:"جانے سے پہلے",
+  sos_title:"ہنگامی SOS", sos_hold:"الرٹ کے لیے دبائے رکھیں", sos_hint:"آپ کا لائیو مقام آپ کے ہنگامی رابطے اور قریبی کنٹرول روم کو بھیجا جائے گا۔",
+  sos_sent:"✓ الرٹ بھیج دیا گیا",
+  family_title:"میرا گروہ تلاش کریں", contacts_title:"ہنگامی رابطے",
+  contact_control:"کمبھ کنٹرول روم", contact_medical:"طبی / ایمبولینس", contact_lost:"گم شدہ-ملا ہوا ڈیسک",
+  credit_demo_numbers:"ڈیمو نمبرز — اصل استعمال سے پہلے سرکاری ہیلپ لائن سے تبدیل کریں",
+  alerts_title:"الرٹ فیڈ",
+  nav_home:"ہوم", nav_map:"نقشہ", nav_plan:"منصوبہ", nav_safety:"حفاظت", nav_alerts:"الرٹس",
+  cr_title:"کنٹرول روم", cr_stat_total:"تخمینی بھیڑ", cr_stat_sos:"فعال SOS", cr_stat_over:"80% سے زیادہ گھاٹ", cr_stat_ghats:"نگرانی میں گھاٹ",
+  cr_ghats_title:"گھاٹ کے لحاظ سے بوجھ", cr_col_ghat:"گھاٹ", cr_col_load:"بوجھ", cr_col_est:"تخمینی تعداد",
+  cr_broadcast_title:"الرٹ نشر کریں", cr_sev_info:"معلومات", cr_sev_warn:"انتباہ", cr_sev_crit:"سنگین",
+  cr_broadcast_ph:"تمام یاتریوں کو بھیجنے کا پیغام…", cr_send:"نشریہ بھیجیں",
+  cr_sos_queue_title:"آنے والے SOS", credit_control:"ڈیمو کنٹرول روم منظر — اصل استعمال میں یہ آپریٹر لاگ ان کے پیچھے ہوگا۔",
+  cr_empty:"کوئی فعال SOS الرٹ نہیں ہے۔", cr_ack:"منظور کریں",
+  toast_reset:"ڈیمو ری سیٹ ہو گیا", toast_broadcast:"نشریہ قریبی یاتریوں کو بھیج دیا گیا", toast_sos:"SOS ہنگامی رابطے اور کنٹرول روم کو بھیج دیا گیا",
+  toast_water:"گوداوری پانی کا معیار: درمیانہ۔ رام گھاٹ کے نیچے اشیاء غرق نہ کریں۔", toast_refresh:"لائیو ڈیٹا ریفریش ہو گیا",
+  toast_welcome:"منصوبہ بندی تیار ہے — خوش آمدید 🙏", toast_loc_denied:"مقام کی اجازت مسترد — آخری معلوم علاقہ (رام گھاٹ کے قریب) بھیج دیا گیا۔",
+  toast_ack:"SOS منظور کر لیا گیا", sos_locating:"مقام تلاش کیا جا رہا ہے…", sos_sent_loc:"مقام شیئر کیا گیا: ",
+  chk_1:"واٹر پروف بیگ میں خشک کپڑے", chk_2:"شناختی کارڈ اور ہنگامی رابطہ کارڈ",
+  chk_3:"دوبارہ بھرنے والی پانی کی بوتل", chk_4:"5+ کلومیٹر چلنے کے قابل جوتے",
+  chk_5:"پاور بینک — گھاٹوں کے قریب نیٹ ورک سست ہو جاتا ہے", chk_6_meds:"باقاعدہ ادویات، واضح لیبل کے ساتھ", chk_6_sun:"سن اسکرین اور ٹوپی",
+  tl_1_t:"{entry} کے راستے پہنچیں", tl_1_d:"داخلی چوکی سے میریگولڈ رنگ کے نشانات کی پیروی کریں۔ صبح 8 بجے کے بعد CBS اوور برج سے گریز کریں۔",
+  tl_2_t:"حفاظتی اور بیگ کی جانچ", tl_2_d:"شناختی کارڈ تیار رکھیں۔ خاندانوں اور بزرگوں کے لیے الگ قطار عام طور پر تیز ہوتی ہے۔",
+  tl_3_t:"{ghat} پر مقدس اشنان", tl_3_d:"آپ کے گروہ کے لیے منتخب کیا گیا — کم بھیڑ، مختصر پیدل چلنا، پانی کے قریب زیادہ جگہ۔",
+  tl_4_t:"قریبی مندر میں درشن", tl_4_d:"{ghat} سے تھوڑی دور۔ 20 سے 30 منٹ کی قطار متوقع ہے۔",
+  tl_5_t:"زیادہ گرمی سے پہلے واپس جائیں", tl_5_d:"دوپہر تک بھیڑ عام طور پر 'زیادہ' سطح عبور کر جاتی ہے۔ ہم پہلے سے مطلع کریں گے۔",
+  fd_1_t:"بھیڑ کا خطرہ — رام گھاٹ", fd_1_d:"کثافت محفوظ گنجائش کے 85% سے تجاوز کر گئی۔ تمام گروہوں کے لیے راستہ تبدیل کرنے کی سفارش۔", fd_1_time:"2 منٹ پہلے",
+  fd_2_t:"پانی کے معیار کی اپ ڈیٹ", fd_2_d:"رسم کے بعد رام گھاٹ کے نیچے درمیانہ گدلا پن رپورٹ ہوا۔", fd_2_time:"40 منٹ پہلے",
+  fd_3_t:"موسم", fd_3_d:"شام 5 سے 7 بجے ہلکی بارش کا امکان۔ تپووَن کے قریب راستے پھسلن بھرے ہو سکتے ہیں۔", fd_3_time:"1 گھنٹہ پہلے",
+  fd_4_t:"بس روٹ کی اپ ڈیٹ", fd_4_d:"اضافی شٹل شامل کی گئی: ناسک روڈ سے پنچوٹی، ہر 10 منٹ میں آدھی رات تک۔", fd_4_time:"2 گھنٹے پہلے",
+  fd_5_t:"گم شدہ-ملا ہوا", fd_5_d:"\"پیلا کرتا، تخمینی عمر 6\" جیسی تفصیل سے ملتا ایک بچہ CBS ہیلپ ڈیسک کے قریب ملا۔", fd_5_time:"3 گھنٹے پہلے",
+  entry_names:{nashik_road:"ناسک روڈ", cbs:"CBS", panchavati:"پنچوٹی", vehicle:"ذاتی گاڑی"},
+  group_names:{solo:"اکیلے", kids:"بچوں کے ساتھ خاندان", elders:"بزرگوں کے ساتھ", large:"بڑا گروہ"},
+  ghat_pick:{elders:"اہلیہ گھاٹ", kids:"سندر نارائن", solo:"نروشنکر گھاٹ", large:"نروشنکر گھاٹ"},
+  window_pick:{elders:"صبح 6:00–8:00 (پرسکون)", kids:"صبح 7:30–9:30", solo:"صبح 5:30–7:00 (کم ترین بھیڑ)", large:"صبح 5:30–7:00 (کم ترین بھیڑ)"},
+  walk_vehicle:"پارکنگ سے 18 منٹ", walk_panchavati:"6 منٹ", walk_default:"22 منٹ",
+  ghat_click:"کثافت، پانی تک پہنچنے میں تقریباً {wait} منٹ",
+},
+};
+function t(key){
+  const d = I18N[state.lang] || I18N.en;
+  return (d[key] !== undefined ? d[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key));
+}
+function applyStaticI18N(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    el.textContent = val.replace(/\n/g,' ');
+    if(key==='ob1_title' || key==='ob2_title' || key==='ob3_title' || key==='cl_title' || key==='jl_title'){
+      el.innerHTML = val.split('\n').join('<br>');
+    }
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
+  });
+  const ph = document.getElementById('crMessage');
+  if(ph) ph.placeholder = t('cr_broadcast_ph');
+  const nextBtn = document.getElementById('obNext');
+  if(nextBtn) nextBtn.textContent = state.obStep===3 ? t('btn_continue')==='Continue' && false ? '' : (state.lang ? t('btn_build') : t('btn_continue')) : t('btn_continue');
+}
+
+/* ================= STATE ================= */
+const state = { entry:null, group:null, lang:'en', obStep:1, groupId:null, groupMembers:[], myLastCoords:null };
+const urlParams = new URLSearchParams(location.search);
+state.isJoining = urlParams.has('join');
+state.joinGroupId = urlParams.get('join');
+let checkedItems = {};
+let alertDismissed = false;
+let sosQueue = [];
+const STORAGE_KEY = 'kumbh:profile:v1';
+
+const GHATS_BASE = [
+  {id:'ram', nameKey:null, name:"Ram Ghat", lat:19.9975, lng:73.7898, base:88, cap:130000},
+  {id:'panchavati', name:"Panchavati Ghat", lat:20.0012, lng:73.7889, base:64, cap:90000},
+  {id:'naroshankar', name:"Naroshankar Ghat", lat:19.9968, lng:73.7893, base:58, cap:75000},
+  {id:'tapovan', name:"Tapovan Ghat", lat:20.0067, lng:73.7826, base:41, cap:50000},
+  {id:'sundar', name:"Sundar Narayan", lat:19.9958, lng:73.7902, base:34, cap:40000},
+  {id:'ahilya', name:"Ahilya Ghat", lat:19.9980, lng:73.7885, base:22, cap:30000},
+];
+const GHATS = GHATS_BASE.map(g=>({...g, level:g.base}));
+
+/* project lat/lng to a stable schematic SVG position (real relative geography, no external tiles) */
+const LATS = GHATS.map(g=>g.lat), LNGS = GHATS.map(g=>g.lng);
+const LAT_MIN = Math.min(...LATS), LAT_MAX = Math.max(...LATS);
+const LNG_MIN = Math.min(...LNGS), LNG_MAX = Math.max(...LNGS);
+function project(lat,lng){
+  const x = 30 + ((lng-LNG_MIN)/((LNG_MAX-LNG_MIN)||1))*280;
+  const y = 190 - ((lat-LAT_MIN)/((LAT_MAX-LAT_MIN)||1))*130 - 20;
+  return [x,y];
+}
+
+function band(v){
+  if(v>=80) return {c:"#C1443A", l:t('lvl_vhigh')};
+  if(v>=60) return {c:"#e07a3f", l:t('lvl_high')};
+  if(v>=35) return {c:"#E2A33D", l:t('lvl_mod')};
+  return {c:"#4C8C4A", l:t('lvl_low')};
+}
+
+/* ================= PERSISTENCE (window.storage) ================= */
+async function saveProfile(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify({
+      entry:state.entry, group:state.group, lang:state.lang, checkedItems, alertDismissed, groupId: state.groupId
+    }), false);
+  }catch(e){ console.warn('save failed', e); }
+}
+async function loadProfile(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      const p = JSON.parse(res.value);
+      return p;
+    }
+  }catch(e){ /* no saved profile yet */ }
+  return null;
+}
+async function resetDemo(){
+  try{ await window.storage.delete(STORAGE_KEY, false); }catch(e){}
+  location.reload();
+}
+
+/* ================= ONBOARDING ================= */
+function wireOptions(containerId, key){
+  document.querySelectorAll('#'+containerId+' .ob-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('#'+containerId+' .ob-opt').forEach(o=>o.classList.remove('selected'));
+      el.classList.add('selected');
+      state[key] = el.dataset.v;
+      if(key==='lang'){ applyStaticI18N(); document.body.classList.toggle('lang-rtl', state.lang === 'ur'); }
+      document.getElementById('obNext').disabled = false;
+    });
+  });
+}
+wireOptions('entryOptions','entry');
+wireOptions('groupOptions','group');
+wireOptions('langOptions','lang');
+
+document.getElementById('obNext').addEventListener('click', ()=>{
+  if(state.obStep === 1 && state.isJoining){
+    document.querySelector('.ob-step[data-step="1"]').classList.remove('active');
+    showJoinListStep();
+    return;
+  }
+  if(state.obStep < 3){
+    document.querySelector('.ob-step[data-step="'+state.obStep+'"]').classList.remove('active');
+    state.obStep++;
+    document.querySelector('.ob-step[data-step="'+state.obStep+'"]').classList.add('active');
+    document.querySelectorAll('.ob-progress i').forEach(i=>{ if(+i.dataset.p<=state.obStep) i.classList.add('on'); });
+    document.getElementById('obBack').style.display = 'block';
+    document.getElementById('obNext').disabled = !( (state.obStep===2 && state.entry) || (state.obStep===3 && state.group) );
+    document.getElementById('obNext').textContent = state.obStep===3 ? t('btn_build') : t('btn_continue');
+  } else {
+    if(state.group !== 'solo'){
+      document.querySelector('.ob-step[data-step="3"]').classList.remove('active');
+      showCreateListStep();
+    } else {
+      finishOnboarding();
+    }
+  }
+});
+document.getElementById('obBack').addEventListener('click', ()=>{
+  if(state.obStep>1){
+    document.querySelector('.ob-step[data-step="'+state.obStep+'"]').classList.remove('active');
+    state.obStep--;
+    document.querySelector('.ob-step[data-step="'+state.obStep+'"]').classList.add('active');
+    document.getElementById('obBack').style.display = state.obStep===1 ? 'none' : 'block';
+    document.getElementById('obNext').textContent = t('btn_continue');
+    document.getElementById('obNext').disabled = false;
+  }
+});
+
+function finishOnboarding(){
+  document.getElementById('overlay').classList.add('hidden');
+  applyStaticI18N();
+  refreshUserTag();
+  buildPlan();
+  buildChecklist();
+  buildFamily();
+  buildAlertsFeed();
+  renderGhats();
+  renderControlRoom();
+  saveProfile();
+  showToast(t('toast_welcome'));
+}
+function refreshUserTag(){
+  const langNative = (LANGS.find(l=>l.code===state.lang) || LANGS[0]).native;
+  document.getElementById('userTag').textContent = t('group_names')[state.group] + ' · ' + langNative;
+  document.body.classList.toggle('lang-rtl', state.lang === 'ur');
+}
+
+/* ================= PLAN ================= */
+function buildPlan(){
+  const ghat = t('ghat_pick')[state.group];
+  const win = t('window_pick')[state.group];
+  const walk = state.entry==='vehicle' ? t('walk_vehicle') : state.entry==='panchavati' ? t('walk_panchavati') : t('walk_default');
+  const entryName = t('entry_names')[state.entry];
+
+  document.getElementById('planEntry').textContent = entryName;
+  document.getElementById('planGhat').textContent = ghat;
+  document.getElementById('planWindow').textContent = win;
+  document.getElementById('planWalk').textContent = walk;
+  document.getElementById('planTag').textContent = t('group_names')[state.group];
+
+  const tl = [
+    {time:win.split(/[–\s]/)[0], t:t('tl_1_t').replace('{entry}',entryName), d:t('tl_1_d')},
+    {time:'+15', t:t('tl_2_t'), d:t('tl_2_d')},
+    {time:'→', t:t('tl_3_t').replace('{ghat}',ghat), d:t('tl_3_d')},
+    {time:'→', t:t('tl_4_t').replace('{ghat}',ghat), d:t('tl_4_d')},
+    {time:'☀', t:t('tl_5_t'), d:t('tl_5_d')},
+  ];
+  document.getElementById('planTimeline').innerHTML = tl.map(x=>
+    `<div class="tl-item"><div class="time">${x.time}</div><div class="t">${x.t}</div><div class="d">${x.d}</div></div>`
+  ).join('');
+}
+
+const CHK_KEYS = ['chk_1','chk_2','chk_3','chk_4','chk_5'];
+function buildChecklist(){
+  const lastKey = state.group==='elders' ? 'chk_6_meds' : 'chk_6_sun';
+  const keys = CHK_KEYS.concat([lastKey]);
+  document.getElementById('checklist').innerHTML = keys.map((k,i)=>
+    `<div class="chk ${checkedItems[i]?'done':''}" data-idx="${i}"><div class="box">✓</div><span>${t(k)}</span></div>`
+  ).join('');
+  document.querySelectorAll('#checklist .chk').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const i = el.dataset.idx;
+      checkedItems[i] = !checkedItems[i];
+      el.classList.toggle('done');
+      saveProfile();
+    });
+  });
+}
+
+function buildFamily(){
+  if(state.groupMembers && state.groupMembers.length > 0){
+    renderGroupMembersList('familyList');
+    return;
+  }
+  const names = [['Aai','#C1443A'],['Baba','#1F6F78'],['Priya','#F4A300']];
+  document.getElementById('familyList').innerHTML = names.map(([n,c])=>{
+    const dist = (Math.random()*300+15).toFixed(0);
+    const ok = dist < 200;
+    return `<div class="fam-item">
+      <div class="fam-avatar" style="background:${c}22; color:${c};">${n[0]}</div>
+      <div class="fam-info"><div class="n">${n}</div><div class="d">${dist} m</div></div>
+      <div class="fam-status" style="background:${ok?'#4C8C4A':'#E2A33D'};"></div>
+    </div>`;
+  }).join('');
+}
+
+const FEED_KEYS = [
+  ['fd_1_t','fd_1_d','fd_1_time','⚠️','#C1443A33','#C1443A'],
+  ['fd_2_t','fd_2_d','fd_2_time','💧','#1F6F7833','#1F6F78'],
+  ['fd_3_t','fd_3_d','fd_3_time','🌦️','#E2A33D33','#E2A33D'],
+  ['fd_4_t','fd_4_d','fd_4_time','🚌','#4C8C4A33','#4C8C4A'],
+  ['fd_5_t','fd_5_d','fd_5_time','🔎','#C89B3C33','#C89B3C'],
+];
+let broadcastFeed = [];
+function buildAlertsFeed(){ renderAlertsFeed(); }
+function renderAlertsFeed(){
+  const base = FEED_KEYS.map(([tk,dk,timek,ic,bg,c])=>({ic,bg,c, t:t(tk), d:t(dk), time:t(timek)}));
+  const all = broadcastFeed.concat(base);
+  document.getElementById('alertFeed').innerHTML = all.map(f=>
+    `<div class="feed-item">
+      <div class="feed-ic" style="background:${f.bg}; color:${f.c};">${f.ic}</div>
+      <div class="feed-info"><div class="t">${f.t}</div><div class="d">${f.d}</div><div class="time">${f.time}</div></div>
+    </div>`
+  ).join('');
+}
+
+/* ================= LIVE GHAT DATA ================= */
+function stepGhats(){
+  GHATS.forEach(g=>{
+    const drift = (Math.random()-0.48)*6;
+    g.level = Math.min(99, Math.max(8, g.level + drift));
+  });
+}
+function renderGhats(){
+  const sorted = GHATS.slice().sort((a,b)=>b.level-a.level);
+  const listHtml = sorted.map(g=>{
+    const b = band(g.level);
+    const wait = Math.round(g.level/4);
+    return `<div class="ghat-item" data-id="${g.id}">
+      <div class="ghat-swatch" style="background:${b.c};"></div>
+      <div class="ghat-info"><div class="name">${g.name}</div><div class="meta">${Math.round(g.level)}% ${t('pulse_lbl')}</div></div>
+      <div class="ghat-wait"><div class="m">${wait}m</div><div class="l">${b.l}</div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('ghatList').innerHTML = listHtml;
+  document.getElementById('ghatListMap').innerHTML = listHtml;
+  document.querySelectorAll('.ghat-item').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const g = GHATS.find(x=>x.id===el.dataset.id);
+      const b = band(g.level);
+      const wait = Math.round(g.level/4);
+      showToast(g.name + ': ' + b.l + ' ' + t('ghat_click').replace('{wait}', wait));
+    });
+  });
+
+  const dots = GHATS.map(g=>{
+    const b = band(g.level);
+    const [x,y] = project(g.lat,g.lng);
+    const r = 6 + g.level/12;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${b.c}" opacity="0.88" stroke="#0d0912" stroke-width="1.5"><title>${g.name}</title></circle>`;
+  }).join('');
+  document.getElementById('mapDots').innerHTML = dots;
+
+  const overall = GHATS.reduce((s,g)=>s+g.level,0)/GHATS.length;
+  const ob = band(overall);
+  const ring = document.getElementById('pulseRing');
+  const circumference = 540;
+  ring.style.stroke = ob.c;
+  ring.setAttribute('stroke-dashoffset', circumference - (overall/100)*circumference);
+  document.getElementById('pulseNum').textContent = Math.round(overall)+'%';
+  const statusEl = document.getElementById('pulseStatus');
+  statusEl.textContent = ob.l;
+  statusEl.style.background = ob.c+'33';
+  statusEl.style.color = ob.c;
+  document.getElementById('pulseUpdated').textContent = t('pulse_updated');
+  document.getElementById('pulseRefreshLbl').textContent = t('pulse_refresh');
+
+  renderControlRoom();
+}
+function refreshGhats(){ stepGhats(); renderGhats(); showToast(t('toast_refresh')); }
+setInterval(()=>{ if(!backendConnected){ stepGhats(); renderGhats(); } }, 8000);
+
+/* ================= NAV ================= */
+let viewMode = 'pilgrim';
+function goTo(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+tab).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelector('.screens').scrollTop = 0;
+}
+function dismissAlert(){
+  document.getElementById('homeAlert').style.display='none';
+  alertDismissed = true;
+  saveProfile();
+}
+
+document.getElementById('crToggleBtn').addEventListener('click', ()=>{
+  viewMode = viewMode === 'pilgrim' ? 'control' : 'pilgrim';
+  const crBtn = document.getElementById('crToggleBtn');
+  crBtn.classList.toggle('on', viewMode==='control');
+  document.getElementById('bottomnav').style.display = viewMode==='control' ? 'none' : 'flex';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if(viewMode==='control'){
+    document.getElementById('screen-control').classList.add('active');
+    renderControlRoom();
+  } else {
+    document.getElementById('screen-home').classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab==='home'));
+  }
+});
+
+document.getElementById('a11yBtn').addEventListener('click', ()=>{
+  document.body.classList.toggle('a11y-large');
+  document.getElementById('a11yBtn').classList.toggle('on');
+});
+
+/* ================= SHARED SAFETY LIST (groups) =================
+   Three storage tiers, tried in order:
+   1. Real backend (if API_BASE_URL is configured and connected) — works
+      across any device, anywhere, for real.
+   2. window.storage with shared=true — works right now inside this preview
+      / any Claude artifact host, across different browser tabs or people,
+      with no backend needed. This is what makes "share a link, someone
+      else joins" testable immediately in this chat.
+   3. Local in-memory fallback — if neither exists (e.g. opened as a raw
+      file with no host storage), the list still works for the creator on
+      this device, but sharing the link won't actually connect anyone
+      until a backend is deployed. The UI says so honestly. */
+const localGroupsCache = {};
+let groupPollTimer = null;
+
+function shortId(){ return Math.random().toString(36).slice(2,10); }
+
+function hasArtifactStorage(){ return typeof window !== 'undefined' && typeof window.storage !== 'undefined'; }
+
+async function createGroupRemote(member){
+  const base = { entry: state.entry, group: state.group, lang: state.lang };
+  if(backendConnected){
+    try{
+      const res = await fetch(API_BASE_URL+'/api/groups', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ creatorName: member.name, ...base, hasLocation: member.hasLocation, hasNotif: member.hasNotif, lat: member.lat, lng: member.lng })
+      });
+      if(res.ok){
+        const group = await res.json();
+        if(socket) socket.emit('group:join', group.id);
+        return group;
+      }
+    }catch(e){ /* fall through to local tiers below */ }
+  }
+  const id = shortId();
+  const groupObj = { id, ...base, createdAt: Date.now(), members:[{ ...member, id:'m-'+shortId(), joinedAt: Date.now() }] };
+  if(hasArtifactStorage()){
+    try{
+      await window.storage.set('group:'+id, JSON.stringify(groupObj), true);
+      return groupObj;
+    }catch(e){ /* storage hiccup — fall back to local so creation never silently fails */ }
+  }
+  localGroupsCache[id] = groupObj;
+  return groupObj;
+}
+
+async function fetchGroupRemote(id){
+  if(backendConnected){
+    try{ const res = await fetch(API_BASE_URL+'/api/groups/'+id); if(res.ok) return await res.json(); }
+    catch(e){ /* fall through */ }
+  }
+  if(hasArtifactStorage()){
+    try{ const res = await window.storage.get('group:'+id, true); if(res) return JSON.parse(res.value); }
+    catch(e){ /* key genuinely missing, or a transient read error — either way fall through */ }
+  }
+  return localGroupsCache[id] || null;
+}
+
+async function joinGroupRemote(id, member){
+  if(backendConnected){
+    try{
+      const res = await fetch(API_BASE_URL+'/api/groups/'+id+'/members', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(member)
+      });
+      if(res.ok){
+        const group = await res.json();
+        if(socket) socket.emit('group:join', group.id);
+        return group;
+      }
+    }catch(e){ /* fall through to local tiers */ }
+  }
+  const current = await fetchGroupRemote(id);
+  if(!current) throw new Error('join failed — list not found on this device');
+  current.members.push({ ...member, id:'m-'+shortId(), joinedAt: Date.now() });
+  if(hasArtifactStorage()){
+    try{ await window.storage.set('group:'+id, JSON.stringify(current), true); return current; }
+    catch(e){ /* fall through */ }
+  }
+  localGroupsCache[id] = current;
+  return current;
+}
+
+function startGroupPolling(id){
+  if(groupPollTimer) clearInterval(groupPollTimer);
+  if(backendConnected) return; // realtime socket push already covers this
+  groupPollTimer = setInterval(async ()=>{
+    const group = await fetchGroupRemote(id);
+    if(group){
+      state.groupMembers = group.members;
+      renderGroupMembersList('clMembersList');
+      renderGroupMembersList('familyList');
+    }
+  }, 4000);
+}
+
+function buildJoinLink(id){
+  try{
+    const url = new URL(location.href);
+    url.search = '';
+    url.searchParams.set('join', id);
+    return url.toString();
+  }catch(e){
+    return location.origin + location.pathname + '?join=' + id;
+  }
+}
+
+function renderGroupMembersList(targetId){
+  const el = document.getElementById(targetId);
+  if(!el) return;
+  if(!state.groupMembers || state.groupMembers.length===0){ el.innerHTML=''; return; }
+  el.innerHTML = state.groupMembers.map(m=>{
+    const initial = (m.name || '?').charAt(0).toUpperCase();
+    const color = m.isCreator ? '#F4A300' : '#1F6F78';
+    const badge = m.isCreator ? ` <span class="badge-organizer">${t('badge_organizer')}</span>` : '';
+    const statusColor = m.hasLocation ? '#4C8C4A' : '#E2A33D';
+    return `<div class="fam-item">
+      <div class="fam-avatar" style="background:${color}22; color:${color};">${initial}</div>
+      <div class="fam-info"><div class="n">${m.name}${badge}</div><div class="d">${m.hasLocation ? t('loc_status_on') : t('loc_status_off')}</div></div>
+      <div class="fam-status" style="background:${statusColor};"></div>
+    </div>`;
+  }).join('');
+}
+
+function groupSyncMode(){
+  if(backendConnected) return 'backend';
+  if(hasArtifactStorage()) return 'artifact';
+  return 'local';
+}
+function setGroupStorageNote(){
+  const el = document.getElementById('clStorageNote');
+  if(!el) return;
+  const mode = groupSyncMode();
+  if(mode === 'backend') el.textContent = 'Syncing live across every device via the backend.';
+  else if(mode === 'artifact') el.textContent = 'Syncing live within this preview — open the link in another tab of this same preview to test it.';
+  else el.textContent = 'No live sync available right now (no backend deployed, no shared storage in this context) — this list will only be visible on this device until the backend from the README is deployed.';
+}
+
+/* ---- permissions ----
+   Real permission requests, not simulated — but the environment matters:
+   geolocation requires a secure context (https, or localhost) and, inside
+   an iframe, an explicit "allow=geolocation" from the parent page. Inside
+   a raw file:// preview or a sandboxed iframe without that allowance, the
+   browser will refuse every single time, which looks like a "broken
+   toggle" if we don't explain it. So we check capability up front and
+   show an honest inline reason instead of silently flapping the switch. */
+function permissionEnvNote(kind){
+  if(kind==='loc'){
+    if(!('geolocation' in navigator)) return 'Location isn\'t available in this browser.';
+    if(!window.isSecureContext) return 'Location needs HTTPS — this only works once the app is served securely or installed.';
+    return null;
+  } else {
+    if(!('Notification' in window)) return 'Notifications aren\'t available in this browser.';
+    if(!window.isSecureContext) return 'Notifications need HTTPS — this only works once the app is served securely or installed.';
+    return null;
+  }
+}
+function requestLocationPermission(){
+  return new Promise(resolve=>{
+    try{
+      if(!navigator.geolocation){ resolve(false); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos=>{ state.myLastCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude }; resolve(true); },
+        ()=> resolve(false),
+        { timeout: 6000 }
+      );
+    }catch(e){ resolve(false); }
+  });
+}
+function requestNotifPermission(){
+  return new Promise(resolve=>{
+    try{
+      if(!('Notification' in window)){ resolve(false); return; }
+      Notification.requestPermission().then(p=> resolve(p==='granted')).catch(()=> resolve(false));
+    }catch(e){ resolve(false); }
+  });
+}
+function wirePermToggle(id, kind, noteId){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const envNote = permissionEnvNote(kind);
+  const noteEl = noteId ? document.getElementById(noteId) : null;
+  if(envNote){
+    // capability genuinely unavailable here — disable rather than let it flap forever
+    el.disabled = true;
+    if(noteEl) noteEl.textContent = envNote;
+    return;
+  }
+  el.addEventListener('change', async ()=>{
+    if(el.checked){
+      el.disabled = true;
+      const granted = kind==='loc' ? await requestLocationPermission() : await requestNotifPermission();
+      el.disabled = false;
+      if(!granted){
+        el.checked = false;
+        if(noteEl) noteEl.textContent = kind==='loc' ? 'Permission denied — you can turn this on later from your browser/app settings.' : 'Permission denied — you can turn this on later from your browser/app settings.';
+      } else if(noteEl){
+        noteEl.textContent = '';
+      }
+    }
+  });
+}
+wirePermToggle('permLocToggle','loc','permLocNote');
+wirePermToggle('permNotifToggle','notif','permNotifNote');
+wirePermToggle('jlLocToggle','loc','jlLocNote');
+wirePermToggle('jlNotifToggle','notif','jlNotifNote');
+function showCreateListStep(){
+  document.getElementById('obNav').style.display = 'none';
+  document.querySelector('.ob-step[data-key="createlist"]').classList.add('active');
+}
+document.getElementById('clCreateBtn').addEventListener('click', async ()=>{
+  const name = document.getElementById('clNameInput').value.trim();
+  if(!name){ showToast(t('cl_name_label') + '?'); return; }
+  const btn = document.getElementById('clCreateBtn');
+  btn.disabled = true;
+  const hasLocation = document.getElementById('permLocToggle').checked;
+  const hasNotif = document.getElementById('permNotifToggle').checked;
+  const member = { name, isCreator:true, hasLocation, hasNotif, lat: state.myLastCoords?.lat ?? null, lng: state.myLastCoords?.lng ?? null };
+  try{
+    const group = await createGroupRemote(member);
+    state.groupId = group.id;
+    state.groupMembers = group.members;
+    document.getElementById('clLinkInput').value = buildJoinLink(group.id);
+    document.getElementById('clLinkSection').style.display = 'block';
+    btn.style.display = 'none';
+    renderGroupMembersList('clMembersList');
+    setGroupStorageNote();
+    startGroupPolling(group.id);
+    showToast(t('toast_group_created'));
+  }catch(e){
+    btn.disabled = false;
+    showToast('Could not create the list right now');
+  }
+});
+document.getElementById('clCopyBtn').addEventListener('click', async ()=>{
+  const input = document.getElementById('clLinkInput');
+  try{ await navigator.clipboard.writeText(input.value); }
+  catch(e){ input.select(); try{ document.execCommand('copy'); }catch(e2){} }
+  showToast(t('toast_link_copied'));
+});
+document.getElementById('clContinueBtn').addEventListener('click', ()=> finishOnboarding());
+
+/* ---- join-list screen ---- */
+function showJoinListStep(){
+  document.getElementById('obNav').style.display = 'none';
+  document.querySelector('.ob-step[data-key="joinlist"]').classList.add('active');
+  loadJoinContext();
+}
+async function loadJoinContext(){
+  let group = await fetchGroupRemote(state.joinGroupId);
+  if(!group){
+    // transient read lag is possible right after creation — one short retry before giving up
+    await new Promise(r=> setTimeout(r, 700));
+    group = await fetchGroupRemote(state.joinGroupId);
+  }
+  if(!group){
+    document.getElementById('jlForm').style.display = 'none';
+    document.getElementById('jlNotFound').style.display = 'block';
+    document.getElementById('jlSub').textContent = '';
+    const mode = groupSyncMode();
+    const reasonEl = document.getElementById('jlNotFoundReason');
+    if(reasonEl){
+      reasonEl.textContent = mode === 'local'
+        ? 'No live sync is available in this context (no backend deployed, no shared storage) — a shared link can only be found on the same device that created it right now.'
+        : 'This link may be from a different session, or the list may not have finished syncing yet — try reopening the link.';
+    }
+    return;
+  }
+  state.pendingJoinGroup = group;
+  const entryLabel = group.entry ? (t('entry_names')[group.entry] || group.entry) : '—';
+  const groupLabel = group.group ? (t('group_names')[group.group] || group.group) : '—';
+  document.getElementById('jlSub').textContent = t('jl_sub').replace('{entry}', entryLabel).replace('{group}', groupLabel);
+}
+document.getElementById('jlJoinBtn').addEventListener('click', async ()=>{
+  const name = document.getElementById('jlNameInput').value.trim();
+  if(!name){ showToast(t('cl_name_label') + '?'); return; }
+  const btn = document.getElementById('jlJoinBtn');
+  btn.disabled = true;
+  const hasLocation = document.getElementById('jlLocToggle').checked;
+  const hasNotif = document.getElementById('jlNotifToggle').checked;
+  const member = { name, isCreator:false, hasLocation, hasNotif, lat: state.myLastCoords?.lat ?? null, lng: state.myLastCoords?.lng ?? null };
+  try{
+    const group = await joinGroupRemote(state.joinGroupId, member);
+    state.groupId = group.id;
+    state.groupMembers = group.members;
+    if(group.entry) state.entry = group.entry;
+    if(group.group) state.group = group.group;
+    startGroupPolling(group.id);
+    showToast(t('toast_joined_group'));
+    finishOnboarding();
+  }catch(e){
+    btn.disabled = false;
+    showToast('That list link looks invalid or has expired');
+  }
+});
+document.getElementById('jlContinueSoloBtn').addEventListener('click', ()=>{
+  state.isJoining = false;
+  if(!state.entry) state.entry = 'panchavati';
+  if(!state.group) state.group = 'solo';
+  finishOnboarding();
+});
+
+/* ================= SOS ================= */
+let sosHoldTimer=null;
+const sosBtnEl = document.getElementById('sosBtn');
+sosBtnEl.addEventListener('mousedown', startHold);
+sosBtnEl.addEventListener('touchstart', startHold);
+sosBtnEl.addEventListener('mouseup', ()=>clearTimeout(sosHoldTimer));
+sosBtnEl.addEventListener('touchend', ()=>clearTimeout(sosHoldTimer));
+function startHold(){ sosHoldTimer = setTimeout(triggerSOS, 700); }
+function submitSOS(queueItem){
+  if(backendConnected){
+    fetch(API_BASE_URL+'/api/sos', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(queueItem)
+    }).catch(()=>{ sosQueue.unshift(queueItem); renderControlRoom(); });
+    // server will echo back via the 'sos:new' socket event to every connected client,
+    // including this one, so we don't also push it locally here.
+  } else {
+    sosQueue.unshift(queueItem);
+    renderControlRoom();
+  }
+}
+function triggerSOS(){
+  const box = document.getElementById('sosConfirmed');
+  const coords = document.getElementById('sosCoords');
+  box.classList.add('show');
+  coords.textContent = t('sos_locating');
+  const queueItem = { id:'SOS-'+Math.floor(Math.random()*9000+1000), time:new Date().toLocaleTimeString(), coords:null };
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        const txt = t('sos_sent_loc') + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4);
+        coords.textContent = txt;
+        queueItem.coords = pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4);
+        submitSOS(queueItem);
+      },
+      ()=>{ coords.textContent = t('toast_loc_denied'); queueItem.coords = '19.9975, 73.7898 (approx)'; submitSOS(queueItem); },
+      {timeout:4000}
+    );
+  } else {
+    coords.textContent = t('toast_loc_denied');
+    queueItem.coords = '19.9975, 73.7898 (approx)';
+    submitSOS(queueItem);
+  }
+  showToast(t('toast_sos'));
+}
+
+/* ================= CONTROL ROOM ================= */
+function renderControlRoom(){
+  const total = GHATS.reduce((s,g)=>s + Math.round(g.level/100*g.cap), 0);
+  const over = GHATS.filter(g=>g.level>=80).length;
+  document.getElementById('crTotal').textContent = (total/1000).toFixed(0)+'K';
+  document.getElementById('crSos').textContent = sosQueue.length;
+  document.getElementById('crOver').textContent = over;
+  document.getElementById('crGhats').textContent = GHATS.length;
+
+  document.getElementById('crTable').innerHTML = GHATS.slice().sort((a,b)=>b.level-a.level).map(g=>{
+    const b = band(g.level);
+    const est = Math.round(g.level/100*g.cap);
+    return `<div class="cr-table-row">
+      <span>${g.name}</span>
+      <span><div class="cr-bar-bg"><div class="cr-bar" style="width:${g.level}%; background:${b.c};"></div></div></span>
+      <span style="font-family:var(--font-mono);">${est.toLocaleString()}</span>
+    </div>`;
+  }).join('');
+
+  const q = document.getElementById('crSosQueue');
+  if(sosQueue.length===0){
+    q.innerHTML = `<div class="cr-empty">${t('cr_empty')}</div>`;
+  } else {
+    q.innerHTML = sosQueue.map((s,i)=>
+      `<div class="sosq-item">
+        <div class="sosq-dot"></div>
+        <div class="sosq-info"><div class="t">${s.id}</div><div class="d">${s.time} · ${s.coords || '…'}</div></div>
+        <button class="ack-btn" data-idx="${i}">${t('cr_ack')}</button>
+      </div>`
+    ).join('');
+    q.querySelectorAll('.ack-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const idx = +btn.dataset.idx;
+        const item = sosQueue[idx];
+        if(backendConnected && item){
+          fetch(API_BASE_URL+'/api/sos/'+item.id+'/ack', {method:'POST'}).catch(()=>{});
+          // server echoes 'sos:ack' back to all clients, which removes it from the list
+        } else {
+          sosQueue.splice(idx,1);
+          renderControlRoom();
+        }
+        showToast(t('toast_ack'));
+      });
+    });
+  }
+}
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('Clear saved plan and start onboarding again?')) resetDemo();
+});
+
+document.getElementById('crSendBtn').addEventListener('click', ()=>{
+  const msg = document.getElementById('crMessage').value.trim();
+  if(!msg) return;
+  const sev = document.getElementById('crSeverity').value;
+  const style = sev==='crit' ? {ic:'🚨',bg:'#C1443A33',c:'#C1443A'} : sev==='warn' ? {ic:'⚠️',bg:'#E2A33D33',c:'#E2A33D'} : {ic:'ℹ️',bg:'#1F6F7833',c:'#1F6F78'};
+  const item = {ic:style.ic, bg:style.bg, c:style.c, t:msg, d:'', time:t('pulse_updated')};
+  document.getElementById('crMessage').value = '';
+  if(backendConnected){
+    fetch(API_BASE_URL+'/api/alerts', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(item)
+    }).catch(()=>{ broadcastFeed.unshift(item); renderAlertsFeed(); });
+    // server echoes 'alert:new' back to every client, including this one
+  } else {
+    broadcastFeed.unshift(item);
+    renderAlertsFeed();
+  }
+  showToast(t('toast_broadcast'));
+});
+
+/* ================= TOAST ================= */
+let toastTimer=null;
+function showToast(msg){
+  const elToast = document.getElementById('toast');
+  elToast.textContent = msg;
+  elToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>elToast.classList.remove('show'), 3200);
+}
+
+/* ================= CONNECTIVITY STATUS =================
+   If no backend is configured (API_BASE_URL is empty), fall back to a mild
+   simulated flicker so the demo still feels alive. If a backend IS configured,
+   this reflects the real socket connection state via updateConnBadge(). */
+if(!API_BASE_URL){
+  setInterval(()=>{
+    const offline = Math.random() < 0.12;
+    document.getElementById('connText').textContent = offline ? 'Demo mode' : 'Live · demo';
+    document.querySelector('#offlineBadge .dot').style.background = offline ? '#E2A33D' : '#4C8C4A';
+    document.querySelector('#offlineBadge .dot').style.boxShadow = offline ? '0 0 8px #E2A33D' : '0 0 8px #4C8C4A';
+  }, 15000);
+}
+
+/* ================= BOOT ================= */
+(async function boot(){
+  renderGhats();
+  initBackend();
+  if(state.isJoining){
+    applyStaticI18N();
+    return;
+  }
+  const saved = await loadProfile();
+  if(saved && saved.entry && saved.group && saved.lang){
+    state.entry = saved.entry; state.group = saved.group; state.lang = saved.lang;
+    checkedItems = saved.checkedItems || {};
+    alertDismissed = !!saved.alertDismissed;
+    document.getElementById('overlay').classList.add('hidden');
+    if(alertDismissed) document.getElementById('homeAlert').style.display='none';
+    applyStaticI18N();
+    refreshUserTag();
+    buildPlan(); buildChecklist(); buildFamily(); buildAlertsFeed(); renderGhats(); renderControlRoom();
+    if(saved.groupId){
+      state.groupId = saved.groupId;
+      const group = await fetchGroupRemote(saved.groupId);
+      if(group){ state.groupMembers = group.members; buildFamily(); startGroupPolling(saved.groupId); if(socket) socket.emit('group:join', saved.groupId); }
+    }
+  } else {
+    applyStaticI18N();
+  }
+})();
+</script>
+</body>
+</html>

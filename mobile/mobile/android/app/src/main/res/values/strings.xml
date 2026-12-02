@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kumbh Sahayak</string>
+    <string name="title_activity_main">Kumbh Sahayak</string>
+    <string name="package_name">com.kumbhsahayak.app</string>
+    <string name="custom_url_scheme">com.kumbhsahayak.app</string>
+</resources>

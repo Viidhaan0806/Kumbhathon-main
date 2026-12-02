@@ -1,0 +1,16 @@
+{
+  "name": "kumbh-sahayak-mobile",
+  "version": "1.0.0",
+  "description": "Native iOS/Android wrapper for Kumbh Sahayak, built with Capacitor",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0"
+  }
+}
